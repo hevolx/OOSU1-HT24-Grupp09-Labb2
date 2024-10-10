@@ -13,7 +13,7 @@
 
             while (!giltigtVal)
             {
-                Console.WriteLine("| Startmeny\n| 1. Logga in\n| 2. Skapa konto\n| 3. Avsluta");
+                Console.WriteLine("| Startmeny\n| 1. Fuck off\n| 2. Skapa konto\n| 3. Avsluta");
                 int menyVal = int.Parse(Console.ReadLine());
                 switch (menyVal)
                 {
