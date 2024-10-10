@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HyraFordon.Datalager;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -23,6 +24,7 @@ namespace HyraFordon.Presentationslager
             this.lösenOrd = lösenOrd;
             this.accessNivå = accessNivå;
         }
+        
         public string VisaPersonuppgifter()
         {
             return $"| Dina personuppgifter:\n| Namn: {förNamn} {efterNamn}, {ålder}\n| Mejladress: {mejlAdress}\n| Lösen: {lösenOrd}\n| Access: {accessNivå}";
