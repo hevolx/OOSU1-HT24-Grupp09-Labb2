@@ -8,8 +8,8 @@ namespace HyraFordon.Entiteter
 {
     public class Hyrning
     {
-        private int tid;
-        private int kostnad;
+        private int tid { get; set; }
+        private int kostnad { get; set; }
 
         public Hyrning(int tid, int kostnad)
         {
