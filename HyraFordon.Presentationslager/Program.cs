@@ -1,6 +1,4 @@
-﻿using HyraFordon.Entiteter;
-using HyraFordon.Datalager;
-namespace HyraFordon.Presentationslager
+﻿namespace HyraFordon.Presentationslager
 {
     internal class Program
     {
@@ -23,16 +21,16 @@ namespace HyraFordon.Presentationslager
                         LoggaIn();
                         break;
                     case 2:
-                        SkapaKontoMeny.SkapaKonto();
+                        //SkapaKontoMeny.SkapaKonto();
                         break;
-                        
+
                 }
             }
         }
         static void LoggaIn()
         {
             Console.WriteLine("| Välkommen in till systemet");
-            
+
         }
 
     }
