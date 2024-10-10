@@ -3,13 +3,15 @@
     public class Användare
     {
         private int användarID { get; set; }
-        private string förNamn { get; set; }
-        private string efterNamn { get; set; }
-        public Användare(int användarID, string förNamn, string efterNamn)
+        private string mejlAdress { get; set; }
+        private string lösenOrd { get; set; }
+        private string telefonNummer { get; set; }
+        public Användare(int användarID, string mejlAdress, string lösenOrd, string telefonNummer)
         {
             this.användarID = användarID;
-            this.förNamn = förNamn;
-            this.efterNamn = efterNamn;
+            this.mejlAdress = mejlAdress;
+            this.lösenOrd = lösenOrd;
+            this.telefonNummer = telefonNummer;
         }
     }
 }

@@ -11,7 +11,7 @@
         {
             bool giltigtVal = false;
 
-            while (!giltigtVal)
+            while (giltigtVal == false)
             {
                 Console.WriteLine("| Startmeny\n| 1. Fuck off\n| 2. Skapa konto\n| 3. Avsluta");
                 int menyVal = int.Parse(Console.ReadLine());
@@ -19,6 +19,7 @@
                 {
                     case 1:
                         LoggaIn();
+                        giltigtVal = true;
                         break;
                     case 2:
                         //SkapaKontoMeny.SkapaKonto();
@@ -30,7 +31,6 @@
         static void LoggaIn()
         {
             Console.WriteLine("| Välkommen in till systemet");
-
         }
 
     }

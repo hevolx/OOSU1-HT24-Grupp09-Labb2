@@ -8,5 +8,12 @@ namespace HyraFordon.Datalager
 {
     public class PersonRepository
     {
+        private Databas databas;
+        private PersonRepository() 
+        {
+            databas = Databas.Instans;
+        }
+        public List<Person> HämtaPersoner();
+        return databas.HämtaPersoner
     }
 }
