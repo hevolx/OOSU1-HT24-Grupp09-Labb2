@@ -8,6 +8,6 @@ namespace HyraFordon.Affärslager
 {
     public class PersonKontroller
     {
-        private 
+         
     }
 }
