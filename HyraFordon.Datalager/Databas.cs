@@ -57,7 +57,7 @@ namespace HyraFordon.Datalager
             användare = new List<Användare>()
             {
 
-                new Användare(användarID++, "Ronald@gmail.com", "1"),
+                new Användare(användarID++, "1", "1"),
                 new Användare(användarID++, "Zlat@gmail.com", "1"),
                 new Användare(användarID++, "Justin@gmail.com", "1"),
                 new Användare(användarID++, "Love@gmail.com", "1"),
@@ -89,7 +89,7 @@ namespace HyraFordon.Datalager
         }
         public Användare HämtaAnvändare(string mejlAdress)
         {
-            return användare.Find(a => (a.MejlAdress = mejlAdress);
+            return användare.FirstOrDefault(a => a.MejlAdress == mejlAdress);
         }
     }
 }

@@ -2,10 +2,12 @@
 {
     public class Session
     {
-        public Användare Användare { get; set; }
+        public Användare Användare { get; private set; }
+
         public Session(Användare användare)
         {
-            Användare = användare;
+            this.Användare = användare;
         }
     }
+
 }

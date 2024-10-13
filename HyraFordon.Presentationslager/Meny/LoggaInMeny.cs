@@ -14,13 +14,23 @@
             Console.Write("\nLösenord: ");
             string lösenOrd = Console.ReadLine();
 
+            // Försök logga in användaren
             kontext.session = kontext.användareKontroller.LoggaIn(mejlAdress, lösenOrd);
 
-            // Skapa en instans av HuvudMeny och visa den
-            HuvudMeny huvudMeny = new HuvudMeny();
-            huvudMeny.VisaMeny(kontext);  // Anropa huvudmenyn
-
+            if (kontext.session != null)
+            {
+                // Inloggning lyckades, visa huvudmenyn
+                HuvudMeny huvudMeny = new HuvudMeny();
+                huvudMeny.VisaMeny(kontext);
+            }
+            else
+            {
+                // Inloggningen misslyckades
+                Console.WriteLine("\nFelaktig mejladress eller lösenord. Försök igen.");
+                Console.ReadKey();
+                VisaMeny(kontext);  // Visa inloggningsmenyn igen
+            }
         }
-
     }
+
 }
