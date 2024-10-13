@@ -56,12 +56,16 @@ namespace HyraFordon.Datalager
             #region "Användare"
             användare = new List<Användare>()
             {
-                new Användare(användarID++, "Ronald", "Ronaldo", "0723290787"),
-                new Användare(användarID++, "Zlat", "Bramovich", "0723290787"),
-                new Användare(användarID++, "Justin", "Bäver", "0723290787"),
-                new Användare(användarID++, "Love", "Holmgren", "0723290787"),
-                new Användare(användarID++, "Sam", "Airey", "0723290787"),
-                new Användare(användarID++, "Charlie", "Löfving", "0723290787")
+
+                new Användare(användarID++, "Ronald@gmail.com", "1"),
+                new Användare(användarID++, "Zlat@gmail.com", "1"),
+                new Användare(användarID++, "Justin@gmail.com", "1"),
+                new Användare(användarID++, "Love@gmail.com", "1"),
+                new Användare(användarID++, "Sam@gmail.com", "1"),
+                new Användare(användarID++, "Charlie@gmail.com", "1")
+
+                
+
             };
             #endregion
 
@@ -78,10 +82,14 @@ namespace HyraFordon.Datalager
             };
             #endregion
         }
-        
-        public List<Person> HämtaPersoner()
+
+        public List<Användare> HämtaAnvändare()
         {
-            return new List<Person>(personer);
+            return new List<Användare>(användare);
+        }
+        public Användare HämtaAnvändare(string mejlAdress)
+        {
+            return användare.Find(a => (a.MejlAdress = mejlAdress);
         }
     }
 }

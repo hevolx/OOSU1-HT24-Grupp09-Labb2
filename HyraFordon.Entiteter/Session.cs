@@ -1,12 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace HyraFordon.Entiteter
+﻿namespace HyraFordon.Entiteter
 {
     public class Session
     {
+        public Användare Användare { get; set; }
+        public Session(Användare användare)
+        {
+            Användare = användare;
+        }
     }
 }
