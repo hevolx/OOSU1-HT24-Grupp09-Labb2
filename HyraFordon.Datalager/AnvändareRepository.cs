@@ -17,6 +17,5 @@ namespace HyraFordon.Datalager
         {
             return databas.HämtaAnvändare(mejlAdress);
         }
-
     }
 }

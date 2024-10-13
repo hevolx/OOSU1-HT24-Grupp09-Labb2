@@ -14,6 +14,12 @@ namespace HyraFordon.Affärslager
         public Session LoggaIn(string mejlAdress, string lösenOrd)
         {
             Användare användare = användareRepository.HämtaAnvändare(mejlAdress);
+
+            if (användare != null && användare.VerifieraLösenord(lösenOrd))
+            {
+                return new Session(användare);
+            }
+            return null;
         }
         public List<Användare> HämtaAnvändare()
         {

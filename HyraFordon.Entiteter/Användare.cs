@@ -11,5 +11,14 @@
             this.mejlAdress = mejlAdress;
             this.lösenOrd = lösenOrd;
         }
+        public bool VerifieraLösenord(string inmatatLösenord)
+        {
+            return lösenOrd == inmatatLösenord;
+        }
+
+        public string MejlAdress
+        {
+            get { return mejlAdress; }
+        }
     }
 }

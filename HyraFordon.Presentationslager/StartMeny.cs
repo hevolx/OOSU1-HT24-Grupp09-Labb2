@@ -21,6 +21,7 @@ namespace HyraFordon.Presentationslager
                         val = true;
                         break;
                     case 2:
+                        // TODO : Skapa konto
                         val = true;
                         break;
                     default:
