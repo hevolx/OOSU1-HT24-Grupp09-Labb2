@@ -1,12 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using HyraFordon.Entiteter;
 
 namespace HyraFordon.Datalager
 {
     public class AnvändareRepository
     {
+        private Databas databas;
+        public AnvändareRepository()
+        {
+            databas = Databas.Instans;
+        }
+        public List<Användare> HämtaAnvändare()
+        {
+            return databas.HämtaAnvändare();
+        }
+        public Användare HämtaAnvändare(string mejlAdress)
+        {
+            return databas.HämtaAnvändare(mejlAdress);
+        }
+
     }
 }

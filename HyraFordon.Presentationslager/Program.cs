@@ -1,37 +1,14 @@
 ﻿namespace HyraFordon.Presentationslager
 {
-    internal class Program
+    public class Program
     {
+        static StartMeny startMeny = new StartMeny();
+        private static MenyKontext kontext = null;
         //private static SkapaKontoMeny skapaKonto = null;
         static void Main(string[] args)
         {
-            Meny();
+            kontext = new MenyKontext();
+            startMeny.VisaMeny(kontext);
         }
-        static void Meny()
-        {
-            bool giltigtVal = false;
-
-            while (giltigtVal == false)
-            {
-                Console.WriteLine("| Startmeny\n| 1. Fuck off\n| 2. Skapa konto\n| 3. Avsluta");
-                int menyVal = int.Parse(Console.ReadLine());
-                switch (menyVal)
-                {
-                    case 1:
-                        LoggaIn();
-                        giltigtVal = true;
-                        break;
-                    case 2:
-                        //SkapaKontoMeny.SkapaKonto();
-                        break;
-
-                }
-            }
-        }
-        static void LoggaIn()
-        {
-            Console.WriteLine("| Välkommen in till systemet");
-        }
-
     }
 }

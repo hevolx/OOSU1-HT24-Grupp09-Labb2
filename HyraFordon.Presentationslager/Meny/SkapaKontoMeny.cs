@@ -1,12 +1,9 @@
-﻿using HyraFordon.Datalager;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace HyraFordon.Presentationslager
+﻿namespace HyraFordon.Presentationslager.Meny
 {
+    /// <summary>
+    /// 1. Ska be användaren skriva in namn, ålder, mejladress, lösenord
+    /// 2. Systemet kontrollerar om användaren är en admin eller kund
+    /// </summary>
     public class SkapaKontoMeny
     {
         private string förNamn { get; set; }
@@ -24,7 +21,7 @@ namespace HyraFordon.Presentationslager
             this.lösenOrd = lösenOrd;
             this.accessNivå = accessNivå;
         }
-        
+
         public string VisaPersonuppgifter()
         {
             return $"| Dina personuppgifter:\n| Namn: {förNamn} {efterNamn}, {ålder}\n| Mejladress: {mejlAdress}\n| Lösen: {lösenOrd}\n| Access: {accessNivå}";
@@ -32,7 +29,7 @@ namespace HyraFordon.Presentationslager
         public void SkapaKonto()
         {
             Console.Clear();
-           
+
             Console.Write("| Skapa konto\n|---------------------\n| Förnamn: ");
             förNamn = Console.ReadLine();
             Console.Write("| Efternamn: ");
