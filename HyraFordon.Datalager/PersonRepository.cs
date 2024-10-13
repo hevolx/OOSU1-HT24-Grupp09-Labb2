@@ -13,7 +13,6 @@ namespace HyraFordon.Datalager
         {
             databas = Databas.Instans;
         }
-        public List<Person> HämtaPersoner();
-        return databas.HämtaPersoner
+        
     }
 }

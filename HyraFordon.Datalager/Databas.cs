@@ -56,12 +56,12 @@ namespace HyraFordon.Datalager
             #region "Användare"
             användare = new List<Användare>()
             {
-                new Användare(användarID++, "Ronald", "Ronaldo", 0723290787),
-                new Användare(användarID++, "Zlat", "Bramovich", 0723290787),
-                new Användare(användarID++, "Justin", "Bäver", 0723290787),
-                new Användare(användarID++, "Love", "Holmgren", 0723290787),
-                new Användare(användarID++, "Sam", "Airey", 0723290787),
-                new Användare(användarID++, "Charlie", "Löfving", 0723290787)
+                new Användare(användarID++, "Ronald", "Ronaldo", "0723290787"),
+                new Användare(användarID++, "Zlat", "Bramovich", "0723290787"),
+                new Användare(användarID++, "Justin", "Bäver", "0723290787"),
+                new Användare(användarID++, "Love", "Holmgren", "0723290787"),
+                new Användare(användarID++, "Sam", "Airey", "0723290787"),
+                new Användare(användarID++, "Charlie", "Löfving", "0723290787")
             };
             #endregion
 
