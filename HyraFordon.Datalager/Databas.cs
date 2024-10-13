@@ -56,7 +56,7 @@ namespace HyraFordon.Datalager
             #region "Användare"
             användare = new List<Användare>()
             {
-                new Användare(användarID++, "1", "1"),
+
                 new Användare(användarID++, "Ronald@gmail.com", "1"),
                 new Användare(användarID++, "Zlat@gmail.com", "1"),
                 new Användare(användarID++, "Justin@gmail.com", "1"),
