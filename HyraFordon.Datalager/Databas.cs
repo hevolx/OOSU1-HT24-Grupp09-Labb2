@@ -63,6 +63,9 @@ namespace HyraFordon.Datalager
                 new Användare(användarID++, "Love@gmail.com", "1"),
                 new Användare(användarID++, "Sam@gmail.com", "1"),
                 new Användare(användarID++, "Charlie@gmail.com", "1")
+
+                
+
             };
             #endregion
 
