@@ -1,16 +1,14 @@
 ﻿namespace HyraFordon.Entiteter
 {
-    public class Konto
+    public class Konto : Användare
     {
-        private string personID { get; set; }
-        private string förNamn { get; set; }
-        private string efterNamn { get; set; }
-
-        public Konto(string personID, string förNamn, string efterNamn)
+        private string betalningsMetod { get; set; }
+        private List<Hyrning> hyrningHistorik { get; set; } // TODO : Implementera mer användbar kod i Hyrning klassen.
+        public Konto(string betalningsMetod, List<Hyrning> hyrningHistorik, int användarID, Person person, string mejlAdress, string lösenOrd)
+            : base(användarID, person, mejlAdress, lösenOrd)
         {
-            this.personID = personID;
-            this.förNamn = förNamn;
-            this.efterNamn = efterNamn;
+            this.hyrningHistorik = hyrningHistorik;
+            this.betalningsMetod = betalningsMetod;
         }
     }
 }

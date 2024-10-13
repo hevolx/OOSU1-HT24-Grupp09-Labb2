@@ -1,4 +1,4 @@
-﻿namespace HyraFordon.Presentationslager.Meny
+﻿namespace HyraFordon.Presentationslager.Meny_
 {
     /// <summary>
     /// Ska be användaren att skriva in namn och lösenord
@@ -11,10 +11,8 @@
             {
                 Console.Clear();
                 Console.WriteLine("- Inloggning -");
-                Console.Write("\nMejladress: ");
-                string mejlAdress = Console.ReadLine();
-                Console.Write("\nLösenord: ");
-                string lösenOrd = Console.ReadLine();
+                string mejlAdress = kontext.valideringKontroller.HämtaInmatning("Mejladress: ");
+                string lösenOrd = kontext.valideringKontroller.HämtaInmatning("Lösenord: ");
 
                 kontext.session = kontext.användareKontroller.LoggaIn(mejlAdress, lösenOrd);
 
@@ -26,7 +24,7 @@
                 }
                 else
                 {
-                    Console.WriteLine("\nFelaktigt mejladress eller lösenord. Klica <Enter> för att försöka på nytt...");
+                    Console.WriteLine("\nFelaktigt mejladress eller lösenord. Klicka <Enter> för att försöka på nytt...");
                     Console.ReadKey();
                 }
             }

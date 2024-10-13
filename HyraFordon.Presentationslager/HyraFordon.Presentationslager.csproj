@@ -9,7 +9,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\HyraFordon.Affärslager\HyraFordon.Affärslager.csproj" />
-    <ProjectReference Include="..\HyraFordon.Datalager\HyraFordon.Datalager.csproj" />
     <ProjectReference Include="..\HyraFordon.Entiteter\HyraFordon.Entiteter.csproj" />
   </ItemGroup>
 

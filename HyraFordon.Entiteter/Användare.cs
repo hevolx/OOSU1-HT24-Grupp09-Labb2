@@ -2,11 +2,13 @@
 {
     public class Användare
     {
+        public Person person { get; set; }
         private int användarID { get; set; }
         private string mejlAdress { get; set; }
         private string lösenOrd { get; set; }
-        public Användare(int användarID, string mejlAdress, string lösenOrd)
+        public Användare(int användarID, Person person, string mejlAdress, string lösenOrd)
         {
+            this.person = person;
             this.användarID = användarID;
             this.mejlAdress = mejlAdress;
             this.lösenOrd = lösenOrd;

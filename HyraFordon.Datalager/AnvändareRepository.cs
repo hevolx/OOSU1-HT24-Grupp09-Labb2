@@ -17,5 +17,9 @@ namespace HyraFordon.Datalager
         {
             return databas.HämtaAnvändare(mejlAdress);
         }
+        public Användare SkapaAnvändare(Person person, string mejlAdress, string lösenOrd)
+        {
+            return databas.SkapaAnvändare(person, mejlAdress, lösenOrd);
+        }
     }
 }

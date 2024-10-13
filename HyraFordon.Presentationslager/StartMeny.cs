@@ -1,4 +1,4 @@
-﻿using HyraFordon.Presentationslager.Meny;
+﻿using HyraFordon.Presentationslager.Meny_;
 
 namespace HyraFordon.Presentationslager
 {
@@ -21,6 +21,8 @@ namespace HyraFordon.Presentationslager
                         val = true;
                         break;
                     case 2:
+                        SkapaKontoMeny skapaKontoMeny = new SkapaKontoMeny();
+                        skapaKontoMeny.VisaMeny(kontext);
                         // TODO : Skapa konto
                         val = true;
                         break;

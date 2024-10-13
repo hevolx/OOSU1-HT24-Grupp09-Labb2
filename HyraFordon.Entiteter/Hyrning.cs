@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace HyraFordon.Entiteter
+﻿namespace HyraFordon.Entiteter
 {
     public class Hyrning
     {
@@ -15,6 +9,10 @@ namespace HyraFordon.Entiteter
         {
             this.tid = tid;
             this.kostnad = kostnad;
+        }
+        public void hyrningHistorik() // Test metod, ej användbar
+        {
+            Console.WriteLine($"Din totala tid: {tid} och kostnad: {kostnad}");
         }
     }
 }
