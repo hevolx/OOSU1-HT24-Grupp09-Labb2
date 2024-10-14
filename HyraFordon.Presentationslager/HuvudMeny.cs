@@ -10,7 +10,7 @@
             Console.WriteLine("1. Hyra fordon");
             Console.WriteLine("2. Visa personuppgifter");
             Console.WriteLine("3. Visa åkhistorik");
-            int giltigtVal = kontext.valideringKontroller.HämtaInmatning(0, ": ");
+            int giltigtVal = kontext.valideringKontroller.HämtaInmatning(0);
 
             while (!val)
             {
@@ -36,7 +36,7 @@
 
                     default:
                         Console.WriteLine("Fel val. Försök igen.");
-                        giltigtVal = kontext.valideringKontroller.HämtaInmatning(0, ": ");
+                        giltigtVal = kontext.valideringKontroller.HämtaInmatning(0);
                         break;
                 }
             }

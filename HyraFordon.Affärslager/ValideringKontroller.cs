@@ -17,17 +17,17 @@
 
             return inmatning; // Returnera det giltiga inmatade värdet
         }
-        public int HämtaInmatning(int nummer, string textFält)
+        public int HämtaInmatning(int nummer)
         {
-            Console.Write($"{textFält}");
+            Console.Write(": ");
             string inmatning = Console.ReadLine();
             int siffra;
 
             // Kontrollera om inmatningen är ett giltigt heltal
-            while (!int.TryParse(inmatning, out siffra))
+            while (int.TryParse(inmatning, out siffra) == false)
             {
                 Console.WriteLine("Fältet måste innehålla ett giltigt heltal. Försök igen.");
-                Console.Write(textFält);
+                Console.Write(": ");
                 inmatning = Console.ReadLine();
             }
             return siffra; // Returnera det giltiga heltalsvärdet
