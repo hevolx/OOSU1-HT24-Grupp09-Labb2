@@ -29,23 +29,35 @@
         private void InitializeComponent()
         {
             btnLoggaIn = new Button();
+            btnSkapaKonto = new Button();
             SuspendLayout();
             // 
             // btnLoggaIn
             // 
-            btnLoggaIn.Location = new Point(388, 193);
+            btnLoggaIn.Location = new Point(336, 186);
             btnLoggaIn.Name = "btnLoggaIn";
-            btnLoggaIn.Size = new Size(94, 29);
+            btnLoggaIn.Size = new Size(195, 29);
             btnLoggaIn.TabIndex = 0;
             btnLoggaIn.Text = "Logga In";
             btnLoggaIn.UseVisualStyleBackColor = true;
             btnLoggaIn.Click += btnLoggaIn_Click;
+            // 
+            // btnSkapaKonto
+            // 
+            btnSkapaKonto.Location = new Point(336, 233);
+            btnSkapaKonto.Name = "btnSkapaKonto";
+            btnSkapaKonto.Size = new Size(195, 29);
+            btnSkapaKonto.TabIndex = 1;
+            btnSkapaKonto.Text = "Skapa Konto";
+            btnSkapaKonto.UseVisualStyleBackColor = true;
+            btnSkapaKonto.Click += btnSkapaKonto_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnSkapaKonto);
             Controls.Add(btnLoggaIn);
             Name = "Form1";
             Text = "Form1";
@@ -55,5 +67,6 @@
         #endregion
 
         private Button btnLoggaIn;
+        private Button btnSkapaKonto;
     }
 }

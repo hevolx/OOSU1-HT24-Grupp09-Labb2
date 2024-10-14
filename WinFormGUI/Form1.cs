@@ -17,7 +17,7 @@ namespace WinFormGUI
         ///kommer att mata in värden.
         ///
         /// </summary>
-        
+
         private void btnLoggaIn_Click(object sender, EventArgs e)
         {
             using (LoggaIn loginForm = new LoggaIn())
@@ -44,6 +44,9 @@ namespace WinFormGUI
             }
         }
 
-        
+        private void btnSkapaKonto_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
