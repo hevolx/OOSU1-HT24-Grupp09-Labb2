@@ -1,6 +1,7 @@
 ﻿using HyraFordon.Entiteter;
+using HyraFordon.Presentationslager.Kund;
 
-namespace HyraFordon.Presentationslager.Meny_
+namespace HyraFordon.Presentationslager.Meny
 {
     /// <summary>
     /// 1. Ska be användaren skriva in namn, ålder, mejladress, lösenord
@@ -48,7 +49,7 @@ namespace HyraFordon.Presentationslager.Meny_
                     Console.WriteLine($"{användare.person.Namn()}, {användare.MejlAdress} | {användare.person.AccessNivå}");
 
                     // Skapa en instans av HuvudMeny och visa den
-                    HuvudMeny huvudMeny = new HuvudMeny();
+                    HuvudMenyKund huvudMeny = new HuvudMenyKund();
                     huvudMeny.VisaMeny(kontext);  // Anropa huvudmenyn
                 }
                 else

@@ -1,4 +1,4 @@
-﻿using HyraFordon.Presentationslager.Meny_;
+﻿using HyraFordon.Presentationslager.Meny;
 
 namespace HyraFordon.Presentationslager
 {

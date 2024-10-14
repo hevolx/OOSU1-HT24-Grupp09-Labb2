@@ -1,6 +1,6 @@
-﻿namespace HyraFordon.Presentationslager
+﻿namespace HyraFordon.Presentationslager.Kund
 {
-    public class HuvudMeny : IMeny
+    public class HuvudMenyKund : IMeny
     {
         public void VisaMeny(MenyKontext kontext)
         {

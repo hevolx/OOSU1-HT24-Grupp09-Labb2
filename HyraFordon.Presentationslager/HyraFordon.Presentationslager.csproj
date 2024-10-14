@@ -8,6 +8,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Admin - Copy\**" />
+    <EmbeddedResource Remove="Admin - Copy\**" />
+    <None Remove="Admin - Copy\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\HyraFordon.Affärslager\HyraFordon.Affärslager.csproj" />
     <ProjectReference Include="..\HyraFordon.Entiteter\HyraFordon.Entiteter.csproj" />
   </ItemGroup>

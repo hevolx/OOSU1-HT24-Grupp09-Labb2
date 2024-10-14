@@ -1,4 +1,6 @@
-﻿namespace HyraFordon.Presentationslager.Meny_
+﻿using HyraFordon.Presentationslager.Kund;
+
+namespace HyraFordon.Presentationslager.Meny
 {
     /// <summary>
     /// Ska be användaren att skriva in namn och lösenord
@@ -19,7 +21,7 @@
                 if (kontext.session != null)
                 {
                     // Skapa en instans av HuvudMeny och visa den
-                    HuvudMeny huvudMeny = new HuvudMeny();
+                    HuvudMenyKund huvudMeny = new HuvudMenyKund();
                     huvudMeny.VisaMeny(kontext);  // Anropa huvudmenyn
                 }
                 else
