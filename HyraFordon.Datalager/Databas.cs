@@ -44,7 +44,7 @@ namespace HyraFordon.Datalager
             #region "Personer"
             personer = new List<Person>()
             {
-                new Kund(personID++, "Ronald", "Ronaldo", "Kund"),
+                new Kund(personID++, "Sam", "Airey", "Kund"),
                 new Kund(personID++, "Zlat", "Bramovich", "Kund"),
                 new Kund(personID++, "Justin", "Bäver", "Kund"),
                 new Administratör(personID++, "Love", "Holmgren", "Administratör"),
@@ -57,12 +57,11 @@ namespace HyraFordon.Datalager
             användare = new List<Användare>()
             {
                 new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "1", "1"),
-                new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "Ronald@gmail.com", "1"),
                 new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "Zlat@gmail.com", "1"),
                 new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "Justin@gmail.com", "1"),
-                new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "Love@gmail.com", "1"),
-                new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "Sam@gmail.com", "1"),
-                new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "Charlie@gmail.com", "1")
+                new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "2", "admin"),
+                new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "Sam@gmail.com", "admin"),
+                new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "Charlie@gmail.com", "admin")
             };
             #endregion
 

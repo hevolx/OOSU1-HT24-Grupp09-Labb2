@@ -39,6 +39,7 @@
             txtMejl.Name = "txtMejl";
             txtMejl.Size = new Size(200, 27);
             txtMejl.TabIndex = 0;
+            txtMejl.Text = "mejl";
             // 
             // txtLösenord
             // 
@@ -46,6 +47,7 @@
             txtLösenord.Name = "txtLösenord";
             txtLösenord.Size = new Size(200, 27);
             txtLösenord.TabIndex = 1;
+            txtLösenord.Text = "lösen";
             // 
             // btnLoggaIn
             // 

@@ -1,4 +1,6 @@
-﻿using System;
+﻿using HyraFordon.Datalager;
+using HyraFordon.Entiteter;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -23,13 +25,36 @@ namespace WinFormGUI
 
         private void btnLoggaIn_Click(object sender, EventArgs e)
         {
-            // Tar emot användarens input och lagras i attributen
-            mejladress = txtMejl.Text;
-            lösenord = txtLösenord.Text;
+            var användare = Databas.Instans.HämtaAnvändare(txtMejl.Text);
 
-            // Stäng form och returnera OK
-            this.DialogResult = DialogResult.OK;
-            this.Close();
+            if (användare != null && användare.VerifieraLösenord(txtLösenord.Text))
+            {
+                string accessNivå;
+                if (txtLösenord.Text == "admin")
+                {
+                    accessNivå = "Administratör";
+                }
+                else { accessNivå = "Kund"; }
+
+                Person person = null;
+                switch (accessNivå)
+                {
+                    case "Kund":
+                        HuvudMenyKund huvudMenyKund = new HuvudMenyKund();
+                        huvudMenyKund.Show();
+                        break;
+                    case "Administratör":
+                        HuvudMenyAdmin huvudMenyAdmin = new HuvudMenyAdmin();
+                        huvudMenyAdmin.Show();
+                        break;
+                    }
+                }
+
+            else
+            {
+                MessageBox.Show("Inloggningen misslyckades. Kontrollera mejladressen och lösenordet.");
+            }
         }
     }
+    
 }

@@ -1,5 +1,6 @@
 using HyraFordon.Affärslager;
 using HyraFordon.Datalager;
+using HyraFordon.Entiteter;
 
 namespace WinFormGUI
 {
@@ -35,6 +36,7 @@ namespace WinFormGUI
                     {
                         MessageBox.Show("Inloggning lyckades!");
                         // Här kan du navigera vidare i applikationen, exempelvis till en huvudmeny
+
                     }
                     else
                     {
@@ -42,11 +44,40 @@ namespace WinFormGUI
                     }
                 }
             }
+            
         }
 
         private void btnSkapaKonto_Click(object sender, EventArgs e)
         {
+            using (SkapaKonto skapaKonto = new SkapaKonto())
+            {
+                if (skapaKonto.ShowDialog() == DialogResult.OK)
+                {
+                    // Hämta användarens inmatade uppgifter
+                    string förnamn = skapaKonto.Förnamn;
+                    string efternamn = skapaKonto.Efternamn;
+                    string mejlAdress = skapaKonto.MejlAdress;
+                    string lösenord = skapaKonto.Lösenord;
 
+                    // Skapa ny person (standard Kund)
+                    Databas databas = Databas.Instans;
+                    Person nyPerson = databas.SkapaKund(förnamn, efternamn, "Kund");
+
+                    // Skapa ny användare kopplad till personen
+                    try
+                    {
+                        Användare nyAnvändare = databas.SkapaAnvändare(nyPerson, mejlAdress, lösenord);
+                        MessageBox.Show("Kontot har skapats!");
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.Message); // Hantera fel om mejladressen redan finns
+                    }
+                    
+                }
+            }
+            
         }
+
     }
 }
