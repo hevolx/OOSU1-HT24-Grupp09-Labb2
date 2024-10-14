@@ -28,12 +28,32 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "SkapaKonto";
+            btnSkapaKonto = new Button();
+            SuspendLayout();
+            // 
+            // btnSkapaKonto
+            // 
+            btnSkapaKonto.Location = new Point(593, 346);
+            btnSkapaKonto.Name = "btnSkapaKonto";
+            btnSkapaKonto.Size = new Size(94, 29);
+            btnSkapaKonto.TabIndex = 0;
+            btnSkapaKonto.Text = "Skapa Konto";
+            btnSkapaKonto.UseVisualStyleBackColor = true;
+            btnSkapaKonto.Click += btnSkapaKonto_Click;
+            // 
+            // SkapaKonto
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(800, 450);
+            Controls.Add(btnSkapaKonto);
+            Name = "SkapaKonto";
+            Text = "SkapaKonto";
+            ResumeLayout(false);
         }
 
         #endregion
+
+        private Button btnSkapaKonto;
     }
 }

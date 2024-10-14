@@ -16,5 +16,10 @@ namespace WinFormGUI
         {
             InitializeComponent();
         }
+
+        private void btnSkapaKonto_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
