@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace HyraFordon.WinformsGUI
 {
-    public partial class LoggaInMeny : Form
+    public partial class loggaInMenyForm : Form
     {
-        public LoggaInMeny()
+        public loggaInMenyForm()
         {
             InitializeComponent();
         }

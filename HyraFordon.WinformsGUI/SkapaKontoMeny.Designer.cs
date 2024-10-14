@@ -1,6 +1,6 @@
 ﻿namespace HyraFordon.WinformsGUI
 {
-    partial class SkapaKontoMeny
+    partial class skapaKontoMenyForm
     {
         /// <summary>
         /// Required designer variable.
@@ -28,107 +28,108 @@
         /// </summary>
         private void InitializeComponent()
         {
-            registreraKonto = new Button();
-            textBox4 = new TextBox();
-            lösenOrd = new Label();
-            textBox3 = new TextBox();
-            mejlAdress = new Label();
-            textBox1 = new TextBox();
-            efterNamn = new Label();
-            textBox2 = new TextBox();
-            förNamn = new Label();
+            registreraButton = new Button();
+            lösenOrdText = new TextBox();
+            lösenOrdLabel = new Label();
+            mejlAdressText = new TextBox();
+            mejlAdressLabel = new Label();
+            efterNamnText = new TextBox();
+            efterNamnLabel = new Label();
+            förNamnText = new TextBox();
+            förNamnLabel = new Label();
             SuspendLayout();
             // 
-            // registreraKonto
+            // registreraButton
             // 
-            registreraKonto.Location = new Point(308, 269);
-            registreraKonto.Name = "registreraKonto";
-            registreraKonto.Size = new Size(127, 38);
-            registreraKonto.TabIndex = 23;
-            registreraKonto.Text = "Registrera";
-            registreraKonto.UseVisualStyleBackColor = true;
+            registreraButton.Location = new Point(308, 269);
+            registreraButton.Name = "registreraButton";
+            registreraButton.Size = new Size(127, 38);
+            registreraButton.TabIndex = 23;
+            registreraButton.Text = "Registrera";
+            registreraButton.UseVisualStyleBackColor = true;
+            registreraButton.Click += registreraButton_Click;
             // 
-            // textBox4
+            // lösenOrdText
             // 
-            textBox4.Location = new Point(290, 224);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(166, 36);
-            textBox4.TabIndex = 22;
+            lösenOrdText.Location = new Point(290, 224);
+            lösenOrdText.Name = "lösenOrdText";
+            lösenOrdText.Size = new Size(166, 36);
+            lösenOrdText.TabIndex = 22;
             // 
-            // lösenOrd
+            // lösenOrdLabel
             // 
-            lösenOrd.AutoSize = true;
-            lösenOrd.Location = new Point(185, 227);
-            lösenOrd.Name = "lösenOrd";
-            lösenOrd.Size = new Size(103, 30);
-            lösenOrd.TabIndex = 21;
-            lösenOrd.Text = "Lösenord";
+            lösenOrdLabel.AutoSize = true;
+            lösenOrdLabel.Location = new Point(185, 227);
+            lösenOrdLabel.Name = "lösenOrdLabel";
+            lösenOrdLabel.Size = new Size(103, 30);
+            lösenOrdLabel.TabIndex = 21;
+            lösenOrdLabel.Text = "Lösenord";
             // 
-            // textBox3
+            // mejlAdressText
             // 
-            textBox3.Location = new Point(290, 178);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(166, 36);
-            textBox3.TabIndex = 20;
+            mejlAdressText.Location = new Point(290, 178);
+            mejlAdressText.Name = "mejlAdressText";
+            mejlAdressText.Size = new Size(166, 36);
+            mejlAdressText.TabIndex = 20;
             // 
-            // mejlAdress
+            // mejlAdressLabel
             // 
-            mejlAdress.AutoSize = true;
-            mejlAdress.Location = new Point(170, 181);
-            mejlAdress.Name = "mejlAdress";
-            mejlAdress.Size = new Size(117, 30);
-            mejlAdress.TabIndex = 19;
-            mejlAdress.Text = "Mejladress";
+            mejlAdressLabel.AutoSize = true;
+            mejlAdressLabel.Location = new Point(170, 181);
+            mejlAdressLabel.Name = "mejlAdressLabel";
+            mejlAdressLabel.Size = new Size(117, 30);
+            mejlAdressLabel.TabIndex = 19;
+            mejlAdressLabel.Text = "Mejladress";
             // 
-            // textBox1
+            // efterNamnText
             // 
-            textBox1.Location = new Point(290, 131);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(166, 36);
-            textBox1.TabIndex = 27;
+            efterNamnText.Location = new Point(290, 131);
+            efterNamnText.Name = "efterNamnText";
+            efterNamnText.Size = new Size(166, 36);
+            efterNamnText.TabIndex = 27;
             // 
-            // efterNamn
+            // efterNamnLabel
             // 
-            efterNamn.AutoSize = true;
-            efterNamn.Location = new Point(176, 134);
-            efterNamn.Name = "efterNamn";
-            efterNamn.Size = new Size(112, 30);
-            efterNamn.TabIndex = 26;
-            efterNamn.Text = "Efternamn";
+            efterNamnLabel.AutoSize = true;
+            efterNamnLabel.Location = new Point(176, 134);
+            efterNamnLabel.Name = "efterNamnLabel";
+            efterNamnLabel.Size = new Size(112, 30);
+            efterNamnLabel.TabIndex = 26;
+            efterNamnLabel.Text = "Efternamn";
             // 
-            // textBox2
+            // förNamnText
             // 
-            textBox2.Location = new Point(290, 85);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(166, 36);
-            textBox2.TabIndex = 25;
+            förNamnText.Location = new Point(290, 85);
+            förNamnText.Name = "förNamnText";
+            förNamnText.Size = new Size(166, 36);
+            förNamnText.TabIndex = 25;
             // 
-            // förNamn
+            // förNamnLabel
             // 
-            förNamn.AutoSize = true;
-            förNamn.Location = new Point(189, 88);
-            förNamn.Name = "förNamn";
-            förNamn.Size = new Size(99, 30);
-            förNamn.TabIndex = 24;
-            förNamn.Text = "Förnamn";
+            förNamnLabel.AutoSize = true;
+            förNamnLabel.Location = new Point(189, 88);
+            förNamnLabel.Name = "förNamnLabel";
+            förNamnLabel.Size = new Size(99, 30);
+            förNamnLabel.TabIndex = 24;
+            förNamnLabel.Text = "Förnamn";
             // 
-            // SkapaKontoMeny
+            // skapaKontoMenyForm
             // 
             AutoScaleDimensions = new SizeF(12F, 30F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(684, 461);
-            Controls.Add(textBox1);
-            Controls.Add(efterNamn);
-            Controls.Add(textBox2);
-            Controls.Add(förNamn);
-            Controls.Add(registreraKonto);
-            Controls.Add(textBox4);
-            Controls.Add(lösenOrd);
-            Controls.Add(textBox3);
-            Controls.Add(mejlAdress);
+            Controls.Add(efterNamnText);
+            Controls.Add(efterNamnLabel);
+            Controls.Add(förNamnText);
+            Controls.Add(förNamnLabel);
+            Controls.Add(registreraButton);
+            Controls.Add(lösenOrdText);
+            Controls.Add(lösenOrdLabel);
+            Controls.Add(mejlAdressText);
+            Controls.Add(mejlAdressLabel);
             Font = new Font("Segoe UI", 16F);
-            Margin = new Padding(6, 6, 6, 6);
-            Name = "SkapaKontoMeny";
+            Margin = new Padding(6);
+            Name = "skapaKontoMenyForm";
             Text = "Skapa konto";
             ResumeLayout(false);
             PerformLayout();
@@ -136,14 +137,14 @@
 
         #endregion
 
-        private Button registreraKonto;
-        private TextBox textBox4;
-        private Label lösenOrd;
-        private TextBox textBox3;
-        private Label mejlAdress;
-        private TextBox textBox1;
-        private Label efterNamn;
-        private TextBox textBox2;
-        private Label förNamn;
+        private Button registreraButton;
+        private TextBox lösenOrdText;
+        private Label lösenOrdLabel;
+        private TextBox mejlAdressText;
+        private Label mejlAdressLabel;
+        private TextBox efterNamnText;
+        private Label efterNamnLabel;
+        private TextBox förNamnText;
+        private Label förNamnLabel;
     }
 }

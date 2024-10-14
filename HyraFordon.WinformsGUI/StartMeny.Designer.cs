@@ -1,0 +1,76 @@
+﻿namespace HyraFordon.WinformsGUI
+{
+    partial class startMenyForm
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            loggaInButton = new Button();
+            registreraKontoButton = new Button();
+            SuspendLayout();
+            // 
+            // loggaInButton
+            // 
+            loggaInButton.Font = new Font("Segoe UI", 16F);
+            loggaInButton.Location = new Point(282, 175);
+            loggaInButton.Name = "loggaInButton";
+            loggaInButton.Size = new Size(127, 38);
+            loggaInButton.TabIndex = 1;
+            loggaInButton.Text = "Logga in";
+            loggaInButton.UseVisualStyleBackColor = true;
+            loggaInButton.Click += LoggaInButton_Click;
+            // 
+            // registreraKontoButton
+            // 
+            registreraKontoButton.Font = new Font("Segoe UI", 16F);
+            registreraKontoButton.Location = new Point(249, 238);
+            registreraKontoButton.Name = "registreraKontoButton";
+            registreraKontoButton.Size = new Size(203, 38);
+            registreraKontoButton.TabIndex = 2;
+            registreraKontoButton.Text = "Registrera konto";
+            registreraKontoButton.UseVisualStyleBackColor = true;
+            registreraKontoButton.Click += registreraKontoButton_Click;
+            // 
+            // startMenyForm
+            // 
+            AutoScaleDimensions = new SizeF(12F, 30F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(684, 461);
+            Controls.Add(registreraKontoButton);
+            Controls.Add(loggaInButton);
+            Font = new Font("Segoe UI", 16F);
+            Margin = new Padding(5, 6, 5, 6);
+            Name = "startMenyForm";
+            Text = "Startmeny";
+            ResumeLayout(false);
+        }
+
+        #endregion
+
+        private Button loggaInButton;
+        private Button registreraKontoButton;
+    }
+}
