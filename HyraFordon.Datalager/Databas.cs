@@ -44,6 +44,7 @@ namespace HyraFordon.Datalager
             #region "Personer"
             personer = new List<Person>()
             {
+                new Kund(personID++, "1", "1", "Kund"),
                 new Kund(personID++, "Ronald", "Ronaldo", "Kund"),
                 new Kund(personID++, "Zlat", "Bramovich", "Kund"),
                 new Kund(personID++, "Justin", "Bäver", "Kund"),
@@ -80,30 +81,45 @@ namespace HyraFordon.Datalager
             #endregion
         }
 
+        #region "Användare"
         public List<Användare> HämtaAnvändare()
         {
             return new List<Användare>(användare);
         }
 
+        public Användare HämtaAnvändare(int användarID)
+        {
+            return användare.Find(a => (a.AnvändarID == användarID));
+        }
+
         public Användare HämtaAnvändare(string mejlAdress)
         {
-            return användare.Find(användare => (användare.MejlAdress == mejlAdress));
+            //if (användare.Find(a => a.MejlAdress == mejlAdress) == null)
+            //    throw new Exception($"Mejladressen {mejlAdress} finns inte.");
+            return användare.Find(användare => användare.MejlAdress == mejlAdress);
         }
 
         public Användare SkapaAnvändare(Person person, string mejlAdress, string lösenord)
         {
             if (användare.Find(a => a.MejlAdress == mejlAdress) != null)
-                throw new Exception($"Användaren {mejlAdress} finns redan.");
+                throw new Exception($"Mejladressen {mejlAdress} finns redan.");
 
             Användare användaren = new Användare(användarID++, person, mejlAdress, lösenord);
             användare.Add(användaren);
             return användaren;
         }
+        #endregion
 
-        //public List<Person> HämtaPersoner()
-        //{
-        //    return new List<Person>(personer);
-        //}
+        #region "Personer"
+        public List<Person> HämtaPersoner()
+        {
+            return new List<Person>(personer);
+        }
+
+        public Person HämtaPerson(int personId)
+        {
+            return personer.Find(person => (person.PersonID == personId));
+        }
 
         public Person SkapaKund(string förnamn, string efternamn, string accessNivå)
         {
@@ -118,5 +134,6 @@ namespace HyraFordon.Datalager
             personer.Add(administratör);
             return administratör;
         }
+        #endregion
     }
 }

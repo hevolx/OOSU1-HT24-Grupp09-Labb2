@@ -8,8 +8,8 @@
         private string lösenOrd { get; set; }
         public Användare(int användarID, Person person, string mejlAdress, string lösenOrd)
         {
-            this.person = person;
             this.användarID = användarID;
+            this.person = person;
             this.mejlAdress = mejlAdress;
             this.lösenOrd = lösenOrd;
         }
@@ -17,10 +17,21 @@
         {
             return lösenOrd == inmatatLösenord;
         }
-
+        public void VisaPersonuppgifter()
+        {
+            Console.WriteLine($"Namn: {person.Namn()}\nMejl: {mejlAdress}\nAccess: {person.AccessNivå}");
+        }
         public string MejlAdress
         {
             get { return mejlAdress; }
+        }
+        public Person Person
+        {
+            get { return person; }
+        }
+        public int AnvändarID
+        {
+            get { return användarID; }
         }
     }
 }

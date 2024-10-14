@@ -11,6 +11,17 @@ namespace HyraFordon.Affärslager
         {
             personRepository = new PersonRepository();
         }
+        public List<Person> HämtaPersoner()
+        {
+            return personRepository.HämtaPersoner();
+        }
+
+        public Person HämtaPerson(int personID)
+        {
+            return personRepository.HämtaPerson(personID);
+        }
+
+
         public Person SkapaKund(string förnamn, string efternamn, string accessNivå)
         {
             return personRepository.SkapaKund(förnamn, efternamn, accessNivå);

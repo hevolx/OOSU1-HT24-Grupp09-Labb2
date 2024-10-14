@@ -37,7 +37,8 @@ namespace HyraFordon.Presentationslager.Meny
                         break;
                 }
 
-                Användare användare = kontext.användareKontroller.SkapaAnvändare(person, mejlAdress, lösenOrd);
+
+                Användare användare = kontext.användareKontroller.SkapaAnvändaren(person, mejlAdress, lösenOrd);
 
 
                 // Uppdatera sessionen när en användare har skapats
@@ -46,7 +47,7 @@ namespace HyraFordon.Presentationslager.Meny
                     kontext.session = new Session(användare);  // Skapa en ny session med den skapade användaren
 
                     // Visa nyskapad användare
-                    Console.WriteLine($"{användare.person.Namn()}, {användare.MejlAdress} | {användare.person.AccessNivå}");
+                    //Console.WriteLine($"{användare.Person.Namn()}, {användare.MejlAdress} | {användare.Person.AccessNivå}");
 
                     // Skapa en instans av HuvudMeny och visa den
                     HuvudMenyKund huvudMeny = new HuvudMenyKund();

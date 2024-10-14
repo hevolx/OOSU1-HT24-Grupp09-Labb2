@@ -2,10 +2,10 @@
 {
     public class Session
     {
-        public Användare Användare { get; set; }
+        public Användare användare { get; set; }
         public Session(Användare användare)
         {
-            Användare = användare;
+            this.användare = användare;
         }
     }
 }

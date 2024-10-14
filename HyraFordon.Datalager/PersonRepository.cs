@@ -9,10 +9,14 @@ namespace HyraFordon.Datalager
         {
             databas = Databas.Instans;
         }
-        //public List<Person> HämtaPersoner()
-        //{
-        //    return databas.HämtaPersoner();
-        //}
+        public List<Person> HämtaPersoner()
+        {
+            return databas.HämtaPersoner();
+        }
+        public Person HämtaPerson(int personId)
+        {
+            return databas.HämtaPerson(personId);
+        }
         public Person SkapaKund(string förnamn, string efternamn, string accessNivå)
         {
             return databas.SkapaKund(förnamn, efternamn, accessNivå);
