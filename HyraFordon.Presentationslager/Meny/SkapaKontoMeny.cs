@@ -1,55 +1,63 @@
-﻿namespace HyraFordon.Presentationslager.Meny
+﻿using HyraFordon.Entiteter;
+using HyraFordon.Presentationslager.Kund;
+
+namespace HyraFordon.Presentationslager.Meny
 {
     /// <summary>
     /// 1. Ska be användaren skriva in namn, ålder, mejladress, lösenord
     /// 2. Systemet kontrollerar om användaren är en admin eller kund
     /// </summary>
-    public class SkapaKontoMeny
+    public class SkapaKontoMeny : IMeny
     {
-        private string förNamn { get; set; }
-        private string efterNamn { get; set; }
-        private int ålder { get; set; }
-        private string mejlAdress { get; set; }
-        private string lösenOrd { get; set; }
-        private string accessNivå { get; set; }
-        public SkapaKontoMeny(string förNamn, string efterNamn, int ålder, string mejlAdress, string lösenOrd, string accessNivå)
+        public void VisaMeny(MenyKontext kontext)
         {
-            this.förNamn = förNamn;
-            this.efterNamn = efterNamn;
-            this.ålder = ålder;
-            this.mejlAdress = mejlAdress;
-            this.lösenOrd = lösenOrd;
-            this.accessNivå = accessNivå;
-        }
-
-        public string VisaPersonuppgifter()
-        {
-            return $"| Dina personuppgifter:\n| Namn: {förNamn} {efterNamn}, {ålder}\n| Mejladress: {mejlAdress}\n| Lösen: {lösenOrd}\n| Access: {accessNivå}";
-        }
-        public void SkapaKonto()
-        {
-            Console.Clear();
-
-            Console.Write("| Skapa konto\n|---------------------\n| Förnamn: ");
-            förNamn = Console.ReadLine();
-            Console.Write("| Efternamn: ");
-            efterNamn = Console.ReadLine();
-            Console.Write("| Ålder: ");
-            ålder = int.Parse(Console.ReadLine());
-            Console.Write("| Mejladress: ");
-            mejlAdress = Console.ReadLine();
-            Console.Write("| Lösenord: ");
-            lösenOrd = Console.ReadLine();
-            if (lösenOrd == "admin")
+            while (kontext.session == null)
             {
-                accessNivå = "Administratör";
+                Console.Clear();
+                Console.WriteLine("- Skapa konto -");
+                string förNamn = kontext.valideringKontroller.HämtaInmatning("Förnamn: ");
+                string efterNamn = kontext.valideringKontroller.HämtaInmatning("Efternamn: ");
+                string mejlAdress = kontext.valideringKontroller.HämtaInmatning("Mejladress: ");
+                string lösenOrd = kontext.valideringKontroller.HämtaInmatning("Lösenord: ");
+                string accessNivå;
+                if (lösenOrd == "admin")
+                {
+                    accessNivå = "Administratör";
+                }
+                else { accessNivå = "Kund"; }
+
+                Person person = null;
+                switch (accessNivå)
+                {
+                    case "Kund":
+                        person = kontext.personKontroller.SkapaKund(förNamn, efterNamn, accessNivå);
+                        break;
+                    case "Administratör":
+                        person = kontext.personKontroller.SkapaAdministratör(förNamn, efterNamn, accessNivå);
+                        break;
+                }
+
+                Användare användare = kontext.användareKontroller.SkapaAnvändare(person, mejlAdress, lösenOrd);
+
+
+                // Uppdatera sessionen när en användare har skapats
+                if (användare != null)
+                {
+                    kontext.session = new Session(användare);  // Skapa en ny session med den skapade användaren
+
+                    // Visa nyskapad användare
+                    Console.WriteLine($"{användare.person.Namn()}, {användare.MejlAdress} | {användare.person.AccessNivå}");
+
+                    // Skapa en instans av HuvudMeny och visa den
+                    HuvudMenyKund huvudMeny = new HuvudMenyKund();
+                    huvudMeny.VisaMeny(kontext);  // Anropa huvudmenyn
+                }
+                else
+                {
+                    Console.WriteLine("\nNågot gick fel. Klicka <Enter> för att försöka på nytt...");
+                    Console.ReadKey();
+                }
             }
-            else { accessNivå = "Kund"; }
-            //Console.Clear();
-            VisaPersonuppgifter();
-            Console.Write("| Klicka <enter> för att komma till start menyn\n|> ");
-            Console.ReadKey();
-            //Console.Clear();
         }
     }
 }

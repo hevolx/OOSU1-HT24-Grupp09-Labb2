@@ -2,14 +2,28 @@
 {
     public class Person
     {
-        public int personID;
+        private int personID;
         private string förNamn { get; set; }
         private string efterNamn { get; set; }
-        public Person(int personID, string förNamn, string efterNamn)
+        private string accessNivå { get; set; }
+        public Person(int personID, string förNamn, string efterNamn, string accessNivå)
         {
             this.personID = personID;
             this.förNamn = förNamn;
             this.efterNamn = efterNamn;
+            this.accessNivå = accessNivå;
+        }
+        public int PersonID
+        {
+            get { return personID; }
+        }
+        public string AccessNivå
+        {
+            get { return accessNivå; }
+        }
+        public string Namn()
+        {
+            return $"{förNamn} {efterNamn}";
         }
     }
 }

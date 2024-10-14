@@ -44,28 +44,25 @@ namespace HyraFordon.Datalager
             #region "Personer"
             personer = new List<Person>()
             {
-                new Kund(personID++, "Ronald", "Ronaldo"),
-                new Kund(personID++, "Zlat", "Bramovich"),
-                new Kund(personID++, "Justin", "Bäver"),
-                new Administratör(personID++, "Love", "Holmgren"),
-                new Administratör(personID++, "Sam", "Airey"),
-                new Administratör(personID++, "Charlie", "Löfving")
+                new Kund(personID++, "Ronald", "Ronaldo", "Kund"),
+                new Kund(personID++, "Zlat", "Bramovich", "Kund"),
+                new Kund(personID++, "Justin", "Bäver", "Kund"),
+                new Administratör(personID++, "Love", "Holmgren", "Administratör"),
+                new Administratör(personID++, "Sam", "Airey", "Administratör"),
+                new Administratör(personID++, "Charlie", "Löfving", "Administratör")
             };
             #endregion
 
             #region "Användare"
             användare = new List<Användare>()
             {
-                new Användare(användarID++, "1", "1"),
-                new Användare(användarID++, "Ronald@gmail.com", "1"),
-                new Användare(användarID++, "Zlat@gmail.com", "1"),
-                new Användare(användarID++, "Justin@gmail.com", "1"),
-                new Användare(användarID++, "Love@gmail.com", "1"),
-                new Användare(användarID++, "Sam@gmail.com", "1"),
-                new Användare(användarID++, "Charlie@gmail.com", "1")
-
-
-
+                new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "1", "1"),
+                new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "Ronald@gmail.com", "1"),
+                new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "Zlat@gmail.com", "1"),
+                new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "Justin@gmail.com", "1"),
+                new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "Love@gmail.com", "1"),
+                new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "Sam@gmail.com", "1"),
+                new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "Charlie@gmail.com", "1")
             };
             #endregion
 
@@ -91,6 +88,35 @@ namespace HyraFordon.Datalager
         public Användare HämtaAnvändare(string mejlAdress)
         {
             return användare.Find(användare => (användare.MejlAdress == mejlAdress));
+        }
+
+        public Användare SkapaAnvändare(Person person, string mejlAdress, string lösenord)
+        {
+            if (användare.Find(a => a.MejlAdress == mejlAdress) != null)
+                throw new Exception($"Användaren {mejlAdress} finns redan.");
+
+            Användare användaren = new Användare(användarID++, person, mejlAdress, lösenord);
+            användare.Add(användaren);
+            return användaren;
+        }
+
+        //public List<Person> HämtaPersoner()
+        //{
+        //    return new List<Person>(personer);
+        //}
+
+        public Person SkapaKund(string förnamn, string efternamn, string accessNivå)
+        {
+            Kund kund = new Kund(personID++, förnamn, efternamn, accessNivå);
+            personer.Add(kund);
+            return kund;
+        }
+
+        public Person SkapaAdministratör(string förnamn, string efternamn, string accessNivå)
+        {
+            Administratör administratör = new Administratör(++personID, förnamn, efternamn, accessNivå);
+            personer.Add(administratör);
+            return administratör;
         }
     }
 }
