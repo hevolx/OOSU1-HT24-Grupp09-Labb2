@@ -3,13 +3,15 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.8.34408.163
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HyraFordon.Presentationslager", "HyraFordon.Presentationslager\HyraFordon.Presentationslager.csproj", "{69D217D6-DE3D-40E0-831A-27FB6D76139D}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HyraFordon.Presentationslager", "HyraFordon.Presentationslager\HyraFordon.Presentationslager.csproj", "{69D217D6-DE3D-40E0-831A-27FB6D76139D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HyraFordon.Datalager", "HyraFordon.Datalager\HyraFordon.Datalager.csproj", "{2CC15685-033A-4833-8C7D-17FB8C1BF34B}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HyraFordon.Datalager", "HyraFordon.Datalager\HyraFordon.Datalager.csproj", "{2CC15685-033A-4833-8C7D-17FB8C1BF34B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HyraFordon.Affärslager", "HyraFordon.Affärslager\HyraFordon.Affärslager.csproj", "{0FBD8B88-715B-4217-B63C-4D1FA5BF1869}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HyraFordon.Affärslager", "HyraFordon.Affärslager\HyraFordon.Affärslager.csproj", "{0FBD8B88-715B-4217-B63C-4D1FA5BF1869}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HyraFordon.Entiteter", "HyraFordon.Entiteter\HyraFordon.Entiteter.csproj", "{84C07531-4844-4196-8FFF-B0E371639586}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HyraFordon.Entiteter", "HyraFordon.Entiteter\HyraFordon.Entiteter.csproj", "{84C07531-4844-4196-8FFF-B0E371639586}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WinForm GUI", "WinForm GUI\WinForm GUI.csproj", "{BCE89D79-3F0B-466B-B6A9-435486A5C795}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -33,6 +35,10 @@ Global
 		{84C07531-4844-4196-8FFF-B0E371639586}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{84C07531-4844-4196-8FFF-B0E371639586}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{84C07531-4844-4196-8FFF-B0E371639586}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BCE89D79-3F0B-466B-B6A9-435486A5C795}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BCE89D79-3F0B-466B-B6A9-435486A5C795}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BCE89D79-3F0B-466B-B6A9-435486A5C795}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BCE89D79-3F0B-466B-B6A9-435486A5C795}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
