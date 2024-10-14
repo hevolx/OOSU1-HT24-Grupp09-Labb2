@@ -33,7 +33,6 @@ namespace HyraFordon.Affärslager
             return personRepository.HämtaPerson(personID);
         }
 
-
         #region "Användare"
         public List<Användare> HämtaAnvändare()
         {
@@ -43,10 +42,10 @@ namespace HyraFordon.Affärslager
         {
             return användareRepository.HämtaAnvändaren(mejlAdress);
         }
-        public Användare HämtaAnvändaren(int användarID)
-        {
-            return användareRepository.HämtaAnvändaren(användarID);
-        }
+        //public Användare HämtaAnvändaren(int användarID)
+        //{
+        //    return användareRepository.HämtaAnvändaren(användarID);
+        //}
         public Användare SkapaAnvändaren(Person person, string mejlAdress, string lösenOrd)
         {
             return användareRepository.SkapaAnvändaren(person, mejlAdress, lösenOrd);

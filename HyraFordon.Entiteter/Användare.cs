@@ -19,7 +19,7 @@
         }
         public void VisaPersonuppgifter()
         {
-            Console.WriteLine($"Namn: {person.Namn()}\nMejl: {mejlAdress}\nAccess: {person.AccessNivå}");
+            Console.WriteLine($"Namn: {person.FörNamn} {person.EfterNamn}\nMejl: {mejlAdress}\nAccess: {person.AccessNivå}");
         }
         public string MejlAdress
         {

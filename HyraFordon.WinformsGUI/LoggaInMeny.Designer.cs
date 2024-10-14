@@ -44,6 +44,7 @@
             loggaInButton.TabIndex = 3;
             loggaInButton.Text = "Logga in";
             loggaInButton.UseVisualStyleBackColor = true;
+            loggaInButton.Click += loggaInButton_Click;
             // 
             // lösenOrdText
             // 

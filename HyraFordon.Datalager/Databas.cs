@@ -87,12 +87,12 @@ namespace HyraFordon.Datalager
             return new List<Användare>(användare);
         }
 
-        public Användare HämtaAnvändare(int användarID)
-        {
-            return användare.Find(a => (a.AnvändarID == användarID));
-        }
+        //public Användare HämtaAnvändare(int användarID)
+        //{
+        //    return användare.Find(a => (a.AnvändarID == användarID));
+        //}
 
-        public Användare HämtaAnvändare(string mejlAdress)
+        public Användare HämtaAnvändaren(string mejlAdress)
         {
             //if (användare.Find(a => a.MejlAdress == mejlAdress) == null)
             //    throw new Exception($"Mejladressen {mejlAdress} finns inte.");
