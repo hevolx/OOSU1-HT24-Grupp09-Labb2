@@ -19,7 +19,7 @@ namespace WinFormGUI
 
         private void btnSkapaKonto_Click(object sender, EventArgs e)
         {
-            Console.WriteLine("dd");
+            
         }
     }
 }
