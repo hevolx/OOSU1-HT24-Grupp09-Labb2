@@ -1,11 +1,14 @@
-﻿using HyraFordon.Datalager;
+﻿using HyraFordon.Affärslager;
+using HyraFordon.Datalager;
 using HyraFordon.Entiteter;
+using HyraFordon.Presentationslager;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -18,43 +21,37 @@ namespace WinFormGUI
         //Representerar användarens inmatade värden
         public string mejladress { get; private set; }
         public string lösenord { get; private set; }
+        public Session session { get; set; }
+        public AnvändareKontroller användareKontroller { get; set; }
         public LoggaIn()
         {
             InitializeComponent();
+            användareKontroller = new AnvändareKontroller();
         }
 
+        
         private void btnLoggaIn_Click(object sender, EventArgs e)
         {
-            var användare = Databas.Instans.HämtaAnvändare(txtMejl.Text);
+            // Hämta inmatade värden
+            mejladress = txtMejladress.Text; // Anta att du har en TextBox med namnet txtMejladress
+            lösenord = txtLösenord.Text; // Anta att du har en TextBox med namnet txtLösenord
 
-            if (användare != null && användare.VerifieraLösenord(txtLösenord.Text))
+            // Försök logga in
+            session = användareKontroller.LoggaIn(mejladress, lösenord);
+
+            if (session != null)
             {
-                string accessNivå;
-                if (txtLösenord.Text == "admin")
-                {
-                    accessNivå = "Administratör";
-                }
-                else { accessNivå = "Kund"; }
-
-                Person person = null;
-                switch (accessNivå)
-                {
-                    case "Kund":
-                        HuvudMenyKund huvudMenyKund = new HuvudMenyKund();
-                        huvudMenyKund.Show();
-                        break;
-                    case "Administratör":
-                        HuvudMenyAdmin huvudMenyAdmin = new HuvudMenyAdmin();
-                        huvudMenyAdmin.Show();
-                        break;
-                    }
-                }
-
+                // Om inloggningen lyckades, öppna huvudsidan
+                HuvudMenyKund huvudMeny = new HuvudMenyKund(session);
+                huvudMeny.Show();
+                this.Hide(); // Stäng inloggningsfönstret
+            }
             else
             {
-                MessageBox.Show("Inloggningen misslyckades. Kontrollera mejladressen och lösenordet.");
+                MessageBox.Show("Felaktig mejladress eller lösenord.", "Inloggning misslyckades", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
+        }   
+
     }
     
 }

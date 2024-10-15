@@ -28,12 +28,32 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "HuvudMenyKund";
+            btnVisaPersonuppgifter = new Button();
+            SuspendLayout();
+            // 
+            // btnVisaPersonuppgifter
+            // 
+            btnVisaPersonuppgifter.Location = new Point(81, 100);
+            btnVisaPersonuppgifter.Name = "btnVisaPersonuppgifter";
+            btnVisaPersonuppgifter.Size = new Size(221, 29);
+            btnVisaPersonuppgifter.TabIndex = 0;
+            btnVisaPersonuppgifter.Text = "Visa personuppgifter";
+            btnVisaPersonuppgifter.UseVisualStyleBackColor = true;
+            btnVisaPersonuppgifter.Click += btnVisaPersonuppgifter_Click;
+            // 
+            // HuvudMenyKund
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(800, 450);
+            Controls.Add(btnVisaPersonuppgifter);
+            Name = "HuvudMenyKund";
+            Text = "HuvudMenyKund";
+            ResumeLayout(false);
         }
 
         #endregion
+
+        private Button btnVisaPersonuppgifter;
     }
 }

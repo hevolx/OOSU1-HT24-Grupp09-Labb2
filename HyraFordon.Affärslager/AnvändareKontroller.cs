@@ -30,6 +30,10 @@ namespace HyraFordon.Affärslager
         //{
         //    return personRepository.HämtaPersoner();
         //}
+        public Användare HämtaAnvändare(string mejladress)
+        {
+            return användareRepository.HämtaAnvändare(mejladress); // Anropa Repository metod för att hämta användaren
+        }
         public Användare SkapaAnvändare(Person person, string mejlAdress, string lösenOrd)
         {
             return användareRepository.SkapaAnvändare(person, mejlAdress, lösenOrd);

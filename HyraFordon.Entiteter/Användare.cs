@@ -22,5 +22,10 @@
         {
             get { return mejlAdress; }
         }
+
+        public string Lösenord
+        {
+            get { return lösenOrd;  }
+        }
     }
 }

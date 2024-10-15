@@ -28,18 +28,18 @@
         /// </summary>
         private void InitializeComponent()
         {
-            txtMejl = new TextBox();
+            txtMejladress = new TextBox();
             txtLösenord = new TextBox();
             btnLoggaIn = new Button();
             SuspendLayout();
             // 
-            // txtMejl
+            // txtMejladress
             // 
-            txtMejl.Location = new Point(320, 160);
-            txtMejl.Name = "txtMejl";
-            txtMejl.Size = new Size(200, 27);
-            txtMejl.TabIndex = 0;
-            txtMejl.Text = "mejl";
+            txtMejladress.Location = new Point(320, 151);
+            txtMejladress.Name = "txtMejladress";
+            txtMejladress.Size = new Size(200, 27);
+            txtMejladress.TabIndex = 0;
+            txtMejladress.Text = "mejl";
             // 
             // txtLösenord
             // 
@@ -66,7 +66,7 @@
             ClientSize = new Size(800, 450);
             Controls.Add(btnLoggaIn);
             Controls.Add(txtLösenord);
-            Controls.Add(txtMejl);
+            Controls.Add(txtMejladress);
             Name = "LoggaIn";
             Text = "LoggaIn";
             ResumeLayout(false);
@@ -75,7 +75,7 @@
 
         #endregion
 
-        private TextBox txtMejl;
+        private TextBox txtMejladress;
         private TextBox txtLösenord;
         private Button btnLoggaIn;
     }

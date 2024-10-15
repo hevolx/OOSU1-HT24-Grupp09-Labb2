@@ -41,27 +41,35 @@ namespace HyraFordon.Datalager
 
         static Databas()
         {
+
             #region "Personer"
-            personer = new List<Person>()
-            {
-                new Kund(personID++, "Sam", "Airey", "Kund"),
-                new Kund(personID++, "Zlat", "Bramovich", "Kund"),
-                new Kund(personID++, "Justin", "Bäver", "Kund"),
-                new Administratör(personID++, "Love", "Holmgren", "Administratör"),
-                new Administratör(personID++, "Sam", "Airey", "Administratör"),
-                new Administratör(personID++, "Charlie", "Löfving", "Administratör")
-            };
+            List<Person> personerLista = new List<Person>();
+            Kund kund1 = new Kund(01, "Dick", "Dicksson", "Kund");
+            Kund kund2 = new Kund(02, "Jonjo", "Shelvy", "Kund");
+            Kund kund3 = new Kund(03, "Cesc", "Fabregas", "Kund");
+            Administratör admin1 = new Administratör(04, "Peter", "Chrouch", "Admin");
+            Administratör admin2 = new Administratör(05, "Diogo", "Dalot", "Admin");
+            Administratör admin3 = new Administratör(06, "Alan", "Pardew", "Admin");
+            personerLista.Add(kund1);
+            personerLista.Add(kund2);
+            personerLista.Add(kund3);
+            personerLista.Add(admin1);
+            personerLista.Add(admin2);
+            personerLista.Add(admin3);
             #endregion
+
+
+
 
             #region "Användare"
             användare = new List<Användare>()
             {
-                new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "1", "1"),
-                new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "Zlat@gmail.com", "1"),
-                new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "Justin@gmail.com", "1"),
-                new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "2", "admin"),
-                new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "Sam@gmail.com", "admin"),
-                new Användare(användarID++, personer.Find(p => p.PersonID == personID++), "Charlie@gmail.com", "admin")
+                new Användare(användarID++, personerLista.Find(p => p.PersonID == 01), "1", "1"),
+                new Användare(användarID++, personerLista.Find(p => p.PersonID == 02), "Jonjo@gmail.com", "1"),
+                new Användare(användarID++, personerLista.Find(p => p.PersonID == 03), "Cesc@gmail.com", "1"),
+                new Användare(användarID++, personerLista.Find(p => p.PersonID == 04), "Peter@gmail.com", "admin"),
+                new Användare(användarID++, personerLista.Find(p => p.PersonID == 05), "Diogo@gmail.com", "admin"),
+                new Användare(användarID++, personerLista.Find(p => p.PersonID == 06), "Alan@gmail.com", "admin")
             };
             #endregion
 

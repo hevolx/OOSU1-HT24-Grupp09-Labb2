@@ -21,7 +21,7 @@
         {
             get { return accessNivå; }
         }
-        public string Namn()
+        public string Namn() //personuppgifter
         {
             return $"{förNamn} {efterNamn}";
         }

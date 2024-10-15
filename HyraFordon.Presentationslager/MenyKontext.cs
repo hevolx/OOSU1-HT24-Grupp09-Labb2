@@ -27,5 +27,6 @@ namespace HyraFordon.Presentationslager
             fordonKontroller = new FordonKontroller();
             valideringKontroller = new ValideringKontroller();
         }
+        
     }
 }
