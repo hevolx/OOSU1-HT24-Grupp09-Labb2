@@ -11,25 +11,34 @@ namespace HyraFordon.Affärslager
         {
             personRepository = new PersonRepository();
         }
-        public List<Person> HämtaPersoner()
+        //public List<Person> HämtaPersoner()
+        //{
+        //    return personRepository.HämtaPersoner();
+        //}
+
+        //public Person HämtaPerson(int personID)
+        //{
+        //    return personRepository.HämtaPerson(personID);
+        //}
+
+
+        public Person SkapaKund(string mejlAdress, string lösenOrd, string förnamn, string efternamn, string accessNivå)
         {
-            return personRepository.HämtaPersoner();
+            return personRepository.SkapaKund(mejlAdress, lösenOrd, förnamn, efternamn, accessNivå);
+        }
+        public string VisaKund(string mejlAdress)
+        {
+            Person kund = personRepository.VisaKund(mejlAdress);
+
+            // Formatera och returnera kundens personuppgifter som en sträng
+            return $"Namn: {kund.FörNamn} {kund.EfterNamn}\n" +
+                   $"Mejl: {kund.mejlAdress}\n" +
+                   $"Accessnivå: {kund.AccessNivå}";
         }
 
-        public Person HämtaPerson(int personID)
+        public Person SkapaAdministratör(string mejlAdress, string lösenOrd, string förnamn, string efternamn, string accessNivå)
         {
-            return personRepository.HämtaPerson(personID);
-        }
-
-
-        public Person SkapaKund(string förnamn, string efternamn, string accessNivå)
-        {
-            return personRepository.SkapaKund(förnamn, efternamn, accessNivå);
-        }
-
-        public Person SkapaAdministratör(string förnamn, string efternamn, string accessNivå)
-        {
-            return personRepository.SkapaAdministratör(förnamn, efternamn, accessNivå);
+            return personRepository.SkapaAdministratör(mejlAdress, lösenOrd, förnamn, efternamn, accessNivå);
         }
     }
 }

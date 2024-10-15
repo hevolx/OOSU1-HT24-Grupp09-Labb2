@@ -2,9 +2,16 @@
 {
     public class Administratör : Person
     {
-        public Administratör(int personID, string förNamn, string efterNamn, string accessNivå)
-            : base(personID, förNamn, efterNamn, accessNivå)
+        //private string accessNivå { get; set; }
+        public Administratör(Användare användare, string förNamn, string efterNamn, string accessNivå)
+            : base(användare, förNamn, efterNamn, accessNivå)
         {
+            //this.accessNivå = accessNivå;
         }
+        //public string AccessNivå
+        //{
+        //    get { return accessNivå; }
+        //    set { accessNivå = value; }
+        //}
     }
 }

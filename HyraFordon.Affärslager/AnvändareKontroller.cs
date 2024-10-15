@@ -23,15 +23,15 @@ namespace HyraFordon.Affärslager
             return null;
         }
 
-        public List<Person> HämtaPersoner()
-        {
-            return personRepository.HämtaPersoner();
-        }
+        //public List<Person> HämtaPersoner()
+        //{
+        //    return personRepository.HämtaPersoner();
+        //}
 
-        public Person HämtaPerson(int personID)
-        {
-            return personRepository.HämtaPerson(personID);
-        }
+        //public Person HämtaPerson(int personID)
+        //{
+        //    return personRepository.HämtaPerson(personID);
+        //}
 
         #region "Användare"
         public List<Användare> HämtaAnvändare()
@@ -46,10 +46,10 @@ namespace HyraFordon.Affärslager
         //{
         //    return användareRepository.HämtaAnvändaren(användarID);
         //}
-        public Användare SkapaAnvändaren(Person person, string mejlAdress, string lösenOrd)
-        {
-            return användareRepository.SkapaAnvändaren(person, mejlAdress, lösenOrd);
-        }
+        //public Användare SkapaAnvändaren(Person person, string mejlAdress, string lösenOrd)
+        //{
+        //    return användareRepository.SkapaAnvändaren(person, mejlAdress, lösenOrd);
+        //}
         #endregion
     }
 }

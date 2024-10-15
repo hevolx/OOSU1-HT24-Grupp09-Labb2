@@ -115,7 +115,7 @@
             Font = new Font("Segoe UI", 16F);
             Margin = new Padding(5, 6, 5, 6);
             Name = "huvudMenyAdminForm";
-            Text = "HuvudMenyAdmin";
+            Text = "Huvudmeny (Admin)";
             adminStatusStrip.ResumeLayout(false);
             adminStatusStrip.PerformLayout();
             ResumeLayout(false);

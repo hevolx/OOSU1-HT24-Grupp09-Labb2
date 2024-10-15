@@ -37,12 +37,12 @@ namespace HyraFordon.WinformsGUI
                     accessNivå = "Administratör";
                 }
                 else { accessNivå = "Kund"; }
-                Person person = null;
+                //Person person = personKontroller.HämtaPerson();
                 switch (accessNivå)
                 {
                     case "Kund":
-                        huvudMenyKundForm skapaKund = new("{person.FörNamn} {person.EfterNamn} | {accessNivå}");
-                        skapaKund.Show();
+                        //huvudMenyKundForm skapaKund = new($"{person.FörNamn} {person.EfterNamn} | {accessNivå}");
+                        //skapaKund.Show();
                         break;
                     case "Administratör":
                         huvudMenyAdminForm skapaAdmin = new("{förNamnText.Text} {efterNamnText.Text} | {accessNivå}");

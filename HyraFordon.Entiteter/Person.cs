@@ -2,25 +2,27 @@
 {
     public class Person
     {
-        private int personID;
+        //private int personID;
+        private Användare användare { get; set; }
         private string förNamn { get; set; }
         private string efterNamn { get; set; }
         private string accessNivå { get; set; }
-        public Person(int personID, string förNamn, string efterNamn, string accessNivå)
+        public Person(Användare användare, string förNamn, string efterNamn, string accessNivå)
         {
-            this.personID = personID;
+            this.användare = användare;
             this.förNamn = förNamn;
             this.efterNamn = efterNamn;
             this.accessNivå = accessNivå;
         }
-        public int PersonID
-        {
-            get { return personID; }
-        }
-        public string AccessNivå
-        {
-            get { return accessNivå; }
-        }
+
+        //public int PersonID
+        //{
+        //    get { return personID; }
+        //}
+        //public string AccessNivå
+        //{
+        //    get { return accessNivå; }
+        //}
         
         public string FörNamn
         {
@@ -29,6 +31,15 @@
         public string EfterNamn
         {
             get { return efterNamn; }
+        }
+        public string mejlAdress
+        {
+            get { return användare.MejlAdress; }
+        }
+        public string AccessNivå
+        {
+            get { return accessNivå; }
+            set { accessNivå = value; }
         }
     }
 }

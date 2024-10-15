@@ -9,22 +9,28 @@ namespace HyraFordon.Datalager
         {
             databas = Databas.Instans;
         }
-        public List<Person> HämtaPersoner()
+        //public List<Person> HämtaPersoner()
+        //{
+        //    return databas.HämtaPersoner();
+        //}
+        //public Person HämtaPerson(int personId)
+        //{
+        //    return databas.HämtaPerson(personId);
+        //}
+        public Person SkapaKund(string mejlAdress, string lösenOrd, string förnamn, string efternamn, string accessNivå)
         {
-            return databas.HämtaPersoner();
+            return databas.SkapaKund(mejlAdress, lösenOrd, förnamn, efternamn, accessNivå);
         }
-        public Person HämtaPerson(int personId)
+        public Person VisaKund(string mejlAdress)
         {
-            return databas.HämtaPerson(personId);
-        }
-        public Person SkapaKund(string förnamn, string efternamn, string accessNivå)
-        {
-            return databas.SkapaKund(förnamn, efternamn, accessNivå);
+            // Anropa metoden i Databas för att hämta kunden
+            return databas.VisaKund(mejlAdress);
         }
 
-        public Person SkapaAdministratör(string förnamn, string efternamn, string accessNivå)
+        public Person SkapaAdministratör(string mejlAdress, string lösenOrd, string förnamn, string efternamn, string accessNivå)
         {
-            return databas.SkapaAdministratör(förnamn, efternamn, accessNivå);
+            return databas.SkapaAdministratör(mejlAdress, lösenOrd, förnamn, efternamn, accessNivå);
         }
+
     }
 }

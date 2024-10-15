@@ -23,10 +23,10 @@ namespace HyraFordon.Datalager
         {
             return databas.HämtaAnvändaren(mejlAdress);
         }
-        public Användare SkapaAnvändaren(Person person, string mejlAdress, string lösenOrd)
-        {
-            return databas.SkapaAnvändare(person, mejlAdress, lösenOrd);
-        }
+        //public Användare SkapaAnvändaren(Person person, string mejlAdress, string lösenOrd)
+        //{
+        //    return databas.SkapaAnvändare(person, mejlAdress, lösenOrd);
+        //}
         #endregion
     }
 }
