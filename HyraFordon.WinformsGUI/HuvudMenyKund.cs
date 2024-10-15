@@ -1,13 +1,4 @@
 ﻿using HyraFordon.Affärslager;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace HyraFordon.WinformsGUI
 {
@@ -16,13 +7,17 @@ namespace HyraFordon.WinformsGUI
         public PersonKontroller personKontroller { get; set; }
         public AnvändareKontroller användareKontroller { get; set; }
         private string inloggadKund;
-        public huvudMenyKundForm(string mejlAdress, string message)
+        private string mejlAdress;
+        public huvudMenyKundForm(string mejlAdress, string meddelande)
         {
             InitializeComponent();
-            inloggadKund = message;
+            inloggadKund = meddelande;
             inloggadKundLabel.Text = inloggadKund;
+
             personKontroller = new PersonKontroller();
             användareKontroller = new AnvändareKontroller();
+
+            this.mejlAdress = mejlAdress;
         }
 
         private void åkhistorikButton_Click(object sender, EventArgs e)
@@ -32,7 +27,8 @@ namespace HyraFordon.WinformsGUI
 
         private void visaPersonuppgifterButton_Click(object sender, EventArgs e)
         {
-            
+            personUppgifterKundForm personUppgifter = new($"{mejlAdress}");
+            personUppgifter.Show();
         }
 
         private void hyraFordonButton_Click(object sender, EventArgs e)

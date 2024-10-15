@@ -1,14 +1,5 @@
 ﻿using HyraFordon.Affärslager;
 using HyraFordon.Entiteter;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace HyraFordon.WinformsGUI
 {
@@ -25,10 +16,9 @@ namespace HyraFordon.WinformsGUI
 
         private void loggaInButton_Click(object sender, EventArgs e)
         {
-            Användare användare = användareKontroller.HämtaAnvändaren(mejlAdressText.Text);
-            
-            // var användare = Databas.Instans.HämtaAnvändare(txtMejl.Text);
-            
+
+            Användare användare = personKontroller.HämtaAnvändare(mejlAdressText.Text);
+
             if (användare != null && användare.VerifieraLösenord(lösenOrdText.Text))
             {
                 string accessNivå;
@@ -37,17 +27,22 @@ namespace HyraFordon.WinformsGUI
                     accessNivå = "Administratör";
                 }
                 else { accessNivå = "Kund"; }
-                //Person person = personKontroller.HämtaPerson();
-                switch (accessNivå)
+                // Gör hämta metod för att hämta objektet.
+                switch (lösenOrdText.Text)
                 {
-                    case "Kund":
-                        //huvudMenyKundForm skapaKund = new($"{person.FörNamn} {person.EfterNamn} | {accessNivå}");
-                        //skapaKund.Show();
-                        break;
-                    case "Administratör":
-                        huvudMenyAdminForm skapaAdmin = new("{förNamnText.Text} {efterNamnText.Text} | {accessNivå}");
-                        skapaAdmin.Show();
-                        break;
+                    case "admin":
+                        {
+                            huvudMenyKundForm adminMeny = new($"{mejlAdressText.Text}", $"{användare.förNamn} {användare.efterNamn}");
+                            adminMeny.Show();
+                            break;
+                        }
+                    default:
+                        {
+                            break;
+                            //    huvudMenyAdminForm kundMeny = new huvudMenyAdminForm($"{användare.Person.Förnamn} {användare.Person.Efternamn} | {accessNivå}");
+                            //    kundMeny.Show();
+                            //    break;
+                        }
                 }
             }
             else

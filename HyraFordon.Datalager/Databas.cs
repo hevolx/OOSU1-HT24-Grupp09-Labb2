@@ -90,11 +90,9 @@ namespace HyraFordon.Datalager
         //    return användare.Find(a => (a.AnvändarID == användarID));
         //}
 
-        public Användare HämtaAnvändaren(string mejlAdress)
+        public Användare HämtaAnvändare(string mejlAdress)
         {
-            //if (användare.Find(a => a.MejlAdress == mejlAdress) == null)
-            //    throw new Exception($"Mejladressen {mejlAdress} finns inte.");
-            return användare.Find(användare => användare.MejlAdress == mejlAdress);
+            return användare.Find(a => a.MejlAdress == mejlAdress);
         }
         #endregion
 
@@ -109,6 +107,11 @@ namespace HyraFordon.Datalager
         //    return personer.Find(person => (person.PersonID == personId));
         //}
 
+        public Person HämtaPerson(string mejlAdress)
+        {
+            return personer.Find(p => p.mejlAdress == mejlAdress);
+        }
+
         public Person SkapaKund(string mejlAdress, string lösenOrd, string förnamn, string efternamn, string accessNivå)
         {
             // Skapa en ny användare
@@ -119,7 +122,7 @@ namespace HyraFordon.Datalager
             personer.Add(kund);
             return kund;
         }
-        public Person VisaKund(string mejlAdress)
+        public Person HämtaPersonuppgifter(string mejlAdress)
         {
             // Hitta personen baserat på mejladressen
             return personer.Find(p => p.mejlAdress == mejlAdress);

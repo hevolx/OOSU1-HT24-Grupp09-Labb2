@@ -1,20 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿using HyraFordon.Affärslager;
 
 namespace HyraFordon.WinformsGUI
 {
     public partial class personUppgifterKundForm : Form
     {
-        public personUppgifterKundForm()
+        public PersonKontroller personKontroller { get; set; }
+
+        private string hämtaPersonuppgift;
+
+        public personUppgifterKundForm(string mejlAdress)
         {
             InitializeComponent();
+            personKontroller = new PersonKontroller();
+
+            hämtaPersonuppgift = mejlAdress;
+
+            hämtaPersonuppgift = personKontroller.HämtaPersonuppgifter(mejlAdress);
+            personUppgifterLabel.Text = hämtaPersonuppgift;
         }
     }
 }

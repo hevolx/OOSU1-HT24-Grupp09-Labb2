@@ -23,7 +23,7 @@
         //{
         //    get { return accessNivå; }
         //}
-        
+
         public string FörNamn
         {
             get { return förNamn; }
@@ -35,6 +35,10 @@
         public string mejlAdress
         {
             get { return användare.MejlAdress; }
+        }
+        public string lösenOrd
+        {
+            get { return användare.LösenOrd; }
         }
         public string AccessNivå
         {
