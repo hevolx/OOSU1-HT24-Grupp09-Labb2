@@ -18,6 +18,7 @@ namespace HyraFordon.Presentationslager.Meny
 
                 kontext.session = kontext.användareKontroller.LoggaIn(mejlAdress, lösenOrd);
 
+
                 if (kontext.session != null)
                 {
                     // Skapa en instans av HuvudMeny och visa den

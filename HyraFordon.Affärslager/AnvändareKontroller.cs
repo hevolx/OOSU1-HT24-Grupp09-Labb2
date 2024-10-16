@@ -14,7 +14,7 @@ namespace HyraFordon.Affärslager
         }
         public Session LoggaIn(string mejlAdress, string lösenOrd)
         {
-            Användare användare = användareRepository.HämtaAnvändare(mejlAdress);
+            Användare användare = användareRepository.HämtaAnvändaren(mejlAdress);
 
             if (användare != null && användare.VerifieraLösenord(lösenOrd))
             {
@@ -22,17 +22,34 @@ namespace HyraFordon.Affärslager
             }
             return null;
         }
-        public List<Användare> HämtaAnvändare()
-        {
-            return användareRepository.HämtaAnvändare();
-        }
+
         //public List<Person> HämtaPersoner()
         //{
         //    return personRepository.HämtaPersoner();
         //}
-        public Användare SkapaAnvändare(Person person, string mejlAdress, string lösenOrd)
+
+        //public Person HämtaPerson(int personID)
+        //{
+        //    return personRepository.HämtaPerson(personID);
+        //}
+
+        #region "Användare"
+        public List<Användare> HämtaAnvändare()
         {
-            return användareRepository.SkapaAnvändare(person, mejlAdress, lösenOrd);
+            return användareRepository.HämtaAnvändare();
         }
+        public Användare HämtaAnvändaren(string mejlAdress)
+        {
+            return användareRepository.HämtaAnvändaren(mejlAdress);
+        }
+        //public Användare HämtaAnvändaren(int användarID)
+        //{
+        //    return användareRepository.HämtaAnvändaren(användarID);
+        //}
+        //public Användare SkapaAnvändaren(Person person, string mejlAdress, string lösenOrd)
+        //{
+        //    return användareRepository.SkapaAnvändaren(person, mejlAdress, lösenOrd);
+        //}
+        #endregion
     }
 }

@@ -12,7 +12,7 @@
             Console.WriteLine("3. Visa åkhistorik");
             int giltigtVal = kontext.valideringKontroller.HämtaInmatning(0);
 
-            while (!val)
+            while (val == false)
             {
                 switch (giltigtVal)
                 {
@@ -24,7 +24,8 @@
 
                     case 2:
                         // Visa personuppgifter (detaljer måste implementeras)
-                        Console.WriteLine("Visa personuppgifter.");
+                        Console.Clear();
+                        Console.WriteLine("- Dina personuppgifter -");
                         val = true;
                         break;
 

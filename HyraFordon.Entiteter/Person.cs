@@ -2,28 +2,39 @@
 {
     public class Person
     {
-        private int personID;
+        private Användare användare { get; set; }
         private string förNamn { get; set; }
         private string efterNamn { get; set; }
-        private string accessNivå { get; set; }
-        public Person(int personID, string förNamn, string efterNamn, string accessNivå)
+        public Person(Användare användare, string förNamn, string efterNamn)
         {
-            this.personID = personID;
+            this.användare = användare;
             this.förNamn = förNamn;
             this.efterNamn = efterNamn;
-            this.accessNivå = accessNivå;
         }
-        public int PersonID
+        public string FörNamn
         {
-            get { return personID; }
+            get { return förNamn; }
         }
+        public string EfterNamn
+        {
+            get { return efterNamn; }
+        }
+        #region "Komposition genom Användare"       
         public string AccessNivå
         {
-            get { return accessNivå; }
+            get { return användare.AccessNivå; }
         }
-        public string Namn()
+        public string mejlAdress
         {
-            return $"{förNamn} {efterNamn}";
+            get { return användare.MejlAdress; }
         }
+        #endregion
+
+        // Metoden nedan används inte i nuläget, men ta inte bort ifall lösenOrd behövs i framtiden av programmet
+
+        //public string lösenOrd
+        //{
+        //    get { return användare.LösenOrd; }
+        //}
     }
 }

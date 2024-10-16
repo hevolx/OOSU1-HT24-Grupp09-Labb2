@@ -9,17 +9,17 @@ namespace HyraFordon.Datalager
         {
             databas = Databas.Instans;
         }
+
+        #region "Användare"
         public List<Användare> HämtaAnvändare()
         {
             return databas.HämtaAnvändare();
         }
-        public Användare HämtaAnvändare(string mejlAdress)
+        
+        public Användare HämtaAnvändaren(string mejlAdress)
         {
             return databas.HämtaAnvändare(mejlAdress);
         }
-        public Användare SkapaAnvändare(Person person, string mejlAdress, string lösenOrd)
-        {
-            return databas.SkapaAnvändare(person, mejlAdress, lösenOrd);
-        }
+        #endregion
     }
 }

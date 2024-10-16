@@ -2,8 +2,8 @@
 {
     public class Administratör : Person
     {
-        public Administratör(int personID, string förNamn, string efterNamn, string accessNivå)
-            : base(personID, förNamn, efterNamn, accessNivå)
+        public Administratör(Användare användare, string förNamn, string efterNamn)
+            : base(användare, förNamn, efterNamn)
         {
         }
     }
