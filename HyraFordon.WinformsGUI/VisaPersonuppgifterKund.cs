@@ -1,23 +1,39 @@
 ﻿using HyraFordon.Affärslager;
+using HyraFordon.Entiteter;
 
 namespace HyraFordon.WinformsGUI
 {
     public partial class personUppgifterKundForm : Form
     {
-        public PersonKontroller personKontroller { get; set; }
+        private AnvändareKontroller användareKontroller { get; set; }
+        private PersonKontroller personKontroller { get; set; }
 
         private string hämtaPersonuppgift;
+        private Användare inloggadAnvändare;
 
-        public personUppgifterKundForm(string mejlAdress)
+        public personUppgifterKundForm(Användare inloggadAnvändare)
         {
             InitializeComponent();
             personKontroller = new PersonKontroller();
 
 
-            hämtaPersonuppgift = mejlAdress;
+            //hämtaPersonuppgift = inloggadAnvändare;
 
-            hämtaPersonuppgift = personKontroller.VisaPersonuppgifter(mejlAdress);
+            hämtaPersonuppgift = personKontroller.VisaPersonuppgifter(inloggadAnvändare.MejlAdress);
             personUppgifterLabel.Text = hämtaPersonuppgift;
+
+            /*
+            public personUppgifterKundForm(string mejlAdress)
+            {
+                InitializeComponent();
+                personKontroller = new PersonKontroller();
+
+
+                hämtaPersonuppgift = mejlAdress;
+
+                hämtaPersonuppgift = personKontroller.VisaPersonuppgifter(mejlAdress);
+                personUppgifterLabel.Text = hämtaPersonuppgift;
+            }*/
         }
     }
 }

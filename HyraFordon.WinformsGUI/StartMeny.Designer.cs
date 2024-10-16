@@ -37,7 +37,7 @@
             loggaInButton.Font = new Font("Segoe UI", 16F);
             loggaInButton.Location = new Point(282, 175);
             loggaInButton.Name = "loggaInButton";
-            loggaInButton.Size = new Size(127, 38);
+            loggaInButton.Size = new Size(152, 57);
             loggaInButton.TabIndex = 1;
             loggaInButton.Text = "Logga in";
             loggaInButton.UseVisualStyleBackColor = true;
@@ -48,7 +48,7 @@
             registreraKontoButton.Font = new Font("Segoe UI", 16F);
             registreraKontoButton.Location = new Point(249, 238);
             registreraKontoButton.Name = "registreraKontoButton";
-            registreraKontoButton.Size = new Size(203, 38);
+            registreraKontoButton.Size = new Size(224, 61);
             registreraKontoButton.TabIndex = 2;
             registreraKontoButton.Text = "Registrera konto";
             registreraKontoButton.UseVisualStyleBackColor = true;
@@ -56,7 +56,7 @@
             // 
             // startMenyForm
             // 
-            AutoScaleDimensions = new SizeF(12F, 30F);
+            AutoScaleDimensions = new SizeF(15F, 37F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(684, 461);
             Controls.Add(registreraKontoButton);

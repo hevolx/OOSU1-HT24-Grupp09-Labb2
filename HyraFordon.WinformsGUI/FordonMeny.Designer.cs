@@ -71,6 +71,7 @@
             Controls.Add(listBoxFordon);
             Name = "FordonMeny";
             Text = "FordonMeny";
+            Load += FordonMeny_Load;
             ResumeLayout(false);
         }
 

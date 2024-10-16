@@ -19,6 +19,7 @@ namespace HyraFordon.WinformsGUI
         private StationKontroller stationKontroller;
         private Station selectedStation;
         private Hyrning aktuellHyrning;
+        private Användare inloggadAnvändare;
 
         public FordonMeny(Station station)
         {
@@ -26,7 +27,8 @@ namespace HyraFordon.WinformsGUI
             stationKontroller = new StationKontroller();
             selectedStation = station;
             VisaFordonsLista();
-
+            this.inloggadAnvändare = inloggadAnvändare;
+            
         }
         private void VisaFordonsLista()
         {
@@ -37,7 +39,7 @@ namespace HyraFordon.WinformsGUI
                 listBoxFordon.Items.Add(fordon); // Lägger till fordon-objektet
             }
         }
-
+        #region "Button hyr fordon"
         private void btnHyr_Click(object sender, EventArgs e)
         {
             if (listBoxFordon.SelectedItem != null)
@@ -49,6 +51,7 @@ namespace HyraFordon.WinformsGUI
                     aktuellHyrning = new Hyrning(valtFordon);
                     valtFordon.status = "Upptagen";
                     MessageBox.Show("Hyran har börjat!");
+
 
                     // Logik för att uppdatera fordonets status i databasen
                 }
@@ -62,7 +65,9 @@ namespace HyraFordon.WinformsGUI
                 MessageBox.Show("Vänligen välj ett fordon.");
             }
         }
+        #endregion
 
+        #region "Button Avsluta hyrning"
         private void btnAvslutaHyrning_Click(object sender, EventArgs e)
         {
             if (aktuellHyrning != null)
@@ -71,11 +76,24 @@ namespace HyraFordon.WinformsGUI
                 MessageBox.Show($"Hyra avslutad! Kostnad: {aktuellHyrning.Kostnad} kr");
 
                 // Uppdatera status för fordon i databasen och spara hyreshistorik
+                inloggadAnvändare.LäggTillHyresHistorik(aktuellHyrning); // Lägg till hyrningen i användarens hyreshistorik
+
+                // Logik för att uppdatera fordonets status i databasen, om det behövs
+                // exempel: stationKontroller.UppdateraFordonStatus(aktuellHyrning.Fordon);
+
+                // Nollställ aktuellHyrning om du vill
+                aktuellHyrning = null;
             }
             else
             {
                 MessageBox.Show("Ingen aktiv hyra.");
             }
+        }
+        #endregion
+
+        private void FordonMeny_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

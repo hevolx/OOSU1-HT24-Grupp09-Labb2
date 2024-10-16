@@ -52,5 +52,10 @@ namespace HyraFordon.WinformsGUI
                 MessageBox.Show("Inloggningen misslyckades. Kontrollera mejladressen och lösenordet.");
             }
         }
+
+        private void loggaInMenyForm_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

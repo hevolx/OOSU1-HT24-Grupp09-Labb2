@@ -115,7 +115,18 @@ namespace HyraFordon.Datalager
             // Filtrera fordonen som tillhör stationen
             return fordon.Where(f => f.TillhörStation == station).ToList();
         }
+        /// <summary>
+        /// Metod för att hämta person baserat på mejladress. Mejladress fungerar som en unik identifierare
+        /// </summary>
+        /// <param name="mejlAdress"></param>
+        /// <returns></returns>
+        public Person HämtaPerson(string mejlAdress)
+        {
+            return personer.Find(p => p.mejlAdress == mejlAdress);
+        }
+        #endregion
 
+        #region "Hyrnings metoder"
         public void UppdateraFordonStatus(int fordonId, string nyStatus)
         {
             var fordonet = fordon.Find(f => f.fordonId == fordonId);
@@ -128,16 +139,6 @@ namespace HyraFordon.Datalager
         public void LäggTillHyresHistorik(Hyrning hyrning)
         {
             // Spara hyrningshistorik, t.ex. till en lista eller databas
-        }
-
-        /// <summary>
-        /// Metod för att hämta person baserat på mejladress. Mejladress fungerar som en unik identifierare
-        /// </summary>
-        /// <param name="mejlAdress"></param>
-        /// <returns></returns>
-        public Person HämtaPerson(string mejlAdress)
-        {
-            return personer.Find(p => p.mejlAdress == mejlAdress);
         }
         #endregion
 

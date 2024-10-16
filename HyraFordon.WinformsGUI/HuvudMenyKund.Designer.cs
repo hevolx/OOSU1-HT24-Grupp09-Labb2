@@ -51,20 +51,20 @@
             // åkhistorikButton
             // 
             åkhistorikButton.Font = new Font("Segoe UI", 16F);
-            åkhistorikButton.Location = new Point(228, 234);
+            åkhistorikButton.Location = new Point(228, 278);
             åkhistorikButton.Name = "åkhistorikButton";
-            åkhistorikButton.Size = new Size(224, 38);
+            åkhistorikButton.Size = new Size(417, 47);
             åkhistorikButton.TabIndex = 3;
             åkhistorikButton.Text = "Visa åkhistorik";
             åkhistorikButton.UseVisualStyleBackColor = true;
-            åkhistorikButton.Click += åkhistorikButton_Click;
+            åkhistorikButton.Click += btnVisaHyreshistorik;
             // 
             // hyraFordonButton
             // 
             hyraFordonButton.Font = new Font("Segoe UI", 16F);
             hyraFordonButton.Location = new Point(228, 152);
             hyraFordonButton.Name = "hyraFordonButton";
-            hyraFordonButton.Size = new Size(224, 38);
+            hyraFordonButton.Size = new Size(417, 47);
             hyraFordonButton.TabIndex = 1;
             hyraFordonButton.Text = "Hyra fordon";
             hyraFordonButton.UseVisualStyleBackColor = true;
@@ -73,9 +73,9 @@
             // visaPersonuppgifterButton
             // 
             visaPersonuppgifterButton.Font = new Font("Segoe UI", 16F);
-            visaPersonuppgifterButton.Location = new Point(227, 193);
+            visaPersonuppgifterButton.Location = new Point(227, 214);
             visaPersonuppgifterButton.Name = "visaPersonuppgifterButton";
-            visaPersonuppgifterButton.Size = new Size(225, 38);
+            visaPersonuppgifterButton.Size = new Size(418, 47);
             visaPersonuppgifterButton.TabIndex = 2;
             visaPersonuppgifterButton.Text = "Visa personuppgifter";
             visaPersonuppgifterButton.UseVisualStyleBackColor = true;

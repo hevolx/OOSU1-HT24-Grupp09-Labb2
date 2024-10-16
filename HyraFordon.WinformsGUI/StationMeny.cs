@@ -1,4 +1,5 @@
 ﻿using HyraFordon.Affärslager;
+using HyraFordon.Entiteter;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,12 +14,17 @@ namespace HyraFordon.WinformsGUI
 {
     public partial class StationMeny : Form
     {
+        
         private StationKontroller stationKontroller;
-        public StationMeny()
+        public StationMeny(Användare inloggadAnvändare)
         {
             InitializeComponent();
             stationKontroller = new StationKontroller();
+
         }
+
+
+
         #region "Inte viktigt"
         private void btnStation1_Click(object sender, EventArgs e)
         {
