@@ -81,7 +81,12 @@ namespace HyraFordon.Datalager
             {
                 new Station("Stenbacken station", 5, 3),
                 new Station("Krusbär station", 10, 9),
-                new Station("Granson station", 7, 7)
+                new Station("Granson station", 7, 7),
+                new Station("Krostown station", 7, 7),
+                new Station("Funkytown station", 5, 3),
+                new Station("Greazbeez station", 10, 9),
+                new Station("Tigerhuset station", 7, 7),
+                new Station("Kohagen station", 7, 7)
             };
             #endregion
         }

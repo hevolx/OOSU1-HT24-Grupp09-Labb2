@@ -16,5 +16,13 @@
         {
             get { return namn; }
         }
+        public int AntalFordon
+        {
+            get { return antalFordon; }
+        }
+        public int AntalTillgängligaFordon
+        {
+            get { return antalTillgängligaFordon;  }
+        }
     }
 }
