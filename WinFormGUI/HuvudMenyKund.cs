@@ -30,5 +30,10 @@ namespace WinFormGUI
                                      $"Accessnivå: {användare.person.AccessNivå}";
             MessageBox.Show(personuppgifter, "Personuppgifter", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+
+        private void btnHyrFordon_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

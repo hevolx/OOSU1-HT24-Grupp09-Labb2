@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             btnVisaPersonuppgifter = new Button();
+            btnHyrFordon = new Button();
             SuspendLayout();
             // 
             // btnVisaPersonuppgifter
@@ -41,11 +42,22 @@
             btnVisaPersonuppgifter.UseVisualStyleBackColor = true;
             btnVisaPersonuppgifter.Click += btnVisaPersonuppgifter_Click;
             // 
+            // btnHyrFordon
+            // 
+            btnHyrFordon.Location = new Point(108, 190);
+            btnHyrFordon.Name = "btnHyrFordon";
+            btnHyrFordon.Size = new Size(94, 29);
+            btnHyrFordon.TabIndex = 1;
+            btnHyrFordon.Text = "Hyr fordon";
+            btnHyrFordon.UseVisualStyleBackColor = true;
+            btnHyrFordon.Click += btnHyrFordon_Click;
+            // 
             // HuvudMenyKund
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnHyrFordon);
             Controls.Add(btnVisaPersonuppgifter);
             Name = "HuvudMenyKund";
             Text = "HuvudMenyKund";
@@ -55,5 +67,6 @@
         #endregion
 
         private Button btnVisaPersonuppgifter;
+        private Button btnHyrFordon;
     }
 }

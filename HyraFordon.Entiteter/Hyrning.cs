@@ -2,17 +2,33 @@
 {
     public class Hyrning
     {
-        private int tid { get; set; }
-        private int kostnad { get; set; }
+        public Fordon Fordon { get; set; }
+        public Användare Användare { get; set; }
+        public DateTime StartTid { get; set; }
+        public DateTime SlutTid { get; set; }
+        public decimal Kostnad { get; set; }
+        public Station StartStation { get; set; }
+        public Station SlutStation { get; set; }
 
-        public Hyrning(int tid, int kostnad)
+        public Hyrning(Fordon fordon, Användare användare, Station startStation)
         {
-            this.tid = tid;
-            this.kostnad = kostnad;
+            Fordon = fordon;
+            Användare = användare;
+            StartStation = startStation;
+            StartTid = DateTime.Now;
         }
-        public void hyrningHistorik() // Test metod, ej användbar
+
+        public void AvslutaHyra(Station slutStation)
         {
-            Console.WriteLine($"Din totala tid: {tid} och kostnad: {kostnad}");
+            SlutTid = DateTime.Now;
+            SlutStation = slutStation;
+            Kostnad = BeräknaKostnad();
+        }
+
+        private decimal BeräknaKostnad()
+        {
+            var tidsskillnad = SlutTid - StartTid;
+            return (decimal)tidsskillnad.TotalHours * 100;  // Exempel: 100 kr per timme
         }
     }
 }
