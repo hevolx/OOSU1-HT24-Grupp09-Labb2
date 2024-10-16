@@ -43,7 +43,7 @@ namespace HyraFordon.WinformsGUI
         #endregion
         private void btnVisaFordon_Click(object sender, EventArgs e)
         {
-            string valdStation = txtValdStation.Text;
+            string valdStation = txtValdStation.Text.ToLower();
             var station = stationKontroller.HämtaStation(valdStation);
             if (station != null)
             {

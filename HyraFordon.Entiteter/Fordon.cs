@@ -1,4 +1,7 @@
-﻿namespace HyraFordon.Entiteter
+﻿using System.Net.NetworkInformation;
+using System;
+
+namespace HyraFordon.Entiteter
 {
     public class Fordon
     {
@@ -15,6 +18,10 @@
             this.batteriNivå = batteriNivå;
             this.status = status;
             TillhörStation = tillhörStation;
+        }
+        public override string ToString()
+        {
+            return $"{typ} (ID: {fordonId}, Batterinivå: {batteriNivå}, Status: {status})";
         }
     }
 }

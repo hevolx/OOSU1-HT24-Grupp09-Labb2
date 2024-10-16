@@ -30,6 +30,7 @@
         {
             listBoxFordon = new ListBox();
             btnHyr = new Button();
+            btnAvslutaHyrning = new Button();
             SuspendLayout();
             // 
             // listBoxFordon
@@ -50,11 +51,22 @@
             btnHyr.UseVisualStyleBackColor = true;
             btnHyr.Click += btnHyr_Click;
             // 
+            // btnAvslutaHyrning
+            // 
+            btnAvslutaHyrning.Location = new Point(548, 302);
+            btnAvslutaHyrning.Name = "btnAvslutaHyrning";
+            btnAvslutaHyrning.Size = new Size(94, 29);
+            btnAvslutaHyrning.TabIndex = 2;
+            btnAvslutaHyrning.Text = "Avsluta Hyrning";
+            btnAvslutaHyrning.UseVisualStyleBackColor = true;
+            btnAvslutaHyrning.Click += btnAvslutaHyrning_Click;
+            // 
             // FordonMeny
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnAvslutaHyrning);
             Controls.Add(btnHyr);
             Controls.Add(listBoxFordon);
             Name = "FordonMeny";
@@ -66,5 +78,6 @@
 
         private ListBox listBoxFordon;
         private Button btnHyr;
+        private Button btnAvslutaHyrning;
     }
 }

@@ -61,9 +61,9 @@ namespace HyraFordon.Datalager
             #region "Stationer"
             stationer = new List<Station>()
             {
-                new Station("Station1", 3, 3),
-                new Station("Station2", 3, 3),
-                new Station("Station3", 3, 2)
+                new Station("station1", 3, 3),
+                new Station("station2", 3, 3),
+                new Station("station3", 3, 2)
             };
             
             #endregion
@@ -114,6 +114,20 @@ namespace HyraFordon.Datalager
 
             // Filtrera fordonen som tillhör stationen
             return fordon.Where(f => f.TillhörStation == station).ToList();
+        }
+
+        public void UppdateraFordonStatus(int fordonId, string nyStatus)
+        {
+            var fordonet = fordon.Find(f => f.fordonId == fordonId);
+            if (fordonet != null)
+            {
+                fordonet.status = nyStatus;
+            }
+        }
+
+        public void LäggTillHyresHistorik(Hyrning hyrning)
+        {
+            // Spara hyrningshistorik, t.ex. till en lista eller databas
         }
 
         /// <summary>
