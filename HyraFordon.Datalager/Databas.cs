@@ -9,6 +9,7 @@ namespace HyraFordon.Datalager
         private static List<Användare> användare;
         private static List<Person> personer;
         private static List<Fordon> fordon;
+        private static List<Station> stationer;
 
         private static int fordonID = 1;
 
@@ -34,7 +35,7 @@ namespace HyraFordon.Datalager
             användare = new List<Användare>()
             {
                 new Användare("1", "admin", "Administratör"), 
-                new Användare("ronald@gmail.com", "password1", "Kund"),
+                new Användare("2", "2", "Kund"),
                 new Användare("zlat@gmail.com", "password2", "Kund"),
                 new Användare("justin@gmail.com", "password3", "Kund"),
                 new Användare("love@gmail.com", "admin", "Administratör"),
@@ -47,7 +48,7 @@ namespace HyraFordon.Datalager
             personer = new List<Person>()
             {
                 new Administratör(användare.Find(a => a.MejlAdress == "1"), "Test", "Testsson"),
-                new Kund(användare.Find(a => a.MejlAdress == "ronald@gmail.com"), "Ronald", "Ronaldo"),
+                new Kund(användare.Find(a => a.MejlAdress == "2"), "Ronald", "Ronaldo"),
                 new Kund(användare.Find(a => a.MejlAdress == "zlat@gmail.com"), "Zlat", "Bramovich"),
                 new Kund(användare.Find(a => a.MejlAdress == "justin@gmail.com"), "Justin", "Bäver"),
                 new Administratör(användare.Find(a => a.MejlAdress == "love@gmail.com"), "Love", "Holmgren"),
@@ -55,6 +56,16 @@ namespace HyraFordon.Datalager
                 new Administratör(användare.Find(a => a.MejlAdress == "charlie@gmail.com"), "Charlie", "Löfving")
 
             };
+            #endregion
+
+            #region "Stationer"
+            stationer = new List<Station>()
+            {
+                new Station("Station1", 3, 3),
+                new Station("Station2", 3, 3),
+                new Station("Station3", 3, 2)
+            };
+            
             #endregion
 
             #region "Fordon"
@@ -84,6 +95,11 @@ namespace HyraFordon.Datalager
         public Användare HämtaAnvändare(string mejlAdress)
         {
             return användare.Find(a => a.MejlAdress == mejlAdress);
+        }
+
+        public Station HämtaStation(string stationNamn)
+        {
+            return stationer.Find(a => a.stationNamn == stationNamn);
         }
 
         /// <summary>

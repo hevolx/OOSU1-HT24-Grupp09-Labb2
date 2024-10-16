@@ -35,7 +35,8 @@ namespace HyraFordon.WinformsGUI
 
         private void hyraFordonButton_Click(object sender, EventArgs e)
         {
-
+            StationMeny StationMeny = new StationMeny();
+            StationMeny.Show();
         }
     }
 }

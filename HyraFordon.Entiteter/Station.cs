@@ -2,10 +2,12 @@
 {
     public class Station
     {
-        private int antalFordon { get; set; }
-        private int antalTillgängligaFordon { get; set; }
-        public Station(int antalFordon, int antalTillgängligaFordon)
+        public string stationNamn {  get; set; }
+        public int antalFordon { get; set; }
+        public int antalTillgängligaFordon { get; set; }
+        public Station(string stationNamn, int antalFordon, int antalTillgängligaFordon)
         {
+            this.stationNamn = stationNamn;
             this.antalFordon = antalFordon;
             this.antalTillgängligaFordon = antalTillgängligaFordon;
         }

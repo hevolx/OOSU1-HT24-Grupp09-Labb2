@@ -44,7 +44,7 @@
             huvudMenyLabel.Font = new Font("Segoe UI", 16F);
             huvudMenyLabel.Location = new Point(260, 99);
             huvudMenyLabel.Name = "huvudMenyLabel";
-            huvudMenyLabel.Size = new Size(161, 30);
+            huvudMenyLabel.Size = new Size(196, 37);
             huvudMenyLabel.TabIndex = 0;
             huvudMenyLabel.Text = "- Huvudmeny -";
             // 
@@ -84,28 +84,29 @@
             // inloggadTextLabel
             // 
             inloggadTextLabel.Name = "inloggadTextLabel";
-            inloggadTextLabel.Size = new Size(83, 17);
+            inloggadTextLabel.Size = new Size(104, 20);
             inloggadTextLabel.Text = "Inloggad som:";
             // 
             // inloggadKundLabel
             // 
             inloggadKundLabel.Name = "inloggadKundLabel";
-            inloggadKundLabel.Size = new Size(0, 17);
+            inloggadKundLabel.Size = new Size(0, 20);
             // 
             // kundStatusStrip
             // 
+            kundStatusStrip.ImageScalingSize = new Size(20, 20);
             kundStatusStrip.Items.AddRange(new ToolStripItem[] { inloggadTextLabel, inloggadKundLabel });
-            kundStatusStrip.Location = new Point(0, 439);
+            kundStatusStrip.Location = new Point(0, 552);
             kundStatusStrip.Name = "kundStatusStrip";
-            kundStatusStrip.Size = new Size(684, 22);
+            kundStatusStrip.Size = new Size(893, 26);
             kundStatusStrip.TabIndex = 6;
             kundStatusStrip.Text = "statusStrip";
             // 
             // huvudMenyKundForm
             // 
-            AutoScaleDimensions = new SizeF(12F, 30F);
+            AutoScaleDimensions = new SizeF(15F, 37F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(684, 461);
+            ClientSize = new Size(893, 578);
             Controls.Add(kundStatusStrip);
             Controls.Add(huvudMenyLabel);
             Controls.Add(åkhistorikButton);
