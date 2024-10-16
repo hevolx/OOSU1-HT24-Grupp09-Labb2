@@ -29,11 +29,7 @@ namespace HyraFordon.WinformsGUI
             this.mejlAdress = mejlAdress;
         }
 
-        private void huvudMenyLabel_Click(object sender, EventArgs e)
-        {
-
-        }
-
+        #region "Admin egenskaper"
         private void taBortFordonButton_Click(object sender, EventArgs e)
         {
 
@@ -48,5 +44,24 @@ namespace HyraFordon.WinformsGUI
         {
 
         }
+        #endregion
+
+        #region "Samma som kund"
+        private void visaPersonuppgifterButton_Click(object sender, EventArgs e)
+        {
+            personUppgifterForm personUppgifter = new($"{mejlAdress}");
+            personUppgifter.Show();
+        }
+
+        private void hyraFordonButton_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void åkhistorikButton_Click(object sender, EventArgs e)
+        {
+
+        }
+        #endregion
     }
 }

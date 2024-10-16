@@ -1,6 +1,6 @@
 ﻿namespace HyraFordon.WinformsGUI
 {
-    partial class personUppgifterKundForm
+    partial class personUppgifterForm
     {
         /// <summary>
         /// Required designer variable.

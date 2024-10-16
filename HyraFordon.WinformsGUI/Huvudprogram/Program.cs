@@ -1,4 +1,4 @@
-namespace HyraFordon.WinformsGUI
+namespace HyraFordon.WinformsGUI.Huvudprogram
 {
     internal static class Program
     {

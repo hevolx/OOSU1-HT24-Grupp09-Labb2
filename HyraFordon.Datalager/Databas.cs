@@ -9,6 +9,7 @@ namespace HyraFordon.Datalager
         private static List<Användare> användare;
         private static List<Person> personer;
         private static List<Fordon> fordon;
+        private static List<Station> stationer;
 
         private static int fordonID = 1;
 
@@ -60,12 +61,25 @@ namespace HyraFordon.Datalager
             #region "Fordon"
             fordon = new List<Fordon>()
             {
-                new Fordon(fordonID++, "Scoter", 100, "Tillgänglig"),
-                new Fordon(fordonID++, "Scoter", 50, "Tillgänglig"),
-                new Fordon(fordonID++, "Scoter", 67, "Tillgänglig"),
+                new Fordon(fordonID++, "Elspark", 100, "Tillgänglig"),
+                new Fordon(fordonID++, "Elspark", 50, "Tillgänglig"),
+                new Fordon(fordonID++, "Elspark", 67, "Tillgänglig"),
+                new Fordon(fordonID++, "Elspark", 89, "Tillgänglig"),
+                new Fordon(fordonID++, "Elspark", 20, "Under laddning"),
+                new Fordon(fordonID++, "Scoter", 50, "Trasig"),
+                new Fordon(fordonID++, "Scoter", 67, "Trasig"),
                 new Fordon(fordonID++, "Scoter", 89, "Tillgänglig"),
-                new Fordon(fordonID++, "Scoter", 20, "Laddning"),
+                new Fordon(fordonID++, "Scoter", 20, "Tillgänglig"),
                 new Fordon(fordonID++, "Scoter", 100, "Tillgänglig")
+            };
+            #endregion
+
+            #region "Stationer"
+            stationer = new List<Station>()
+            {
+                new Station("Stenbacken station", 5, 3),
+                new Station("Krusbär station", 10, 9),
+                new Station("Granson station", 7, 7)
             };
             #endregion
         }

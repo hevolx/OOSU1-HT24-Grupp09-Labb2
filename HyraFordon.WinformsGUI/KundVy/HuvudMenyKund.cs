@@ -29,7 +29,7 @@ namespace HyraFordon.WinformsGUI
 
         private void visaPersonuppgifterButton_Click(object sender, EventArgs e)
         {
-            personUppgifterKundForm personUppgifter = new($"{mejlAdress}");
+            personUppgifterForm personUppgifter = new($"{mejlAdress}");
             personUppgifter.Show();
         }
 

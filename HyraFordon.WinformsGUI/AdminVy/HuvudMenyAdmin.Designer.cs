@@ -35,6 +35,9 @@
             adminStatusStrip = new StatusStrip();
             inloggadTextLabel = new ToolStripStatusLabel();
             inloggadAdminLabel = new ToolStripStatusLabel();
+            åkhistorikButton = new Button();
+            visaPersonuppgifterButton = new Button();
+            hyraFordonButton = new Button();
             adminStatusStrip.SuspendLayout();
             SuspendLayout();
             // 
@@ -47,12 +50,11 @@
             huvudMenyLabel.Size = new Size(161, 30);
             huvudMenyLabel.TabIndex = 4;
             huvudMenyLabel.Text = "- Huvudmeny -";
-            huvudMenyLabel.Click += huvudMenyLabel_Click;
             // 
             // taBortFordonButton
             // 
             taBortFordonButton.Font = new Font("Segoe UI", 16F);
-            taBortFordonButton.Location = new Point(231, 287);
+            taBortFordonButton.Location = new Point(119, 287);
             taBortFordonButton.Name = "taBortFordonButton";
             taBortFordonButton.Size = new Size(224, 38);
             taBortFordonButton.TabIndex = 7;
@@ -63,7 +65,7 @@
             // uppdateraFordonButton
             // 
             uppdateraFordonButton.Font = new Font("Segoe UI", 16F);
-            uppdateraFordonButton.Location = new Point(230, 246);
+            uppdateraFordonButton.Location = new Point(118, 246);
             uppdateraFordonButton.Name = "uppdateraFordonButton";
             uppdateraFordonButton.Size = new Size(225, 38);
             uppdateraFordonButton.TabIndex = 6;
@@ -74,7 +76,7 @@
             // läggaTillFordonButton
             // 
             läggaTillFordonButton.Font = new Font("Segoe UI", 16F);
-            läggaTillFordonButton.Location = new Point(231, 205);
+            läggaTillFordonButton.Location = new Point(119, 205);
             läggaTillFordonButton.Name = "läggaTillFordonButton";
             läggaTillFordonButton.Size = new Size(224, 38);
             läggaTillFordonButton.TabIndex = 5;
@@ -102,11 +104,47 @@
             inloggadAdminLabel.Name = "inloggadAdminLabel";
             inloggadAdminLabel.Size = new Size(0, 17);
             // 
+            // åkhistorikButton
+            // 
+            åkhistorikButton.Font = new Font("Segoe UI", 16F);
+            åkhistorikButton.Location = new Point(349, 287);
+            åkhistorikButton.Name = "åkhistorikButton";
+            åkhistorikButton.Size = new Size(224, 38);
+            åkhistorikButton.TabIndex = 11;
+            åkhistorikButton.Text = "Visa åkhistorik";
+            åkhistorikButton.UseVisualStyleBackColor = true;
+            åkhistorikButton.Click += åkhistorikButton_Click;
+            // 
+            // visaPersonuppgifterButton
+            // 
+            visaPersonuppgifterButton.Font = new Font("Segoe UI", 16F);
+            visaPersonuppgifterButton.Location = new Point(348, 246);
+            visaPersonuppgifterButton.Name = "visaPersonuppgifterButton";
+            visaPersonuppgifterButton.Size = new Size(225, 38);
+            visaPersonuppgifterButton.TabIndex = 10;
+            visaPersonuppgifterButton.Text = "Visa personuppgifter";
+            visaPersonuppgifterButton.UseVisualStyleBackColor = true;
+            visaPersonuppgifterButton.Click += visaPersonuppgifterButton_Click;
+            // 
+            // hyraFordonButton
+            // 
+            hyraFordonButton.Font = new Font("Segoe UI", 16F);
+            hyraFordonButton.Location = new Point(349, 205);
+            hyraFordonButton.Name = "hyraFordonButton";
+            hyraFordonButton.Size = new Size(224, 38);
+            hyraFordonButton.TabIndex = 9;
+            hyraFordonButton.Text = "Hyra fordon";
+            hyraFordonButton.UseVisualStyleBackColor = true;
+            hyraFordonButton.Click += hyraFordonButton_Click;
+            // 
             // huvudMenyAdminForm
             // 
             AutoScaleDimensions = new SizeF(12F, 30F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(684, 461);
+            Controls.Add(åkhistorikButton);
+            Controls.Add(visaPersonuppgifterButton);
+            Controls.Add(hyraFordonButton);
             Controls.Add(adminStatusStrip);
             Controls.Add(huvudMenyLabel);
             Controls.Add(taBortFordonButton);
@@ -131,5 +169,8 @@
         private StatusStrip adminStatusStrip;
         private ToolStripStatusLabel inloggadTextLabel;
         private ToolStripStatusLabel inloggadAdminLabel;
+        private Button åkhistorikButton;
+        private Button visaPersonuppgifterButton;
+        private Button hyraFordonButton;
     }
 }
