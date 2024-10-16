@@ -25,7 +25,19 @@ namespace HyraFordon.WinformsGUI
 
         private void btnVisaHyreshistorik(object sender, EventArgs e)
         {
-           
+            if (inloggadAnvändare.HyresHistorik.Count == 0)
+            {
+                MessageBox.Show("Ingen hyreshistorik tillgänglig.");
+                return;
+            }
+
+            string historikText = "Hyreshistorik:\n\n";
+            foreach (var hyrning in inloggadAnvändare.HyresHistorik)
+            {
+                historikText += $"Kostnad: {hyrning.Kostnad} kr, Tidsperiod: {hyrning.StartTid} till {hyrning.SlutTid}\n";
+            }
+
+            MessageBox.Show(historikText);
         }
 
         private void visaPersonuppgifterButton_Click(object sender, EventArgs e)

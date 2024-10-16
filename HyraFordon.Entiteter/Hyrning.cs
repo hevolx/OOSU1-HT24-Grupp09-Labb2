@@ -2,10 +2,10 @@
 {
     public class Hyrning
     {
-        public DateTime StartTid { get; private set; }
-        public DateTime SlutTid { get; private set; }
-        public int Kostnad { get; private set; }
-        public Fordon HyrtFordon { get; private set; }
+        public DateTime StartTid { get; set; }
+        public DateTime SlutTid { get; set; }
+        public int Kostnad { get; set; }
+        public Fordon HyrtFordon { get; set; }
 
         public Hyrning(Fordon hyrtFordon)
         {

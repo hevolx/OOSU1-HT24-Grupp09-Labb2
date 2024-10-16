@@ -7,7 +7,7 @@
         private string mejlAdress { get; set; }
         private string lösenOrd { get; set; }
         private string accessNivå { get; set; }
-        public List<Hyrning> HyresHistorik { get; private set; }
+        public List<Hyrning> HyresHistorik;
         public Användare(string mejlAdress, string lösenOrd, string accessNivå)
         {
             this.mejlAdress = mejlAdress;
