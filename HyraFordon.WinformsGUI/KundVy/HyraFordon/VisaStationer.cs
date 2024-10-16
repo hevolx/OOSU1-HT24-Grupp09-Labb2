@@ -21,6 +21,7 @@ namespace HyraFordon.WinformsGUI.KundVy.HyraFordon
             InitializeComponent();
             stationKontroller = new StationKontroller();
             LaddaStationer();
+            string stationInfo;
         }
         private void LaddaStationer()
         {
@@ -41,6 +42,7 @@ namespace HyraFordon.WinformsGUI.KundVy.HyraFordon
         private void tillVisaFordonButton_Click(object sender, EventArgs e)
         {
             visaFordonForm visaFordon = new visaFordonForm();
+            visaFordon.Show();
         }
     }
 }

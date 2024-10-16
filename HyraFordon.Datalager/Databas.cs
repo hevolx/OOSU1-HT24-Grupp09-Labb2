@@ -60,33 +60,29 @@ namespace HyraFordon.Datalager
             };
             #endregion
 
-            #region "Fordon"
-            fordon = new List<Fordon>()
-            {
-                new Fordon(fordonID++, "Elspark", 100, "Tillgänglig"),
-                new Fordon(fordonID++, "Elspark", 50, "Tillgänglig"),
-                new Fordon(fordonID++, "Elspark", 67, "Tillgänglig"),
-                new Fordon(fordonID++, "Elspark", 89, "Tillgänglig"),
-                new Fordon(fordonID++, "Elspark", 20, "Under laddning"),
-                new Fordon(fordonID++, "Scoter", 50, "Trasig"),
-                new Fordon(fordonID++, "Scoter", 67, "Trasig"),
-                new Fordon(fordonID++, "Scoter", 89, "Tillgänglig"),
-                new Fordon(fordonID++, "Scoter", 20, "Tillgänglig"),
-                new Fordon(fordonID++, "Scoter", 100, "Tillgänglig")
-            };
-            #endregion
-
             #region "Stationer"
             stationer = new List<Station>()
             {
+
                 new Station("Stenbacken station", 5, 3),
                 new Station("Krusbär station", 10, 9),
                 new Station("Granson station", 7, 7),
-                new Station("Krostown station", 7, 7),
-                new Station("Funkytown station", 5, 3),
-                new Station("Greazbeez station", 10, 9),
-                new Station("Tigerhuset station", 7, 7),
-                new Station("Kohagen station", 7, 7)
+            };
+            #endregion
+
+            #region "Fordon"
+            fordon = new List<Fordon>()
+            {
+                new Fordon(fordonID++, "Elspark", 100, "Tillgänglig", placeradStation[0]),
+                new Fordon(fordonID++, "Elspark", 50, "Tillgänglig", placeradStation[0]),
+                new Fordon(fordonID++, "Elspark", 67, "Tillgänglig", placeradStation[0]),
+                new Fordon(fordonID++, "Elspark", 89, "Tillgänglig", placeradStation[0]),
+                new Fordon(fordonID++, "Elspark", 20, "Under laddning", placeradStation[0]),
+                new Fordon(fordonID++, "Scoter", 50, "Trasig", placeradStation[1]),
+                new Fordon(fordonID++, "Scoter", 67, "Trasig", placeradStation[1]),
+                new Fordon(fordonID++, "Scoter", 89, "Tillgänglig", placeradStation[1]),
+                new Fordon(fordonID++, "Scoter", 20, "Tillgänglig", placeradStation[2]),
+                new Fordon(fordonID++, "Scoter", 100, "Tillgänglig", placeradStation[2])
             };
             #endregion
         }
