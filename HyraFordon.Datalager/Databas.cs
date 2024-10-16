@@ -71,12 +71,12 @@ namespace HyraFordon.Datalager
             #region "Fordon"
             fordon = new List<Fordon>()
             {
-                new Fordon(fordonID++, "Scoter", 100, "Tillgänglig"),
-                new Fordon(fordonID++, "Scoter", 50, "Tillgänglig"),
-                new Fordon(fordonID++, "Scoter", 67, "Tillgänglig"),
-                new Fordon(fordonID++, "Scoter", 89, "Tillgänglig"),
-                new Fordon(fordonID++, "Scoter", 20, "Laddning"),
-                new Fordon(fordonID++, "Scoter", 100, "Tillgänglig")
+                new Fordon(fordonID++, "Scoter", 100, "Tillgänglig", stationer[0]),
+                new Fordon(fordonID++, "Scoter", 50, "Tillgänglig", stationer[0]),
+                new Fordon(fordonID++, "Scoter", 67, "Tillgänglig", stationer[1]),
+                new Fordon(fordonID++, "Scoter", 89, "Tillgänglig", stationer[1]),
+                new Fordon(fordonID++, "Scoter", 20, "Laddning", stationer[2]),
+                new Fordon(fordonID++, "Scoter", 100, "Tillgänglig", stationer[2])
             };
             #endregion
         }

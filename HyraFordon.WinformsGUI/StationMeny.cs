@@ -19,7 +19,7 @@ namespace HyraFordon.WinformsGUI
             InitializeComponent();
             stationKontroller = new StationKontroller();
         }
-
+        #region "Inte viktigt"
         private void btnStation1_Click(object sender, EventArgs e)
         {
 
@@ -40,15 +40,17 @@ namespace HyraFordon.WinformsGUI
             
 
         }
-
+        #endregion
         private void btnVisaFordon_Click(object sender, EventArgs e)
         {
             string valdStation = txtValdStation.Text;
             var station = stationKontroller.HämtaStation(valdStation);
             if (station != null)
             {
-                // Visa information om stationen, t.ex. stationens namn och antal fordon
-                MessageBox.Show($"Namn: {station.stationNamn}, Antal fordon: {station.antalFordon}, Tillgängliga fordon: {station.antalTillgängligaFordon}");
+                FordonMeny FordonMeny = new FordonMeny();
+                FordonMeny.Show();
+
+
             }
             else
             {
