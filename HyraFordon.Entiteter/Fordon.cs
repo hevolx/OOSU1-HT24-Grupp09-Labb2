@@ -2,11 +2,12 @@
 {
     public class Fordon
     {
-        private int fordonId { get; set; }
-        private string typ { get; set; }
-        private int batteriNivå { get; set; }
-        private string status { get; set; }
-        private Station TillhörStation { get; set; }
+        public int fordonId { get; set; }
+        public string typ { get; set; }
+        public int batteriNivå { get; set; }
+        public string status { get; set; }
+        public Station TillhörStation { get; set; }
+
         public Fordon(int fordonId, string typ, int batteriNivå, string status, Station tillhörStation)
         {
             this.fordonId = fordonId;

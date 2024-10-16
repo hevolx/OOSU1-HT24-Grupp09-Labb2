@@ -106,6 +106,7 @@
             Controls.Add(btnStation1);
             Name = "StationMeny";
             Text = "StationMeny";
+            Load += StationMeny_Load;
             ResumeLayout(false);
             PerformLayout();
         }

@@ -28,17 +28,17 @@
         /// </summary>
         private void InitializeComponent()
         {
-            listBox1 = new ListBox();
+            listBoxFordon = new ListBox();
             btnHyr = new Button();
             SuspendLayout();
             // 
-            // listBox1
+            // listBoxFordon
             // 
-            listBox1.FormattingEnabled = true;
-            listBox1.Location = new Point(165, 55);
-            listBox1.Name = "listBox1";
-            listBox1.Size = new Size(150, 104);
-            listBox1.TabIndex = 0;
+            listBoxFordon.FormattingEnabled = true;
+            listBoxFordon.Location = new Point(165, 55);
+            listBoxFordon.Name = "listBoxFordon";
+            listBoxFordon.Size = new Size(404, 104);
+            listBoxFordon.TabIndex = 0;
             // 
             // btnHyr
             // 
@@ -56,7 +56,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
             Controls.Add(btnHyr);
-            Controls.Add(listBox1);
+            Controls.Add(listBoxFordon);
             Name = "FordonMeny";
             Text = "FordonMeny";
             ResumeLayout(false);
@@ -64,7 +64,7 @@
 
         #endregion
 
-        private ListBox listBox1;
+        private ListBox listBoxFordon;
         private Button btnHyr;
     }
 }

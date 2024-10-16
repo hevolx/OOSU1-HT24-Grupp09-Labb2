@@ -37,7 +37,7 @@ namespace HyraFordon.WinformsGUI
 
         private void txtValdStation_Click(object sender, EventArgs e)
         {
-            
+
 
         }
         #endregion
@@ -47,7 +47,7 @@ namespace HyraFordon.WinformsGUI
             var station = stationKontroller.HämtaStation(valdStation);
             if (station != null)
             {
-                FordonMeny FordonMeny = new FordonMeny();
+                FordonMeny FordonMeny = new FordonMeny(station);
                 FordonMeny.Show();
 
 
@@ -56,6 +56,11 @@ namespace HyraFordon.WinformsGUI
             {
                 MessageBox.Show("Stationen hittades inte.");
             }
+        }
+
+        private void StationMeny_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

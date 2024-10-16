@@ -74,8 +74,8 @@ namespace HyraFordon.Datalager
                 new Fordon(fordonID++, "Scoter", 100, "Tillgänglig", stationer[0]),
                 new Fordon(fordonID++, "Scoter", 50, "Tillgänglig", stationer[0]),
                 new Fordon(fordonID++, "Scoter", 67, "Tillgänglig", stationer[1]),
-                new Fordon(fordonID++, "Scoter", 89, "Tillgänglig", stationer[1]),
-                new Fordon(fordonID++, "Scoter", 20, "Laddning", stationer[2]),
+                new Fordon(fordonID++, "Elspark", 89, "Tillgänglig", stationer[1]),
+                new Fordon(fordonID++, "Elspark", 20, "Laddning", stationer[2]),
                 new Fordon(fordonID++, "Scoter", 100, "Tillgänglig", stationer[2])
             };
             #endregion
@@ -100,6 +100,20 @@ namespace HyraFordon.Datalager
         public Station HämtaStation(string stationNamn)
         {
             return stationer.Find(a => a.stationNamn == stationNamn);
+        }
+        public List<Fordon> HämtaFordonsFörStation(string stationNamn)
+        {
+            // Hämta stationen baserat på namn
+            Station station = stationer.Find(s => s.stationNamn == stationNamn);
+
+            // Kontrollera om stationen finns
+            if (station == null)
+            {
+                return new List<Fordon>(); // Återvänd en tom lista om stationen inte hittas
+            }
+
+            // Filtrera fordonen som tillhör stationen
+            return fordon.Where(f => f.TillhörStation == station).ToList();
         }
 
         /// <summary>
