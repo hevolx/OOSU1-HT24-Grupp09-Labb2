@@ -34,13 +34,14 @@ namespace HyraFordon.WinformsGUI.KundVy.HyraFordon
             // Lägg till varje station till ListBox
             foreach (Station station in stationer)
             {
-                string stationInfo = $"{station.Namn}\t| Antal fordon: {station.AntalFordon}\t| Tillgängliga: {station.AntalTillgängligaFordon}";
+                string stationInfo = $"{station.StationNamn}\t| Antal fordon: {station.AntalFordon}\t| Tillgängliga: {station.AntalTillgängligaFordon}";
                 stationerListBox.Items.Add(stationInfo);
             }
         }
 
         private void tillVisaFordonButton_Click(object sender, EventArgs e)
         {
+
             visaFordonForm visaFordon = new visaFordonForm();
             visaFordon.Show();
         }

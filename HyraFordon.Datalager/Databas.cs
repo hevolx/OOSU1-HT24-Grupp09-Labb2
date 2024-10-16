@@ -73,16 +73,16 @@ namespace HyraFordon.Datalager
             #region "Fordon"
             fordon = new List<Fordon>()
             {
-                new Fordon(fordonID++, "Elspark", 100, "Tillgänglig", placeradStation[0]),
-                new Fordon(fordonID++, "Elspark", 50, "Tillgänglig", placeradStation[0]),
-                new Fordon(fordonID++, "Elspark", 67, "Tillgänglig", placeradStation[0]),
-                new Fordon(fordonID++, "Elspark", 89, "Tillgänglig", placeradStation[0]),
-                new Fordon(fordonID++, "Elspark", 20, "Under laddning", placeradStation[0]),
-                new Fordon(fordonID++, "Scoter", 50, "Trasig", placeradStation[1]),
-                new Fordon(fordonID++, "Scoter", 67, "Trasig", placeradStation[1]),
-                new Fordon(fordonID++, "Scoter", 89, "Tillgänglig", placeradStation[1]),
-                new Fordon(fordonID++, "Scoter", 20, "Tillgänglig", placeradStation[2]),
-                new Fordon(fordonID++, "Scoter", 100, "Tillgänglig", placeradStation[2])
+                new Fordon(fordonID++, "Elspark", 100, "Tillgänglig", stationer[0]),
+                new Fordon(fordonID++, "Elspark", 50, "Tillgänglig", stationer[0]),
+                new Fordon(fordonID++, "Elspark", 67, "Tillgänglig", stationer[0]),
+                new Fordon(fordonID++, "Elspark", 89, "Tillgänglig", stationer[0]),
+                new Fordon(fordonID++, "Elspark", 20, "Under laddning", stationer[0]),
+                new Fordon(fordonID++, "Scoter", 50, "Trasig", stationer[1]),
+                new Fordon(fordonID++, "Scoter", 67, "Trasig", stationer[1]),
+                new Fordon(fordonID++, "Scoter", 89, "Tillgänglig", stationer[1]),
+                new Fordon(fordonID++, "Scoter", 20, "Tillgänglig", stationer[2]),
+                new Fordon(fordonID++, "Scoter", 100, "Tillgänglig", stationer[2])
             };
             #endregion
         }
@@ -96,6 +96,20 @@ namespace HyraFordon.Datalager
         public List<Användare> HämtaAnvändare()
         {
             return new List<Användare>(användare);
+        }
+        public Station HämtaStation(string stationNamn)
+        {
+            return stationer.Find(a => a.StationNamn == stationNamn);
+        }
+        public List<Fordon> HämtaFordonetStation(string stationNamn)
+        {
+            Station station = stationer.Find(s => s.StationNamn == stationNamn);
+
+            if (station == null)
+            {
+                return new List<Fordon>();
+            }
+            return fordon.Where(f => f.TillhörStation == station).ToList();
         }
 
         /// <summary>

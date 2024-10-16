@@ -6,10 +6,10 @@
         private string typ { get; set; }
         private int batteriNivå { get; set; }
         private string status { get; set; }
-        private Station placeradStation { get; set; }
-        public Fordon(int fordonID, string typ, int batteriNivå, string status, Station placeradStation)
+        private Station tillhörStation { get; set; }
+        public Fordon(int fordonID, string typ, int batteriNivå, string status, Station tillhörStation)
         {
-            this.placeradStation = placeradStation;
+            this.tillhörStation = tillhörStation;
             this.fordonID = fordonID;
             this.typ = typ;
             this.batteriNivå = batteriNivå;
@@ -24,9 +24,9 @@
         {
             get { return status; }
         }
-        public Station PlaceradStation
+        public Station TillhörStation
         {
-            get { return placeradStation; }
+            get { return tillhörStation; }
         }
     }
 }

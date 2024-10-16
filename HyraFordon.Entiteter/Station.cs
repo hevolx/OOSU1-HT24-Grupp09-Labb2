@@ -3,19 +3,19 @@
     public class Station
     {
         private List<Fordon> fordonPåStation { get; set; }
-        private string namn { get; set; }
+        private string stationNamn { get; set; }
         private int antalFordon { get; set; }
         private int antalTillgängligaFordon { get; set; }
-        public Station(string namn, int antalFordon, int antalTillgängligaFordon)
+        public Station(string stationNamn, int antalFordon, int antalTillgängligaFordon)
         {
-            this.fordonPåStation = fordonPåStation;
-            this.namn = namn;
+            this.fordonPåStation = new List<Fordon>();
+            this.stationNamn = stationNamn;
             this.antalFordon = antalFordon;
             this.antalTillgängligaFordon = antalTillgängligaFordon;
         }
-        public string Namn
+        public string StationNamn
         {
-            get { return namn; }
+            get { return stationNamn; }
         }
         public int AntalFordon
         {

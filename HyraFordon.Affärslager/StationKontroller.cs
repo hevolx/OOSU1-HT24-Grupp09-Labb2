@@ -19,5 +19,9 @@ namespace HyraFordon.Affärslager
         {
             return stationRepository.HämtaStationer();
         }
+        public List<Fordon> HämtaFordonetStation(string stationNamn)
+        {
+            return stationRepository.HämtaFordonetStation(stationNamn);
+        }
     }
 }
