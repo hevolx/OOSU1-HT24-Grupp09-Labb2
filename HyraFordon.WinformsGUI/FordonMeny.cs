@@ -21,16 +21,17 @@ namespace HyraFordon.WinformsGUI
         private Hyrning aktuellHyrning;
         private Användare inloggadAnvändare;
 
-        public FordonMeny(Station station)
+        public FordonMeny(Station station, Användare inloggadAnvändare)
         {
             InitializeComponent();
             stationKontroller = new StationKontroller();
             selectedStation = station;
-            VisaFordonsLista();
             this.inloggadAnvändare = inloggadAnvändare;
+            VisaFordonsLista(inloggadAnvändare); //??
+            
             
         }
-        private void VisaFordonsLista()
+        private void VisaFordonsLista(Användare inloggadAnvändare) //??
         {
             listBoxFordon.Items.Clear(); // Rensa listan först
             var fordonLista = stationKontroller.HämtaFordonsFörStation(selectedStation.stationNamn);
@@ -72,7 +73,7 @@ namespace HyraFordon.WinformsGUI
         {
             if (aktuellHyrning != null)
             {
-                aktuellHyrning.AvslutaHyra();
+                aktuellHyrning.AvslutaHyra(inloggadAnvändare);//??
                 MessageBox.Show($"Hyra avslutad! Kostnad: {aktuellHyrning.Kostnad} kr");
 
                 // Uppdatera status för fordon i databasen och spara hyreshistorik

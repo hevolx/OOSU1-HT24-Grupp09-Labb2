@@ -14,12 +14,16 @@ namespace HyraFordon.WinformsGUI
 {
     public partial class StationMeny : Form
     {
-        
+        private Användare inloggadAnvändare; //Lagt till
+        private AnvändareKontroller användareKontroller { get; set; }
+        private PersonKontroller personKontroller { get; set; }
         private StationKontroller stationKontroller;
         public StationMeny(Användare inloggadAnvändare)
         {
             InitializeComponent();
+            this.inloggadAnvändare = inloggadAnvändare; //Lagt till
             stationKontroller = new StationKontroller();
+            
 
         }
 
@@ -53,7 +57,7 @@ namespace HyraFordon.WinformsGUI
             var station = stationKontroller.HämtaStation(valdStation);
             if (station != null)
             {
-                FordonMeny FordonMeny = new FordonMeny(station);
+                FordonMeny FordonMeny = new FordonMeny(station, inloggadAnvändare); //Lagt till
                 FordonMeny.Show();
 
 

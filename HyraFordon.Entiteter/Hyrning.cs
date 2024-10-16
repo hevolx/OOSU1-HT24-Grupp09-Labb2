@@ -13,7 +13,7 @@
             HyrtFordon = hyrtFordon;
             Kostnad = 0; // Initieras till 0, uppdateras vid avslut
         }
-        public void AvslutaHyra()
+        public void AvslutaHyra(Användare inloggadAnvändare)//??
         {
             SlutTid = DateTime.Now;
             BeräknaKostnad();
