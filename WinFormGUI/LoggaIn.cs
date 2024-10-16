@@ -41,10 +41,20 @@ namespace WinFormGUI
 
             if (session != null)
             {
-                // Om inloggningen lyckades, öppna huvudsidan
-                HuvudMenyKund huvudMeny = new HuvudMenyKund(session);
-                huvudMeny.Show();
-                this.Hide(); // Stäng inloggningsfönstret
+                if (lösenord == "admin")
+                {
+                    HuvudMenyAdmin huvudMenyAdmin = new HuvudMenyAdmin();
+                    huvudMenyAdmin.Show();
+                }
+
+                else
+                {
+                    // Om inloggningen lyckades, öppna huvudsidan
+                    HuvudMenyKund huvudMeny = new HuvudMenyKund(session);
+                    huvudMeny.Show();
+                    this.Hide(); // Stäng inloggningsfönstret
+                }
+                
             }
             else
             {
