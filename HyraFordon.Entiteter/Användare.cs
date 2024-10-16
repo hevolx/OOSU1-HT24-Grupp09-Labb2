@@ -3,13 +3,15 @@
     public class Användare
     {
         //private Person person {get; set; }
-        private Person person { get; set; }
+        public Person person { get; set; }
         private string mejlAdress { get; set; }
         private string lösenOrd { get; set; }
-        public Användare(string mejlAdress, string lösenOrd)
+        private string accessNivå { get; set; }
+        public Användare(string mejlAdress, string lösenOrd, string accessNivå)
         {
             this.mejlAdress = mejlAdress;
             this.lösenOrd = lösenOrd;
+            this.accessNivå = accessNivå;
         }
         public bool VerifieraLösenord(string inmatatLösenord)
         {
@@ -19,9 +21,14 @@
         {
             get { return mejlAdress; }
         }
-        public string LösenOrd
+        //public string LösenOrd
+        //{
+        //    get { return lösenOrd; }
+        //}
+        public string AccessNivå
         {
-            get { return lösenOrd; }
+            get { return accessNivå; }
+            set { accessNivå = value; }
         }
         public string förNamn
         {

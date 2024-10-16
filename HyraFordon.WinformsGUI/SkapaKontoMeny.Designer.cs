@@ -37,6 +37,7 @@
             efterNamnLabel = new Label();
             förNamnText = new TextBox();
             förNamnLabel = new Label();
+            dupliceradMejlAdressText = new Label();
             SuspendLayout();
             // 
             // registreraButton
@@ -113,11 +114,20 @@
             förNamnLabel.TabIndex = 24;
             förNamnLabel.Text = "Förnamn";
             // 
+            // dupliceradMejlAdressText
+            // 
+            dupliceradMejlAdressText.AutoSize = true;
+            dupliceradMejlAdressText.Location = new Point(51, 383);
+            dupliceradMejlAdressText.Name = "dupliceradMejlAdressText";
+            dupliceradMejlAdressText.Size = new Size(0, 30);
+            dupliceradMejlAdressText.TabIndex = 28;
+            // 
             // skapaKontoMenyForm
             // 
             AutoScaleDimensions = new SizeF(12F, 30F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(684, 461);
+            Controls.Add(dupliceradMejlAdressText);
             Controls.Add(efterNamnText);
             Controls.Add(efterNamnLabel);
             Controls.Add(förNamnText);
@@ -146,5 +156,6 @@
         private Label efterNamnLabel;
         private TextBox förNamnText;
         private Label förNamnLabel;
+        private Label dupliceradMejlAdressText;
     }
 }

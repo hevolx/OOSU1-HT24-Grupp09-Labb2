@@ -8,6 +8,7 @@ namespace HyraFordon.WinformsGUI
         public AnvändareKontroller användareKontroller { get; set; }
         private string inloggadKund;
         private string mejlAdress;
+        private string lösenOrd;
         public huvudMenyKundForm(string mejlAdress, string meddelande)
         {
             InitializeComponent();
@@ -18,6 +19,7 @@ namespace HyraFordon.WinformsGUI
             användareKontroller = new AnvändareKontroller();
 
             this.mejlAdress = mejlAdress;
+            
         }
 
         private void åkhistorikButton_Click(object sender, EventArgs e)

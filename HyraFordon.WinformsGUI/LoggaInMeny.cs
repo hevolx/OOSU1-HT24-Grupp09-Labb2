@@ -21,27 +21,29 @@ namespace HyraFordon.WinformsGUI
 
             if (användare != null && användare.VerifieraLösenord(lösenOrdText.Text))
             {
-                string accessNivå;
+                // Hämta personuppgifterna och koppla till användaren
+                Person person = personKontroller.HämtaPerson(mejlAdressText.Text);
+                användare.person = person; // Koppla person till användaren
+
                 if (lösenOrdText.Text == "admin")
                 {
-                    accessNivå = "Administratör";
+                    användare.AccessNivå = "Administratör";
                 }
-                else { accessNivå = "Kund"; }
+                else { användare.AccessNivå = "Kund"; }
                 // Gör hämta metod för att hämta objektet.
                 switch (lösenOrdText.Text)
                 {
                     case "admin":
                         {
-                            huvudMenyKundForm adminMeny = new($"{mejlAdressText.Text}", $"{användare.förNamn} {användare.efterNamn}");
+                            huvudMenyAdminForm adminMeny = new huvudMenyAdminForm($"{mejlAdressText.Text}", $"{användare.förNamn} {användare.efterNamn} | {användare.AccessNivå}");
                             adminMeny.Show();
                             break;
                         }
                     default:
                         {
+                            huvudMenyKundForm kundMeny = new huvudMenyKundForm($"{mejlAdressText.Text}", $"{användare.förNamn} {användare.efterNamn} | {användare.AccessNivå}");
+                            kundMeny.Show();
                             break;
-                            //    huvudMenyAdminForm kundMeny = new huvudMenyAdminForm($"{användare.Person.Förnamn} {användare.Person.Efternamn} | {accessNivå}");
-                            //    kundMeny.Show();
-                            //    break;
                         }
                 }
             }

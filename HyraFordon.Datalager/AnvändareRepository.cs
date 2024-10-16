@@ -15,18 +15,11 @@ namespace HyraFordon.Datalager
         {
             return databas.HämtaAnvändare();
         }
-        //public Användare HämtaAnvändaren(int användarID)
-        //{
-        //    return databas.HämtaAnvändare(användarID);
-        //}
+        
         public Användare HämtaAnvändaren(string mejlAdress)
         {
             return databas.HämtaAnvändare(mejlAdress);
         }
-        //public Användare SkapaAnvändaren(Person person, string mejlAdress, string lösenOrd)
-        //{
-        //    return databas.SkapaAnvändare(person, mejlAdress, lösenOrd);
-        //}
         #endregion
     }
 }

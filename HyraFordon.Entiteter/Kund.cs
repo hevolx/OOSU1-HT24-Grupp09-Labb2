@@ -3,8 +3,8 @@
     public class Kund : Person
     {
         //private string accessNivå { get; set; }
-        public Kund(Användare användare, string förNamn, string efterNamn, string accessNivå)
-            : base(användare, förNamn, efterNamn, accessNivå)
+        public Kund(Användare användare, string förNamn, string efterNamn)
+            : base(användare, förNamn, efterNamn)
         {
             //this.accessNivå = accessNivå;
         }

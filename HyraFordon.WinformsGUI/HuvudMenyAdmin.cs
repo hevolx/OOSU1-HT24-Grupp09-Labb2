@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HyraFordon.Affärslager;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,12 +13,20 @@ namespace HyraFordon.WinformsGUI
 {
     public partial class huvudMenyAdminForm : Form
     {
+        public PersonKontroller personKontroller { get; set; }
+        public AnvändareKontroller användareKontroller { get; set; }
         private string inloggadAdmin;
-        public huvudMenyAdminForm(string message)
+        private string mejlAdress;
+        public huvudMenyAdminForm(string mejlAdress, string meddelande)
         {
             InitializeComponent();
-            inloggadAdmin = message;
+            inloggadAdmin = meddelande;
             inloggadAdminLabel.Text = inloggadAdmin;
+
+            personKontroller = new PersonKontroller();
+            användareKontroller = new AnvändareKontroller();
+
+            this.mejlAdress = mejlAdress;
         }
 
         private void huvudMenyLabel_Click(object sender, EventArgs e)

@@ -13,9 +13,10 @@ namespace HyraFordon.WinformsGUI
             InitializeComponent();
             personKontroller = new PersonKontroller();
 
+
             hämtaPersonuppgift = mejlAdress;
 
-            hämtaPersonuppgift = personKontroller.HämtaPersonuppgifter(mejlAdress);
+            hämtaPersonuppgift = personKontroller.VisaPersonuppgifter(mejlAdress);
             personUppgifterLabel.Text = hämtaPersonuppgift;
         }
     }
