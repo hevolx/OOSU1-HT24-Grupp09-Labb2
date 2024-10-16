@@ -1,4 +1,5 @@
 ﻿using HyraFordon.Affärslager;
+using HyraFordon.WinformsGUI.KundVy.HyraFordon;
 
 namespace HyraFordon.WinformsGUI
 {
@@ -35,7 +36,8 @@ namespace HyraFordon.WinformsGUI
 
         private void hyraFordonButton_Click(object sender, EventArgs e)
         {
-
+            visaStationerForm hyraFordon = new visaStationerForm();
+            hyraFordon.Show();
         }
     }
 }

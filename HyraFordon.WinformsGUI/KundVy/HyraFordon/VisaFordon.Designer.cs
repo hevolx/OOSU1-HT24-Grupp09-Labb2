@@ -28,13 +28,24 @@
         /// </summary>
         private void InitializeComponent()
         {
+            tillVisaFordonButton = new Button();
             SuspendLayout();
+            // 
+            // tillVisaFordonButton
+            // 
+            tillVisaFordonButton.Location = new Point(588, 408);
+            tillVisaFordonButton.Name = "tillVisaFordonButton";
+            tillVisaFordonButton.Size = new Size(84, 41);
+            tillVisaFordonButton.TabIndex = 0;
+            tillVisaFordonButton.Text = "->";
+            tillVisaFordonButton.UseVisualStyleBackColor = true;
             // 
             // visaFordonForm
             // 
             AutoScaleDimensions = new SizeF(12F, 30F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(684, 461);
+            Controls.Add(tillVisaFordonButton);
             Font = new Font("Segoe UI", 16F);
             Margin = new Padding(5, 6, 5, 6);
             Name = "visaFordonForm";
@@ -43,5 +54,7 @@
         }
 
         #endregion
+
+        private Button tillVisaFordonButton;
     }
 }

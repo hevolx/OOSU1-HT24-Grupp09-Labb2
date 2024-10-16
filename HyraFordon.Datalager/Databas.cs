@@ -35,6 +35,7 @@ namespace HyraFordon.Datalager
             användare = new List<Användare>()
             {
                 new Användare("1", "admin", "Administratör"), 
+                new Användare("2", "2", "Kund"),
                 new Användare("ronald@gmail.com", "password1", "Kund"),
                 new Användare("zlat@gmail.com", "password2", "Kund"),
                 new Användare("justin@gmail.com", "password3", "Kund"),
@@ -48,6 +49,7 @@ namespace HyraFordon.Datalager
             personer = new List<Person>()
             {
                 new Administratör(användare.Find(a => a.MejlAdress == "1"), "Test", "Testsson"),
+                new Kund(användare.Find(a => a.MejlAdress == "2"), "2", "2"),
                 new Kund(användare.Find(a => a.MejlAdress == "ronald@gmail.com"), "Ronald", "Ronaldo"),
                 new Kund(användare.Find(a => a.MejlAdress == "zlat@gmail.com"), "Zlat", "Bramovich"),
                 new Kund(användare.Find(a => a.MejlAdress == "justin@gmail.com"), "Justin", "Bäver"),
@@ -83,8 +85,13 @@ namespace HyraFordon.Datalager
             };
             #endregion
         }
+        
 
         #region "Hämta metoder"
+        public List<Station> HämtaStationer()
+        {
+            return new List<Station>(stationer);
+        }
         public List<Användare> HämtaAnvändare()
         {
             return new List<Användare>(användare);
