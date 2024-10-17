@@ -34,10 +34,11 @@
             // 
             // loggaInButton
             // 
-            loggaInButton.Font = new Font("Segoe UI", 16F);
-            loggaInButton.Location = new Point(282, 175);
+            loggaInButton.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            loggaInButton.Location = new Point(310, 187);
+            loggaInButton.Margin = new Padding(2, 2, 2, 2);
             loggaInButton.Name = "loggaInButton";
-            loggaInButton.Size = new Size(152, 57);
+            loggaInButton.Size = new Size(180, 40);
             loggaInButton.TabIndex = 1;
             loggaInButton.Text = "Logga in";
             loggaInButton.UseVisualStyleBackColor = true;
@@ -45,10 +46,11 @@
             // 
             // registreraKontoButton
             // 
-            registreraKontoButton.Font = new Font("Segoe UI", 16F);
-            registreraKontoButton.Location = new Point(249, 238);
+            registreraKontoButton.Font = new Font("Segoe UI", 12F);
+            registreraKontoButton.Location = new Point(310, 233);
+            registreraKontoButton.Margin = new Padding(2, 2, 2, 2);
             registreraKontoButton.Name = "registreraKontoButton";
-            registreraKontoButton.Size = new Size(224, 61);
+            registreraKontoButton.Size = new Size(180, 40);
             registreraKontoButton.TabIndex = 2;
             registreraKontoButton.Text = "Registrera konto";
             registreraKontoButton.UseVisualStyleBackColor = true;
@@ -56,13 +58,13 @@
             // 
             // startMenyForm
             // 
-            AutoScaleDimensions = new SizeF(15F, 37F);
+            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(684, 461);
+            ClientSize = new Size(778, 444);
             Controls.Add(registreraKontoButton);
             Controls.Add(loggaInButton);
-            Font = new Font("Segoe UI", 16F);
-            Margin = new Padding(5, 6, 5, 6);
+            Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            Margin = new Padding(4, 4, 4, 4);
             Name = "startMenyForm";
             Text = "Startmeny";
             ResumeLayout(false);

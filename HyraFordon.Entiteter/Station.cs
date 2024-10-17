@@ -2,7 +2,7 @@
 {
     public class Station
     {
-        private string stationNamn {  get; set; }
+        private string stationNamn { get; set; }
         private int antalFordon { get; set; }
         private int antalTillgängligaFordon { get; set; }
         private List<Fordon> FordonList { get; set; }
@@ -20,12 +20,12 @@
 
         public int AntalFordon
         {
-            get { return antalFordon; }
+            get { return FordonList.Count; }
         }
 
         public int AntalTillgängligaFordon
         {
-            get { return antalTillgängligaFordon; }
+            get { return FordonList.Count(f => f.status == "Tillgänglig"); }
         }
 
         // ToString-metod för att visa stationens information i ListBox

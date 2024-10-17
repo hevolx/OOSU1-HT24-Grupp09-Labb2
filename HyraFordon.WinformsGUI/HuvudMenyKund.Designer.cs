@@ -42,10 +42,10 @@
             // 
             huvudMenyLabel.AutoSize = true;
             huvudMenyLabel.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            huvudMenyLabel.Location = new Point(310, 135);
+            huvudMenyLabel.Location = new Point(261, 120);
             huvudMenyLabel.Margin = new Padding(2, 0, 2, 0);
             huvudMenyLabel.Name = "huvudMenyLabel";
-            huvudMenyLabel.Size = new Size(187, 32);
+            huvudMenyLabel.Size = new Size(277, 48);
             huvudMenyLabel.TabIndex = 0;
             huvudMenyLabel.Text = "- Huvudmeny -";
             // 
@@ -53,7 +53,7 @@
             // 
             åkhistorikButton.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             åkhistorikButton.Location = new Point(310, 260);
-            åkhistorikButton.Margin = new Padding(2, 2, 2, 2);
+            åkhistorikButton.Margin = new Padding(2);
             åkhistorikButton.Name = "åkhistorikButton";
             åkhistorikButton.Size = new Size(180, 40);
             åkhistorikButton.TabIndex = 3;
@@ -65,7 +65,7 @@
             // 
             hyraFordonButton.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             hyraFordonButton.Location = new Point(310, 170);
-            hyraFordonButton.Margin = new Padding(2, 2, 2, 2);
+            hyraFordonButton.Margin = new Padding(2);
             hyraFordonButton.Name = "hyraFordonButton";
             hyraFordonButton.Size = new Size(180, 40);
             hyraFordonButton.TabIndex = 1;
@@ -77,7 +77,7 @@
             // 
             visaPersonuppgifterButton.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             visaPersonuppgifterButton.Location = new Point(310, 215);
-            visaPersonuppgifterButton.Margin = new Padding(2, 2, 2, 2);
+            visaPersonuppgifterButton.Margin = new Padding(2);
             visaPersonuppgifterButton.Name = "visaPersonuppgifterButton";
             visaPersonuppgifterButton.Size = new Size(180, 40);
             visaPersonuppgifterButton.TabIndex = 2;
@@ -88,28 +88,28 @@
             // inloggadTextLabel
             // 
             inloggadTextLabel.Name = "inloggadTextLabel";
-            inloggadTextLabel.Size = new Size(83, 17);
+            inloggadTextLabel.Size = new Size(128, 25);
             inloggadTextLabel.Text = "Inloggad som:";
             // 
             // inloggadKundLabel
             // 
             inloggadKundLabel.Name = "inloggadKundLabel";
-            inloggadKundLabel.Size = new Size(0, 17);
+            inloggadKundLabel.Size = new Size(0, 25);
             // 
             // kundStatusStrip
             // 
             kundStatusStrip.ImageScalingSize = new Size(20, 20);
             kundStatusStrip.Items.AddRange(new ToolStripItem[] { inloggadTextLabel, inloggadKundLabel });
-            kundStatusStrip.Location = new Point(0, 439);
+            kundStatusStrip.Location = new Point(0, 429);
             kundStatusStrip.Name = "kundStatusStrip";
             kundStatusStrip.Padding = new Padding(1, 0, 10, 0);
-            kundStatusStrip.Size = new Size(784, 22);
+            kundStatusStrip.Size = new Size(784, 32);
             kundStatusStrip.TabIndex = 6;
             kundStatusStrip.Text = "statusStrip";
             // 
             // huvudMenyKundForm
             // 
-            AutoScaleDimensions = new SizeF(9F, 21F);
+            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(784, 461);
             Controls.Add(kundStatusStrip);
@@ -118,7 +118,7 @@
             Controls.Add(visaPersonuppgifterButton);
             Controls.Add(hyraFordonButton);
             Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            Margin = new Padding(4, 4, 4, 4);
+            Margin = new Padding(4);
             Name = "huvudMenyKundForm";
             Text = "Huvudmeny (Kund)";
             kundStatusStrip.ResumeLayout(false);
