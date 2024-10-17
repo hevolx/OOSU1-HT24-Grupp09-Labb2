@@ -2,32 +2,49 @@
 {
     public class Hyrning
     {
-        public DateTime StartTid { get; private set; }
-        public DateTime SlutTid { get; private set; }
-        public int Kostnad { get; private set; }
-        public Fordon HyrtFordon { get; private set; }
+        private DateTime startTid { get; set; }
+        private DateTime slutTid { get; set; }
+        private int kostnad { get; set; }
+        private Fordon hyrtFordon { get; set; }
 
         public Hyrning(Fordon hyrtFordon)
         {
-            StartTid = DateTime.Now;
-            HyrtFordon = hyrtFordon;
-            Kostnad = 0; // Initieras till 0, uppdateras vid avslut
+            this.startTid = DateTime.Now;
+            this.hyrtFordon = hyrtFordon;
+            this.kostnad = 0; // Initieras till 0, uppdateras vid avslut
         }
-        public void AvslutaHyra()
+
+        public DateTime StartTid
         {
-            SlutTid = DateTime.Now;
+            get { return startTid; }
+        }
+        public DateTime SlutTid
+        {
+            get { return slutTid; }
+        }
+        public int Kostnad
+        {
+            get { return kostnad; }
+        }
+        public Fordon HyrtFordon
+        {
+            get { return hyrtFordon; }
+        }
+        public void AvslutaHyra(Användare inloggadAnvändare)
+        {
+            this.slutTid = DateTime.Now;
             BeräknaKostnad();
             UppdateraFordonStatus();
         }
         private void BeräknaKostnad()
         {
-            var hyrestid = (SlutTid - StartTid).TotalSeconds; // Använd TotalSeconds istället för TotalMinutes
-            Kostnad = (int)hyrestid * 100; // Exempel: 1 kr per sekund
+            var hyrestid = (slutTid - startTid).TotalSeconds; // Använd TotalSeconds istället för TotalMinutes
+            kostnad = (int)hyrestid * 100; // Exempel: 1 kr per sekund
         }
 
         private void UppdateraFordonStatus()
         {
-            HyrtFordon.status = "Tillgänglig"; // Uppdatera fordonets status efter avslutad hyra
+            hyrtFordon.Status = "Tillgänglig"; // Uppdatera fordonets status efter avslutad hyra
         }
     }
 }

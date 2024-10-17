@@ -1,16 +1,5 @@
 ﻿using HyraFordon.Affärslager;
-using HyraFordon.Datalager;
 using HyraFordon.Entiteter;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using static System.Collections.Specialized.BitVector32;
 
 namespace HyraFordon.WinformsGUI
 {
@@ -20,14 +9,12 @@ namespace HyraFordon.WinformsGUI
         private Station selectedStation { get; set; }
         private Hyrning aktuellHyrning { get; set; }
         private Användare inloggadAnvändare { get; set; }
-        private string inloggadMeddelande { get; set; }
-        public FordonMeny(Station station, Användare inloggadAnvändare, string meddelande)
+        public FordonMeny(Station station, Användare inloggadAnvändare)
         {
             InitializeComponent();
             stationKontroller = new StationKontroller();
 
-            inloggadMeddelande = meddelande;
-            inloggadMeddelandeLabel.Text = inloggadMeddelande;
+            inloggadMeddelandeLabel.Text = $"{inloggadAnvändare.förNamn} {inloggadAnvändare.efterNamn} | {inloggadAnvändare.AccessNivå}";
 
             selectedStation = station;
             VisaFordonsLista();
@@ -50,10 +37,10 @@ namespace HyraFordon.WinformsGUI
             {
                 var valtFordon = (Fordon)listBoxFordon.SelectedItem; // Nu kan vi kasta till Fordon
 
-                if (valtFordon.status == "Tillgänglig")
+                if (valtFordon.Status == "Tillgänglig")
                 {
                     aktuellHyrning = new Hyrning(valtFordon);
-                    valtFordon.status = "Upptagen";
+                    valtFordon.Status = "Upptagen";
                     MessageBox.Show("Hyran har börjat!");
 
 
@@ -76,7 +63,7 @@ namespace HyraFordon.WinformsGUI
         {
             if (aktuellHyrning != null)
             {
-                aktuellHyrning.AvslutaHyra();
+                aktuellHyrning.AvslutaHyra(inloggadAnvändare);
                 MessageBox.Show($"Hyra avslutad! Kostnad: {aktuellHyrning.Kostnad} kr");
 
                 // Uppdatera status för fordon i databasen och spara hyreshistorik

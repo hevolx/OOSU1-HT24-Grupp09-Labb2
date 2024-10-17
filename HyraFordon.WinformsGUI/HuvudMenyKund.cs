@@ -7,19 +7,12 @@ namespace HyraFordon.WinformsGUI
     {
         private Användare inloggadAnvändare { get; set; }
         private PersonKontroller personKontroller { get; set; }
-        private string inloggadMeddelande { get; set; }
-
-        public huvudMenyKundForm(string mejlAdress, string meddelande)
+        public huvudMenyKundForm(string mejlAdress, Användare inloggadAnvändare)
         {
             InitializeComponent();
-            inloggadMeddelande = meddelande;
-            inloggadKundLabel.Text = inloggadMeddelande;
-
-
+            inloggadKundLabel.Text = $"{inloggadAnvändare.förNamn} {inloggadAnvändare.efterNamn} | {inloggadAnvändare.AccessNivå}";
             personKontroller = new PersonKontroller();
-            inloggadAnvändare = personKontroller.HämtaAnvändare(mejlAdress);
-            this.inloggadAnvändare.MejlAdress = mejlAdress;
-
+            this.inloggadAnvändare = personKontroller.HämtaAnvändare(mejlAdress);
         }
 
 
@@ -34,7 +27,7 @@ namespace HyraFordon.WinformsGUI
             string historikText = "Hyreshistorik:\n\n";
             foreach (var hyrning in inloggadAnvändare.HyresHistorik)
             {
-                historikText += $"FordonId: {hyrning.HyrtFordon.fordonId} Kostnad: {hyrning.Kostnad} kr, Tidsperiod: {hyrning.StartTid} till {hyrning.SlutTid}\n";
+                historikText += $"FordonId: {hyrning.HyrtFordon.FordonID} Kostnad: {hyrning.Kostnad} kr, Tidsperiod: {hyrning.StartTid} till {hyrning.SlutTid}\n";
             }
 
             MessageBox.Show(historikText);
@@ -42,13 +35,13 @@ namespace HyraFordon.WinformsGUI
 
         private void visaPersonuppgifterButton_Click(object sender, EventArgs e)
         {
-            personUppgifterKundForm personUppgifter = new personUppgifterKundForm(inloggadAnvändare, inloggadMeddelande);
+            personUppgifterKundForm personUppgifter = new personUppgifterKundForm(inloggadAnvändare);
             personUppgifter.Show();
         }
 
         private void hyraFordonButton_Click(object sender, EventArgs e)
         {
-            StationMeny StationMeny = new StationMeny(inloggadAnvändare, inloggadMeddelande);
+            StationMeny StationMeny = new StationMeny(inloggadAnvändare);
             StationMeny.Show();
         }
     }

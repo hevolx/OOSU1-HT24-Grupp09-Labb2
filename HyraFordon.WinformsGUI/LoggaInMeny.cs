@@ -6,12 +6,10 @@ namespace HyraFordon.WinformsGUI
     public partial class loggaInMenyForm : Form
     {
         private PersonKontroller personKontroller { get; set; }
-        private AnvändareKontroller användareKontroller { get; set; }
         public loggaInMenyForm()
         {
             InitializeComponent();
             personKontroller = new PersonKontroller();
-            användareKontroller = new AnvändareKontroller();
         }
 
         private void loggaInButton_Click(object sender, EventArgs e)
@@ -35,13 +33,13 @@ namespace HyraFordon.WinformsGUI
                 {
                     case "admin":
                         {
-                            huvudMenyAdminForm adminMeny = new huvudMenyAdminForm($"{mejlAdressText.Text}", $"{användare.förNamn} {användare.efterNamn} | {användare.AccessNivå}");
+                            huvudMenyAdminForm adminMeny = new huvudMenyAdminForm($"{mejlAdressText.Text}", användare);
                             adminMeny.Show();
                             break;
                         }
                     default:
                         {
-                            huvudMenyKundForm kundMeny = new huvudMenyKundForm($"{mejlAdressText.Text}", $"{användare.förNamn} {användare.efterNamn} | {användare.AccessNivå}");
+                            huvudMenyKundForm kundMeny = new huvudMenyKundForm($"{mejlAdressText.Text}", användare);
                             kundMeny.Show();
                             break;
                         }

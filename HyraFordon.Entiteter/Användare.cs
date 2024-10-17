@@ -7,22 +7,24 @@
         private string mejlAdress { get; set; }
         private string lösenOrd { get; set; }
         private string accessNivå { get; set; }
-        public List<Hyrning> HyresHistorik { get; private set; }
+        private List<Hyrning> hyresHistorik { get; set; }
         public Användare(string mejlAdress, string lösenOrd, string accessNivå)
         {
             this.mejlAdress = mejlAdress;
             this.lösenOrd = lösenOrd;
             this.accessNivå = accessNivå;
-            HyresHistorik = new List<Hyrning>();
+            this.hyresHistorik = new List<Hyrning>();
         }
-        public bool VerifieraLösenord(string inmatatLösenord)
+
+        public List<Hyrning> HyresHistorik
         {
-            return lösenOrd == inmatatLösenord;
+            get { return hyresHistorik; }
+            set { hyresHistorik = value; }
         }
         public string MejlAdress
         {
             get { return mejlAdress; }
-            set {  mejlAdress = value; }
+            set { mejlAdress = value; }
         }
         public string AccessNivå
         {
@@ -36,6 +38,10 @@
         public string efterNamn
         {
             get { return person.EfterNamn; }
+        }
+        public bool VerifieraLösenord(string inmatatLösenord)
+        {
+            return lösenOrd == inmatatLösenord;
         }
         public void LäggTillHyresHistorik(Hyrning hyrning)
         {

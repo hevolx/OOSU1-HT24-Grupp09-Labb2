@@ -41,21 +41,21 @@ namespace HyraFordon.WinformsGUI
             switch (accessNivå)
             {
                 case "Kund":
-                {
-                    personKontroller.SkapaKund(mejlAdressText.Text, lösenOrdText.Text, förNamnText.Text,
-                        efterNamnText.Text, nyAnvändare.AccessNivå);
-                    huvudMenyKundForm skapaKund = new huvudMenyKundForm($"{mejlAdressText.Text}", $"{förNamnText.Text} {efterNamnText.Text} | {nyAnvändare.AccessNivå}");
-                    skapaKund.Show();
-                    break;
-                }
+                    {
+                        personKontroller.SkapaKund(mejlAdressText.Text, lösenOrdText.Text, förNamnText.Text,
+                            efterNamnText.Text, nyAnvändare.AccessNivå);
+                        huvudMenyKundForm skapaKund = new huvudMenyKundForm($"{mejlAdressText.Text}", nyAnvändare);
+                        skapaKund.Show();
+                        break;
+                    }
                 case "Administratör":
-                {
-                    personKontroller.SkapaAdministratör(mejlAdressText.Text, lösenOrdText.Text, förNamnText.Text,
-                        efterNamnText.Text, nyAnvändare.AccessNivå);
-                    huvudMenyAdminForm skapaAdmin = new huvudMenyAdminForm($"{mejlAdressText.Text}", $"{lösenOrdText.Text} {förNamnText.Text}, {efterNamnText.Text} | {nyAnvändare.AccessNivå}");
-                    skapaAdmin.Show();
-                    break;
-                }
+                    {
+                        personKontroller.SkapaAdministratör(mejlAdressText.Text, lösenOrdText.Text, förNamnText.Text,
+                            efterNamnText.Text, nyAnvändare.AccessNivå);
+                        huvudMenyAdminForm skapaAdmin = new huvudMenyAdminForm($"{mejlAdressText.Text}", nyAnvändare);
+                        skapaAdmin.Show();
+                        break;
+                    }
             }
         }
     }

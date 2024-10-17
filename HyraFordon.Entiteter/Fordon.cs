@@ -1,27 +1,37 @@
-﻿using System.Net.NetworkInformation;
-using System;
-
-namespace HyraFordon.Entiteter
+﻿namespace HyraFordon.Entiteter
 {
     public class Fordon
     {
-        public int fordonId { get; set; }
-        public string typ { get; set; }
-        public int batteriNivå { get; set; }
-        public string status { get; set; }
-        public Station TillhörStation { get; set; }
+        private int fordonID { get; set; }
+        private string typ { get; set; }
+        private int batteriNivå { get; set; }
+        private string status { get; set; }
+        private Station tillhörStation { get; set; }
 
         public Fordon(int fordonId, string typ, int batteriNivå, string status, Station tillhörStation)
         {
-            this.fordonId = fordonId;
+            this.fordonID = fordonId;
             this.typ = typ;
             this.batteriNivå = batteriNivå;
             this.status = status;
-            TillhörStation = tillhörStation;
+            this.tillhörStation = tillhörStation;
+        }
+        public int FordonID
+        {
+            get { return fordonID; }
+        }
+        public string Status
+        {
+            get { return status; }
+            set { status = value; }
+        }
+        public Station TillhörStation
+        {
+            get { return tillhörStation; }
         }
         public override string ToString()
         {
-            return $"{typ} (ID: {fordonId}, Batterinivå: {batteriNivå}, Status: {status})";
+            return $"{typ} (ID: {fordonID}, Batterinivå: {batteriNivå}, Status: {status}, Station: {TillhörStation.StationNamn})";
         }
     }
 }

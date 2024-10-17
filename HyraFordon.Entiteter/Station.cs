@@ -25,7 +25,7 @@
 
         public int AntalTillgängligaFordon
         {
-            get { return FordonList.Count(f => f.status == "Tillgänglig"); }
+            get { return FordonList.Count(f => f.Status == "Tillgänglig"); }
         }
 
         // ToString-metod för att visa stationens information i ListBox

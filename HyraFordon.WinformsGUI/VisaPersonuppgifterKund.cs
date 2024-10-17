@@ -4,14 +4,11 @@ namespace HyraFordon.WinformsGUI
 {
     public partial class personUppgifterKundForm : Form
     {
-        private string inloggadMeddelande { get; set; }
-
-        public personUppgifterKundForm(Användare inloggadAnvändare, string meddelande)
+        public personUppgifterKundForm(Användare inloggadAnvändare)
         {
 
             InitializeComponent();
-            inloggadMeddelande = meddelande;
-            inloggadMeddelandeLabel.Text = inloggadMeddelande;
+            inloggadMeddelandeLabel.Text = $"{inloggadAnvändare.förNamn} {inloggadAnvändare.efterNamn} | {inloggadAnvändare.AccessNivå}";
 
             namnUppgifterLabel.Text = $"Namn: {inloggadAnvändare.förNamn} {inloggadAnvändare.efterNamn}";
             mejlAdressUppgifterLabel.Text = $"Mejladress: {inloggadAnvändare.MejlAdress}";
