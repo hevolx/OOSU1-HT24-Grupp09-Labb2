@@ -21,7 +21,7 @@ namespace HyraFordon.Entiteter
         }
         public override string ToString()
         {
-            return $"{typ} (ID: {fordonId}, Batterinivå: {batteriNivå}, Status: {status})";
+            return $"{typ} (ID: {fordonId}, Batterinivå: {batteriNivå}, Status: {status}, Station: {TillhörStation.stationNamn})";
         }
     }
 }

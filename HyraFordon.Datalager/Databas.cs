@@ -71,12 +71,12 @@ namespace HyraFordon.Datalager
             #region "Fordon"
             fordon = new List<Fordon>()
             {
-                new Fordon(fordonID++, "Scoter", 100, "Tillgänglig", stationer[0]),
-                new Fordon(fordonID++, "Scoter", 50, "Tillgänglig", stationer[0]),
-                new Fordon(fordonID++, "Scoter", 67, "Tillgänglig", stationer[1]),
+                new Fordon(fordonID++, "Elscooter", 100, "Tillgänglig", stationer[0]),
+                new Fordon(fordonID++, "Elscooter", 50, "Tillgänglig", stationer[0]),
+                new Fordon(fordonID++, "Elscooter", 67, "Tillgänglig", stationer[1]),
                 new Fordon(fordonID++, "Elspark", 89, "Tillgänglig", stationer[1]),
                 new Fordon(fordonID++, "Elspark", 20, "Laddning", stationer[2]),
-                new Fordon(fordonID++, "Scoter", 100, "Tillgänglig", stationer[2])
+                new Fordon(fordonID++, "Elscooter", 100, "Tillgänglig", stationer[2])
             };
             #endregion
         }
@@ -86,6 +86,8 @@ namespace HyraFordon.Datalager
         {
             return new List<Användare>(användare);
         }
+
+     
 
         /// <summary>
         /// Metod för att hämta användare baserat på mejladress. Mejladress fungerar som en unik identifierare
@@ -164,6 +166,22 @@ namespace HyraFordon.Datalager
             personer.Add(administratör); 
 
             return administratör;
+        }
+        #endregion
+
+        #region "Metoder för fordon"
+
+        public List<Fordon> HämtaFordon()
+        {
+            return new List<Fordon>(fordon);
+        }
+        public void TaBortFordon(int fordonId)
+        {
+            var fordonet = fordon.Find(f => f.fordonId == fordonId);
+            if (fordonet != null)
+            {
+                fordon.Remove(fordonet); // Ta bort från listan
+            }
         }
         #endregion
     }
