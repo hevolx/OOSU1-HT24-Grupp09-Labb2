@@ -74,7 +74,8 @@ namespace HyraFordon.WinformsGUI
             List<Fordon> fordonsLista = fordonKontroller.HämtaFordon(); // Hämta uppdaterad lista
             listBoxFordon.DataSource = fordonsLista; // Sätt den nya listan som datakälla
             listBoxFordon.DisplayMember = ""; // Använd ToString() istället för att specificera en egenskap
-            listBoxFordon.ValueMember = "fordonId"; // Sätt ValueMember till fordonets ID
+            // listBoxFordon.ValueMember = "fordonId"; // Sätt ValueMember till fordonets ID
+            
         }
 
         private void listBoxFordon_SelectedIndexChanged(object sender, EventArgs e)
