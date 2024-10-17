@@ -28,96 +28,80 @@
         /// </summary>
         private void InitializeComponent()
         {
-            btnStation1 = new Button();
-            btnStation2 = new Button();
-            btnStation3 = new Button();
-            txtValdStation = new TextBox();
-            label1 = new Label();
             btnVisaFordon = new Button();
+            listBoxStation = new ListBox();
+            inloggadStatusStrip = new StatusStrip();
+            inloggadTextLabel = new ToolStripStatusLabel();
+            inloggadMeddelandeLabel = new ToolStripStatusLabel();
+            inloggadStatusStrip.SuspendLayout();
             SuspendLayout();
-            // 
-            // btnStation1
-            // 
-            btnStation1.Location = new Point(86, 100);
-            btnStation1.Name = "btnStation1";
-            btnStation1.Size = new Size(170, 29);
-            btnStation1.TabIndex = 0;
-            btnStation1.Text = "Station 1";
-            btnStation1.UseVisualStyleBackColor = true;
-            btnStation1.Click += btnStation1_Click;
-            // 
-            // btnStation2
-            // 
-            btnStation2.Location = new Point(304, 100);
-            btnStation2.Name = "btnStation2";
-            btnStation2.Size = new Size(170, 29);
-            btnStation2.TabIndex = 1;
-            btnStation2.Text = "Station 2";
-            btnStation2.UseVisualStyleBackColor = true;
-            btnStation2.Click += btnStation2_Click;
-            // 
-            // btnStation3
-            // 
-            btnStation3.Location = new Point(527, 100);
-            btnStation3.Name = "btnStation3";
-            btnStation3.Size = new Size(170, 29);
-            btnStation3.TabIndex = 2;
-            btnStation3.Text = "Station 3";
-            btnStation3.UseVisualStyleBackColor = true;
-            btnStation3.Click += btnStation3_Click;
-            // 
-            // txtValdStation
-            // 
-            txtValdStation.Location = new Point(331, 275);
-            txtValdStation.Name = "txtValdStation";
-            txtValdStation.Size = new Size(125, 27);
-            txtValdStation.TabIndex = 3;
-            txtValdStation.Click += txtValdStation_Click;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(331, 252);
-            label1.Name = "label1";
-            label1.Size = new Size(82, 20);
-            label1.TabIndex = 4;
-            label1.Text = "Välj station";
             // 
             // btnVisaFordon
             // 
-            btnVisaFordon.Location = new Point(331, 328);
+            btnVisaFordon.Location = new Point(320, 360);
+            btnVisaFordon.Margin = new Padding(4, 3, 4, 3);
             btnVisaFordon.Name = "btnVisaFordon";
-            btnVisaFordon.Size = new Size(125, 29);
+            btnVisaFordon.Size = new Size(140, 31);
             btnVisaFordon.TabIndex = 5;
             btnVisaFordon.Text = "Visa Fordon";
             btnVisaFordon.UseVisualStyleBackColor = true;
             btnVisaFordon.Click += btnVisaFordon_Click;
             // 
+            // listBoxStation
+            // 
+            listBoxStation.FormattingEnabled = true;
+            listBoxStation.ItemHeight = 21;
+            listBoxStation.Location = new Point(115, 55);
+            listBoxStation.Margin = new Padding(4, 4, 4, 4);
+            listBoxStation.Name = "listBoxStation";
+            listBoxStation.Size = new Size(550, 277);
+            listBoxStation.TabIndex = 6;
+            // 
+            // inloggadStatusStrip
+            // 
+            inloggadStatusStrip.ImageScalingSize = new Size(20, 20);
+            inloggadStatusStrip.Items.AddRange(new ToolStripItem[] { inloggadTextLabel, inloggadMeddelandeLabel });
+            inloggadStatusStrip.Location = new Point(0, 439);
+            inloggadStatusStrip.Name = "inloggadStatusStrip";
+            inloggadStatusStrip.Padding = new Padding(1, 0, 18, 0);
+            inloggadStatusStrip.Size = new Size(784, 22);
+            inloggadStatusStrip.TabIndex = 8;
+            inloggadStatusStrip.Text = "statusStrip";
+            // 
+            // inloggadTextLabel
+            // 
+            inloggadTextLabel.Name = "inloggadTextLabel";
+            inloggadTextLabel.Size = new Size(83, 17);
+            inloggadTextLabel.Text = "Inloggad som:";
+            // 
+            // inloggadMeddelandeLabel
+            // 
+            inloggadMeddelandeLabel.Name = "inloggadMeddelandeLabel";
+            inloggadMeddelandeLabel.Size = new Size(0, 17);
+            // 
             // StationMeny
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(784, 461);
+            Controls.Add(inloggadStatusStrip);
+            Controls.Add(listBoxStation);
             Controls.Add(btnVisaFordon);
-            Controls.Add(label1);
-            Controls.Add(txtValdStation);
-            Controls.Add(btnStation3);
-            Controls.Add(btnStation2);
-            Controls.Add(btnStation1);
+            Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            Margin = new Padding(4, 3, 4, 3);
             Name = "StationMeny";
             Text = "StationMeny";
-            Load += StationMeny_Load;
+            inloggadStatusStrip.ResumeLayout(false);
+            inloggadStatusStrip.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-
-        private Button btnStation1;
-        private Button btnStation2;
-        private Button btnStation3;
-        private TextBox txtValdStation;
-        private Label label1;
         private Button btnVisaFordon;
+        private ListBox listBoxStation;
+        private StatusStrip inloggadStatusStrip;
+        private ToolStripStatusLabel inloggadTextLabel;
+        private ToolStripStatusLabel inloggadMeddelandeLabel;
     }
 }

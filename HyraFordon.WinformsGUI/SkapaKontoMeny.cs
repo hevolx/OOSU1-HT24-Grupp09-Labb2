@@ -5,8 +5,9 @@ namespace HyraFordon.WinformsGUI
 {
     public partial class skapaKontoMenyForm : Form
     {
-        public PersonKontroller personKontroller { get; set; }
-        public AnvändareKontroller användareKontroller { get; set; }
+        private PersonKontroller personKontroller { get; set; }
+        private AnvändareKontroller användareKontroller { get; set; }
+        private string accessNivå { get; set; }
         public skapaKontoMenyForm()
         {
             InitializeComponent();
@@ -16,7 +17,6 @@ namespace HyraFordon.WinformsGUI
 
         private void registreraButton_Click(object sender, EventArgs e)
         {
-            string accessNivå;
 
             if (lösenOrdText.Text == "admin")
             {
@@ -44,7 +44,7 @@ namespace HyraFordon.WinformsGUI
                 {
                     personKontroller.SkapaKund(mejlAdressText.Text, lösenOrdText.Text, förNamnText.Text,
                         efterNamnText.Text, nyAnvändare.AccessNivå);
-                    huvudMenyKundForm skapaKund = new($"{mejlAdressText.Text}", $"{förNamnText.Text} {efterNamnText.Text} | {nyAnvändare.AccessNivå}");
+                    huvudMenyKundForm skapaKund = new huvudMenyKundForm($"{mejlAdressText.Text}", $"{förNamnText.Text} {efterNamnText.Text} | {nyAnvändare.AccessNivå}");
                     skapaKund.Show();
                     break;
                 }
@@ -52,13 +52,11 @@ namespace HyraFordon.WinformsGUI
                 {
                     personKontroller.SkapaAdministratör(mejlAdressText.Text, lösenOrdText.Text, förNamnText.Text,
                         efterNamnText.Text, nyAnvändare.AccessNivå);
-                    huvudMenyAdminForm skapaAdmin = new($"{mejlAdressText.Text}", $"{lösenOrdText.Text} {förNamnText.Text}, {efterNamnText.Text} | {nyAnvändare.AccessNivå}");
+                    huvudMenyAdminForm skapaAdmin = new huvudMenyAdminForm($"{mejlAdressText.Text}", $"{lösenOrdText.Text} {förNamnText.Text}, {efterNamnText.Text} | {nyAnvändare.AccessNivå}");
                     skapaAdmin.Show();
                     break;
                 }
             }
-            //Användare användare = användareKontroller.SkapaAnvändaren(person, mejlAdressText.Text, lösenOrdText.Text);
-            //Session användarSession = new Session(användare);
         }
     }
 }

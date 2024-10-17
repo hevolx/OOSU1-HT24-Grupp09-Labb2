@@ -41,20 +41,22 @@
             // huvudMenyLabel
             // 
             huvudMenyLabel.AutoSize = true;
-            huvudMenyLabel.Font = new Font("Segoe UI", 16F);
-            huvudMenyLabel.Location = new Point(263, 135);
+            huvudMenyLabel.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            huvudMenyLabel.Location = new Point(310, 135);
+            huvudMenyLabel.Margin = new Padding(2, 0, 2, 0);
             huvudMenyLabel.Name = "huvudMenyLabel";
-            huvudMenyLabel.Size = new Size(161, 30);
+            huvudMenyLabel.Size = new Size(187, 32);
             huvudMenyLabel.TabIndex = 4;
             huvudMenyLabel.Text = "- Huvudmeny -";
             huvudMenyLabel.Click += huvudMenyLabel_Click;
             // 
             // taBortFordonButton
             // 
-            taBortFordonButton.Font = new Font("Segoe UI", 16F);
-            taBortFordonButton.Location = new Point(231, 287);
+            taBortFordonButton.Font = new Font("Segoe UI", 12F);
+            taBortFordonButton.Location = new Point(310, 260);
+            taBortFordonButton.Margin = new Padding(2, 2, 2, 2);
             taBortFordonButton.Name = "taBortFordonButton";
-            taBortFordonButton.Size = new Size(224, 38);
+            taBortFordonButton.Size = new Size(180, 40);
             taBortFordonButton.TabIndex = 7;
             taBortFordonButton.Text = "Ta bort fordon";
             taBortFordonButton.UseVisualStyleBackColor = true;
@@ -62,10 +64,11 @@
             // 
             // uppdateraFordonButton
             // 
-            uppdateraFordonButton.Font = new Font("Segoe UI", 16F);
-            uppdateraFordonButton.Location = new Point(230, 246);
+            uppdateraFordonButton.Font = new Font("Segoe UI", 12F);
+            uppdateraFordonButton.Location = new Point(310, 215);
+            uppdateraFordonButton.Margin = new Padding(2, 2, 2, 2);
             uppdateraFordonButton.Name = "uppdateraFordonButton";
-            uppdateraFordonButton.Size = new Size(225, 38);
+            uppdateraFordonButton.Size = new Size(180, 40);
             uppdateraFordonButton.TabIndex = 6;
             uppdateraFordonButton.Text = "Uppdatera fordon";
             uppdateraFordonButton.UseVisualStyleBackColor = true;
@@ -73,10 +76,11 @@
             // 
             // läggaTillFordonButton
             // 
-            läggaTillFordonButton.Font = new Font("Segoe UI", 16F);
-            läggaTillFordonButton.Location = new Point(231, 205);
+            läggaTillFordonButton.Font = new Font("Segoe UI", 12F);
+            läggaTillFordonButton.Location = new Point(310, 170);
+            läggaTillFordonButton.Margin = new Padding(2, 2, 2, 2);
             läggaTillFordonButton.Name = "läggaTillFordonButton";
-            läggaTillFordonButton.Size = new Size(224, 38);
+            läggaTillFordonButton.Size = new Size(180, 40);
             läggaTillFordonButton.TabIndex = 5;
             läggaTillFordonButton.Text = "Lägga till fordon";
             läggaTillFordonButton.UseVisualStyleBackColor = true;
@@ -87,7 +91,8 @@
             adminStatusStrip.Items.AddRange(new ToolStripItem[] { inloggadTextLabel, inloggadAdminLabel });
             adminStatusStrip.Location = new Point(0, 439);
             adminStatusStrip.Name = "adminStatusStrip";
-            adminStatusStrip.Size = new Size(684, 22);
+            adminStatusStrip.Padding = new Padding(1, 0, 10, 0);
+            adminStatusStrip.Size = new Size(784, 22);
             adminStatusStrip.TabIndex = 8;
             adminStatusStrip.Text = "statusStrip1";
             // 
@@ -104,16 +109,16 @@
             // 
             // huvudMenyAdminForm
             // 
-            AutoScaleDimensions = new SizeF(12F, 30F);
+            AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(684, 461);
+            ClientSize = new Size(784, 461);
             Controls.Add(adminStatusStrip);
             Controls.Add(huvudMenyLabel);
             Controls.Add(taBortFordonButton);
             Controls.Add(uppdateraFordonButton);
             Controls.Add(läggaTillFordonButton);
-            Font = new Font("Segoe UI", 16F);
-            Margin = new Padding(5, 6, 5, 6);
+            Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            Margin = new Padding(4, 4, 4, 4);
             Name = "huvudMenyAdminForm";
             Text = "Huvudmeny (Admin)";
             adminStatusStrip.ResumeLayout(false);

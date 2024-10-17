@@ -1,4 +1,5 @@
 ﻿using HyraFordon.Entiteter;
+using static System.Collections.Specialized.BitVector32;
 namespace HyraFordon.Datalager
 {
     public sealed class Databas
@@ -82,10 +83,10 @@ namespace HyraFordon.Datalager
         }
 
         #region "Hämta metoder"
-        public List<Användare> HämtaAnvändare()
-        {
-            return new List<Användare>(användare);
-        }
+        //public List<Användare> HämtaAnvändare()
+        //{
+        //    return new List<Användare>(användare);
+        //}
 
         /// <summary>
         /// Metod för att hämta användare baserat på mejladress. Mejladress fungerar som en unik identifierare
@@ -99,12 +100,16 @@ namespace HyraFordon.Datalager
 
         public Station HämtaStation(string stationNamn)
         {
-            return stationer.Find(a => a.stationNamn == stationNamn);
+            return stationer.Find(a => a.StationNamn == stationNamn);
+        }
+        public List<Station> HämtaStationer()
+        {
+            return new List<Station>(stationer);
         }
         public List<Fordon> HämtaFordonsFörStation(string stationNamn)
         {
             // Hämta stationen baserat på namn
-            Station station = stationer.Find(s => s.stationNamn == stationNamn);
+            Station station = stationer.Find(s => s.StationNamn == stationNamn);
 
             // Kontrollera om stationen finns
             if (station == null)

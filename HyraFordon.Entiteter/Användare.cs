@@ -22,6 +22,7 @@
         public string MejlAdress
         {
             get { return mejlAdress; }
+            set {  mejlAdress = value; }
         }
         public string AccessNivå
         {

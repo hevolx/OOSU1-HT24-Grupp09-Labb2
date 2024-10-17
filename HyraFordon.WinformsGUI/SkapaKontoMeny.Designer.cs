@@ -30,21 +30,17 @@
         {
             registreraButton = new Button();
             lösenOrdText = new TextBox();
-            lösenOrdLabel = new Label();
             mejlAdressText = new TextBox();
-            mejlAdressLabel = new Label();
             efterNamnText = new TextBox();
-            efterNamnLabel = new Label();
             förNamnText = new TextBox();
-            förNamnLabel = new Label();
-            dupliceradMejlAdressText = new Label();
             SuspendLayout();
             // 
             // registreraButton
             // 
-            registreraButton.Location = new Point(308, 269);
+            registreraButton.Location = new Point(310, 260);
+            registreraButton.Margin = new Padding(2, 2, 2, 2);
             registreraButton.Name = "registreraButton";
-            registreraButton.Size = new Size(127, 38);
+            registreraButton.Size = new Size(180, 40);
             registreraButton.TabIndex = 23;
             registreraButton.Text = "Registrera";
             registreraButton.UseVisualStyleBackColor = true;
@@ -52,93 +48,57 @@
             // 
             // lösenOrdText
             // 
-            lösenOrdText.Location = new Point(290, 224);
+            lösenOrdText.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lösenOrdText.Location = new Point(310, 215);
+            lösenOrdText.Margin = new Padding(2, 2, 2, 2);
             lösenOrdText.Name = "lösenOrdText";
-            lösenOrdText.Size = new Size(166, 36);
+            lösenOrdText.PlaceholderText = "Lösenord";
+            lösenOrdText.Size = new Size(180, 35);
             lösenOrdText.TabIndex = 22;
-            // 
-            // lösenOrdLabel
-            // 
-            lösenOrdLabel.AutoSize = true;
-            lösenOrdLabel.Location = new Point(185, 227);
-            lösenOrdLabel.Name = "lösenOrdLabel";
-            lösenOrdLabel.Size = new Size(103, 30);
-            lösenOrdLabel.TabIndex = 21;
-            lösenOrdLabel.Text = "Lösenord";
+            lösenOrdText.UseSystemPasswordChar = true;
             // 
             // mejlAdressText
             // 
-            mejlAdressText.Location = new Point(290, 178);
+            mejlAdressText.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            mejlAdressText.Location = new Point(310, 170);
+            mejlAdressText.Margin = new Padding(2, 2, 2, 2);
             mejlAdressText.Name = "mejlAdressText";
-            mejlAdressText.Size = new Size(166, 36);
+            mejlAdressText.PlaceholderText = "Mejladress";
+            mejlAdressText.Size = new Size(180, 35);
             mejlAdressText.TabIndex = 20;
-            // 
-            // mejlAdressLabel
-            // 
-            mejlAdressLabel.AutoSize = true;
-            mejlAdressLabel.Location = new Point(170, 181);
-            mejlAdressLabel.Name = "mejlAdressLabel";
-            mejlAdressLabel.Size = new Size(117, 30);
-            mejlAdressLabel.TabIndex = 19;
-            mejlAdressLabel.Text = "Mejladress";
             // 
             // efterNamnText
             // 
-            efterNamnText.Location = new Point(290, 131);
+            efterNamnText.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            efterNamnText.Location = new Point(310, 127);
+            efterNamnText.Margin = new Padding(2, 2, 2, 2);
             efterNamnText.Name = "efterNamnText";
-            efterNamnText.Size = new Size(166, 36);
+            efterNamnText.PlaceholderText = "Efternamn";
+            efterNamnText.Size = new Size(180, 35);
             efterNamnText.TabIndex = 27;
-            // 
-            // efterNamnLabel
-            // 
-            efterNamnLabel.AutoSize = true;
-            efterNamnLabel.Location = new Point(176, 134);
-            efterNamnLabel.Name = "efterNamnLabel";
-            efterNamnLabel.Size = new Size(112, 30);
-            efterNamnLabel.TabIndex = 26;
-            efterNamnLabel.Text = "Efternamn";
             // 
             // förNamnText
             // 
-            förNamnText.Location = new Point(290, 85);
+            förNamnText.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            förNamnText.Location = new Point(310, 80);
+            förNamnText.Margin = new Padding(2, 2, 2, 2);
             förNamnText.Name = "förNamnText";
-            förNamnText.Size = new Size(166, 36);
+            förNamnText.PlaceholderText = "Förnamn";
+            förNamnText.Size = new Size(180, 35);
             förNamnText.TabIndex = 25;
-            // 
-            // förNamnLabel
-            // 
-            förNamnLabel.AutoSize = true;
-            förNamnLabel.Location = new Point(189, 88);
-            förNamnLabel.Name = "förNamnLabel";
-            förNamnLabel.Size = new Size(99, 30);
-            förNamnLabel.TabIndex = 24;
-            förNamnLabel.Text = "Förnamn";
-            // 
-            // dupliceradMejlAdressText
-            // 
-            dupliceradMejlAdressText.AutoSize = true;
-            dupliceradMejlAdressText.Location = new Point(51, 383);
-            dupliceradMejlAdressText.Name = "dupliceradMejlAdressText";
-            dupliceradMejlAdressText.Size = new Size(0, 30);
-            dupliceradMejlAdressText.TabIndex = 28;
             // 
             // skapaKontoMenyForm
             // 
-            AutoScaleDimensions = new SizeF(12F, 30F);
+            AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(684, 461);
-            Controls.Add(dupliceradMejlAdressText);
+            ClientSize = new Size(784, 461);
             Controls.Add(efterNamnText);
-            Controls.Add(efterNamnLabel);
             Controls.Add(förNamnText);
-            Controls.Add(förNamnLabel);
             Controls.Add(registreraButton);
             Controls.Add(lösenOrdText);
-            Controls.Add(lösenOrdLabel);
             Controls.Add(mejlAdressText);
-            Controls.Add(mejlAdressLabel);
-            Font = new Font("Segoe UI", 16F);
-            Margin = new Padding(6);
+            Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            Margin = new Padding(4, 4, 4, 4);
             Name = "skapaKontoMenyForm";
             Text = "Skapa konto";
             ResumeLayout(false);
@@ -149,13 +109,8 @@
 
         private Button registreraButton;
         private TextBox lösenOrdText;
-        private Label lösenOrdLabel;
         private TextBox mejlAdressText;
-        private Label mejlAdressLabel;
         private TextBox efterNamnText;
-        private Label efterNamnLabel;
         private TextBox förNamnText;
-        private Label förNamnLabel;
-        private Label dupliceradMejlAdressText;
     }
 }

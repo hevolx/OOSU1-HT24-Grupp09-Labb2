@@ -16,24 +16,28 @@ namespace HyraFordon.WinformsGUI
 {
     public partial class FordonMeny : Form
     {
-        private StationKontroller stationKontroller;
-        private Station selectedStation;
-        private Hyrning aktuellHyrning;
-        private Användare inloggadAnvändare;
-
-        public FordonMeny(Station station)
+        private StationKontroller stationKontroller { get; set; }
+        private Station selectedStation { get; set; }
+        private Hyrning aktuellHyrning { get; set; }
+        private Användare inloggadAnvändare { get; set; }
+        private string inloggadMeddelande { get; set; }
+        public FordonMeny(Station station, Användare inloggadAnvändare, string meddelande)
         {
             InitializeComponent();
             stationKontroller = new StationKontroller();
+
+            inloggadMeddelande = meddelande;
+            inloggadMeddelandeLabel.Text = inloggadMeddelande;
+
             selectedStation = station;
             VisaFordonsLista();
             this.inloggadAnvändare = inloggadAnvändare;
-            
+
         }
         private void VisaFordonsLista()
         {
             listBoxFordon.Items.Clear(); // Rensa listan först
-            var fordonLista = stationKontroller.HämtaFordonsFörStation(selectedStation.stationNamn);
+            var fordonLista = stationKontroller.HämtaFordonsFörStation(selectedStation.StationNamn);
             foreach (var fordon in fordonLista)
             {
                 listBoxFordon.Items.Add(fordon); // Lägger till fordon-objektet

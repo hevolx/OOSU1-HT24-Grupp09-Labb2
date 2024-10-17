@@ -2,10 +2,10 @@
 {
     public class Station
     {
-        public string stationNamn {  get; set; }
-        public int antalFordon { get; set; }
-        public int antalTillgängligaFordon { get; set; }
-        public List<Fordon> FordonList { get; set; }
+        private string stationNamn {  get; set; }
+        private int antalFordon { get; set; }
+        private int antalTillgängligaFordon { get; set; }
+        private List<Fordon> FordonList { get; set; }
         public Station(string stationNamn, int antalFordon, int antalTillgängligaFordon)
         {
             this.stationNamn = stationNamn;
@@ -13,7 +13,25 @@
             this.antalTillgängligaFordon = antalTillgängligaFordon;
             this.FordonList = new List<Fordon>();
         }
+        public string StationNamn
+        {
+            get { return stationNamn; }
+        }
 
-        
+        public int AntalFordon
+        {
+            get { return antalFordon; }
+        }
+
+        public int AntalTillgängligaFordon
+        {
+            get { return antalTillgängligaFordon; }
+        }
+
+        // ToString-metod för att visa stationens information i ListBox
+        public override string ToString()
+        {
+            return $"{stationNamn} (Antal: {antalFordon}, Tillgängliga: {antalTillgängligaFordon})";
+        }
     }
 }

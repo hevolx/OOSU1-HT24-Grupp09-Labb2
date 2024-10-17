@@ -19,6 +19,10 @@ namespace HyraFordon.Datalager
         {
             return databas.HämtaStation(stationNamn);
         }
+        public List<Station> HämtaStationer()
+        {
+            return databas.HämtaStationer();
+        }
         public List<Fordon> HämtaFordonsFörStation(string stationNamn)
         {
             return databas.HämtaFordonsFörStation(stationNamn);

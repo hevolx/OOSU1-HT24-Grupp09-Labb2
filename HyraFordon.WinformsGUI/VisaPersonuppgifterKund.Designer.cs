@@ -29,6 +29,10 @@
         private void InitializeComponent()
         {
             personUppgifterLabel = new Label();
+            inloggadStatusStrip = new StatusStrip();
+            inloggadTextLabel = new ToolStripStatusLabel();
+            inloggadMeddelandeLabel = new ToolStripStatusLabel();
+            inloggadStatusStrip.SuspendLayout();
             SuspendLayout();
             // 
             // personUppgifterLabel
@@ -39,16 +43,40 @@
             personUppgifterLabel.Size = new Size(0, 30);
             personUppgifterLabel.TabIndex = 0;
             // 
+            // inloggadStatusStrip
+            // 
+            inloggadStatusStrip.ImageScalingSize = new Size(20, 20);
+            inloggadStatusStrip.Items.AddRange(new ToolStripItem[] { inloggadTextLabel, inloggadMeddelandeLabel });
+            inloggadStatusStrip.Location = new Point(0, 439);
+            inloggadStatusStrip.Name = "inloggadStatusStrip";
+            inloggadStatusStrip.Size = new Size(684, 22);
+            inloggadStatusStrip.TabIndex = 7;
+            inloggadStatusStrip.Text = "statusStrip";
+            // 
+            // inloggadTextLabel
+            // 
+            inloggadTextLabel.Name = "inloggadTextLabel";
+            inloggadTextLabel.Size = new Size(83, 17);
+            inloggadTextLabel.Text = "Inloggad som:";
+            // 
+            // inloggadMeddelandeLabel
+            // 
+            inloggadMeddelandeLabel.Name = "inloggadMeddelandeLabel";
+            inloggadMeddelandeLabel.Size = new Size(0, 17);
+            // 
             // personUppgifterKundForm
             // 
             AutoScaleDimensions = new SizeF(12F, 30F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(684, 461);
+            Controls.Add(inloggadStatusStrip);
             Controls.Add(personUppgifterLabel);
             Font = new Font("Segoe UI", 16F);
             Margin = new Padding(5, 6, 5, 6);
             Name = "personUppgifterKundForm";
             Text = "Dina personuppgifter";
+            inloggadStatusStrip.ResumeLayout(false);
+            inloggadStatusStrip.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -56,5 +84,8 @@
         #endregion
 
         private Label personUppgifterLabel;
+        private StatusStrip inloggadStatusStrip;
+        private ToolStripStatusLabel inloggadTextLabel;
+        private ToolStripStatusLabel inloggadMeddelandeLabel;
     }
 }

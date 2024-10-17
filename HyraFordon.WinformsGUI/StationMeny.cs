@@ -9,64 +9,52 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Collections.Specialized.BitVector32;
 
 namespace HyraFordon.WinformsGUI
 {
     public partial class StationMeny : Form
     {
         
-        private StationKontroller stationKontroller;
-        public StationMeny(Användare inloggadAnvändare)
+        private StationKontroller stationKontroller { get; set; }
+        private Användare inloggadAnvändare { get; set; }
+        private string inloggadMeddelande { get; set; }
+        public StationMeny(Användare inloggadAnvändare, string meddelande)
         {
             InitializeComponent();
+            inloggadMeddelande = meddelande;
+            inloggadMeddelandeLabel.Text = inloggadMeddelande;
             stationKontroller = new StationKontroller();
-
+            this.inloggadAnvändare = inloggadAnvändare;
+            VisaStationLista();
         }
-
-
-
-        #region "Inte viktigt"
-        private void btnStation1_Click(object sender, EventArgs e)
+        
+        private void VisaStationLista()
         {
+            listBoxStation.Items.Clear(); // Rensa listan först
 
+            // Hämta lista över stationer från stationKontroller
+            List<Station> stationLista = stationKontroller.HämtaStationer();
+
+            // Lägg till varje station i listan
+            foreach (var station in stationLista)
+            {
+                listBoxStation.Items.Add(station); // Lägger till station-objektet. ToString() anropas automatiskt.
+            }
         }
 
-        private void btnStation2_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnStation3_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtValdStation_Click(object sender, EventArgs e)
-        {
-
-
-        }
-        #endregion
         private void btnVisaFordon_Click(object sender, EventArgs e)
         {
-            string valdStation = txtValdStation.Text.ToLower();
-            var station = stationKontroller.HämtaStation(valdStation);
-            if (station != null)
+            if(listBoxStation.SelectedItem != null)
             {
-                FordonMeny FordonMeny = new FordonMeny(station);
-                FordonMeny.Show();
-
-
+                var valdStation = (Station)listBoxStation.SelectedItem; // Kasta vald post till Station
+                FordonMeny fordonMeny = new FordonMeny(valdStation, inloggadAnvändare, inloggadMeddelande); // Skicka vald station till nästa fönster
+                fordonMeny.Show();
             }
             else
             {
-                MessageBox.Show("Stationen hittades inte.");
+                MessageBox.Show("Vänligen välj en station.");
             }
-        }
-
-        private void StationMeny_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }

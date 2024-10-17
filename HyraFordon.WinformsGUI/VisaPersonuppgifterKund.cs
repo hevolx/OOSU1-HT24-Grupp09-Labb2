@@ -5,35 +5,21 @@ namespace HyraFordon.WinformsGUI
 {
     public partial class personUppgifterKundForm : Form
     {
-        private AnvändareKontroller användareKontroller { get; set; }
         private PersonKontroller personKontroller { get; set; }
-
-        private string hämtaPersonuppgift;
-        private Användare inloggadAnvändare;
-
-        public personUppgifterKundForm(Användare inloggadAnvändare)
+        private string hämtaPersonuppgift { get; set; }
+        private string inloggadMeddelande { get; set; }
+        
+        public personUppgifterKundForm(Användare inloggadAnvändare, string meddelande)
         {
+
             InitializeComponent();
             personKontroller = new PersonKontroller();
 
-
-            //hämtaPersonuppgift = inloggadAnvändare;
-
+            inloggadMeddelande = meddelande;
+            inloggadMeddelandeLabel.Text = inloggadMeddelande;
+            
             hämtaPersonuppgift = personKontroller.VisaPersonuppgifter(inloggadAnvändare.MejlAdress);
             personUppgifterLabel.Text = hämtaPersonuppgift;
-
-            /*
-            public personUppgifterKundForm(string mejlAdress)
-            {
-                InitializeComponent();
-                personKontroller = new PersonKontroller();
-
-
-                hämtaPersonuppgift = mejlAdress;
-
-                hämtaPersonuppgift = personKontroller.VisaPersonuppgifter(mejlAdress);
-                personUppgifterLabel.Text = hämtaPersonuppgift;
-            }*/
         }
     }
 }
