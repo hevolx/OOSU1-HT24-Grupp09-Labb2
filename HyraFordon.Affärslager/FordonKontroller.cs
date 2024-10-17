@@ -24,5 +24,9 @@ namespace HyraFordon.Affärslager
         {
             fordonRepository.TaBortFordon(fordonId);
         }
+        public void LäggTillFordon(Fordon nyttFordon)
+        {
+            fordonRepository.LäggTillFordon(nyttFordon);
+        }
     }
 }

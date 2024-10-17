@@ -40,18 +40,12 @@ namespace HyraFordon.WinformsGUI
 
         private void btnLäggTill_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(txtValue.Text))
-                return;
-            listBoxFordon.Items.Add(txtValue.Text);
-            txtValue.Clear();
-            txtValue.Focus();
+            SkapaFordon skapaFordonForm = new SkapaFordon();
+            skapaFordonForm.ShowDialog(); // Öppna i en dialogruta
         }
 
         private void btnTaBort_Click(object sender, EventArgs e)
-        {
-            //if (listBoxFordon.Items.Count > 0)
-            // listBoxFordon.Items.RemoveAt(listBoxFordon.SelectedIndex);
-            // Hämta det valda fordonet från listboxen
+        {           
             Fordon valtFordon = (Fordon)listBoxFordon.SelectedItem;
 
             if (valtFordon != null)
@@ -74,7 +68,7 @@ namespace HyraFordon.WinformsGUI
             List<Fordon> fordonsLista = fordonKontroller.HämtaFordon(); // Hämta uppdaterad lista
             listBoxFordon.DataSource = fordonsLista; // Sätt den nya listan som datakälla
             listBoxFordon.DisplayMember = ""; // Använd ToString() istället för att specificera en egenskap
-            // listBoxFordon.ValueMember = "fordonId"; // Sätt ValueMember till fordonets ID
+            //listBoxFordon.ValueMember = "fordonId"; // Sätt ValueMember till fordonets ID
             
         }
 

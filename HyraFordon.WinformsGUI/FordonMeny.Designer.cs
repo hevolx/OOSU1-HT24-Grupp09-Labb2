@@ -36,9 +36,9 @@
             // listBoxFordon
             // 
             listBoxFordon.FormattingEnabled = true;
-            listBoxFordon.Location = new Point(165, 55);
+            listBoxFordon.Location = new Point(148, 54);
             listBoxFordon.Name = "listBoxFordon";
-            listBoxFordon.Size = new Size(404, 104);
+            listBoxFordon.Size = new Size(532, 104);
             listBoxFordon.TabIndex = 0;
             // 
             // btnHyr

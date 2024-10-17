@@ -24,5 +24,9 @@ namespace HyraFordon.Datalager
         {
             databas.TaBortFordon(fordonId);
         }
+        public void LäggTillFordon(Fordon nyttFordon)
+        {
+            databas.LäggTillFordon(nyttFordon);
+        }
     }
 }
