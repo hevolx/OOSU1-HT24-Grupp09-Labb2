@@ -34,7 +34,7 @@ namespace HyraFordon.WinformsGUI
             string historikText = "Hyreshistorik:\n\n";
             foreach (var hyrning in inloggadAnvändare.HyresHistorik)
             {
-                historikText += $"Kostnad: {hyrning.Kostnad} kr, Tidsperiod: {hyrning.StartTid} till {hyrning.SlutTid}\n";
+                historikText += $"FordonId: {hyrning.HyrtFordon.fordonId} Kostnad: {hyrning.Kostnad} kr, Tidsperiod: {hyrning.StartTid} till {hyrning.SlutTid}\n";
             }
 
             MessageBox.Show(historikText);
