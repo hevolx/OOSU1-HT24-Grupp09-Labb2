@@ -31,21 +31,13 @@ namespace HyraFordon.WinformsGUI
             this.mejlAdress = mejlAdress;
         }
 
-        private void huvudMenyLabel_Click(object sender, EventArgs e)
-        {
-
-        }
-
-
-
         private void btnLäggTill_Click(object sender, EventArgs e)
         {
             SkapaFordon skapaFordonForm = new SkapaFordon();
             skapaFordonForm.ShowDialog(); // Öppna i en dialogruta
         }
-
         private void btnTaBort_Click(object sender, EventArgs e)
-        {           
+        {
             Fordon valtFordon = (Fordon)listBoxFordon.SelectedItem;
 
             if (valtFordon != null)
@@ -57,10 +49,9 @@ namespace HyraFordon.WinformsGUI
                 UppdateraListbox();
             }
         }
-
         private void btnLaddaFordon_Click(object sender, EventArgs e)
         {
-            UppdateraListbox();           
+            UppdateraListbox();
         }
         private void UppdateraListbox()
         {
@@ -68,13 +59,17 @@ namespace HyraFordon.WinformsGUI
             List<Fordon> fordonsLista = fordonKontroller.HämtaFordon(); // Hämta uppdaterad lista
             listBoxFordon.DataSource = fordonsLista; // Sätt den nya listan som datakälla
             listBoxFordon.DisplayMember = ""; // Använd ToString() istället för att specificera en egenskap
-            //listBoxFordon.ValueMember = "fordonId"; // Sätt ValueMember till fordonets ID
-            
-        }
+                                              //listBoxFordon.ValueMember = "fordonId"; // Sätt ValueMember till fordonets ID
 
+        }
         private void listBoxFordon_SelectedIndexChanged(object sender, EventArgs e)
         {
             lblValue.Text = listBoxFordon.Text;
+        }
+
+        private void btnUppdateraFordon_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -41,6 +41,7 @@
             btnLaddaFordon = new Button();
             label3 = new Label();
             lblValue = new Label();
+            btnUppdateraFordon = new Button();
             adminStatusStrip.SuspendLayout();
             SuspendLayout();
             // 
@@ -53,7 +54,6 @@
             huvudMenyLabel.Size = new Size(196, 37);
             huvudMenyLabel.TabIndex = 4;
             huvudMenyLabel.Text = "- Huvudmeny -";
-            huvudMenyLabel.Click += huvudMenyLabel_Click;
             // 
             // adminStatusStrip
             // 
@@ -168,11 +168,23 @@
             lblValue.TabIndex = 17;
             lblValue.Text = "?";
             // 
+            // btnUppdateraFordon
+            // 
+            btnUppdateraFordon.Font = new Font("Segoe UI", 10F);
+            btnUppdateraFordon.Location = new Point(597, 338);
+            btnUppdateraFordon.Name = "btnUppdateraFordon";
+            btnUppdateraFordon.Size = new Size(147, 29);
+            btnUppdateraFordon.TabIndex = 18;
+            btnUppdateraFordon.Text = "Uppdatera";
+            btnUppdateraFordon.UseVisualStyleBackColor = true;
+            btnUppdateraFordon.Click += btnUppdateraFordon_Click;
+            // 
             // huvudMenyAdminForm
             // 
             AutoScaleDimensions = new SizeF(15F, 37F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(802, 512);
+            Controls.Add(btnUppdateraFordon);
             Controls.Add(lblValue);
             Controls.Add(label3);
             Controls.Add(btnLaddaFordon);
@@ -209,5 +221,6 @@
         private Button btnLaddaFordon;
         private Label label3;
         private Label lblValue;
+        private Button btnUppdateraFordon;
     }
 }

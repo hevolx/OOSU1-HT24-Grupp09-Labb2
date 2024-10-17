@@ -32,6 +32,10 @@ namespace HyraFordon.WinformsGUI
             comboBoxStation.Items.Add("station3");
 
         }
+        public void FyllaComboBox()
+        {
+
+        }
 
         private void btnSkapaFordon_Click(object sender, EventArgs e)
         {
