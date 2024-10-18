@@ -15,9 +15,9 @@ namespace HyraFordon.Affärslager
         {
             return fordonRepository.HämtaFordon();
         }
-        public void TaBortFordon(int fordonId)
+        public void TaBortFordon(int fordonID)
         {
-            fordonRepository.TaBortFordon(fordonId);
+            fordonRepository.TaBortFordon(fordonID);
         }
     }
 }

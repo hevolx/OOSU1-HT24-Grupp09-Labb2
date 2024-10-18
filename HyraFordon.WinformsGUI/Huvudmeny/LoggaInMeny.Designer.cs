@@ -37,10 +37,10 @@
             // 
             loggaInButton.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             loggaInButton.Location = new Point(310, 260);
-            loggaInButton.Margin = new Padding(2, 2, 2, 2);
+            loggaInButton.Margin = new Padding(2);
             loggaInButton.Name = "loggaInButton";
             loggaInButton.Size = new Size(180, 40);
-            loggaInButton.TabIndex = 3;
+            loggaInButton.TabIndex = 1;
             loggaInButton.Text = "Logga in";
             loggaInButton.UseVisualStyleBackColor = true;
             loggaInButton.Click += loggaInButton_Click;
@@ -49,11 +49,11 @@
             // 
             lösenOrdText.Font = new Font("Segoe UI", 16F);
             lösenOrdText.Location = new Point(310, 215);
-            lösenOrdText.Margin = new Padding(2, 2, 2, 2);
+            lösenOrdText.Margin = new Padding(2);
             lösenOrdText.Name = "lösenOrdText";
             lösenOrdText.PlaceholderText = "Lösenord";
             lösenOrdText.Size = new Size(180, 36);
-            lösenOrdText.TabIndex = 2;
+            lösenOrdText.TabIndex = 3;
             lösenOrdText.UseSystemPasswordChar = true;
             // 
             // mejlAdressText
@@ -62,11 +62,11 @@
             mejlAdressText.AccessibleName = "";
             mejlAdressText.Font = new Font("Segoe UI", 16F);
             mejlAdressText.Location = new Point(310, 170);
-            mejlAdressText.Margin = new Padding(2, 2, 2, 2);
+            mejlAdressText.Margin = new Padding(2);
             mejlAdressText.Name = "mejlAdressText";
             mejlAdressText.PlaceholderText = "Mejladress";
             mejlAdressText.Size = new Size(180, 36);
-            mejlAdressText.TabIndex = 1;
+            mejlAdressText.TabIndex = 2;
             mejlAdressText.Tag = "";
             // 
             // loggaInMenyForm
@@ -78,7 +78,7 @@
             Controls.Add(lösenOrdText);
             Controls.Add(mejlAdressText);
             Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            Margin = new Padding(4, 4, 4, 4);
+            Margin = new Padding(4);
             Name = "loggaInMenyForm";
             Text = "Logga in";
             ResumeLayout(false);

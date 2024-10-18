@@ -42,11 +42,11 @@
             // 
             huvudMenyLabel.AutoSize = true;
             huvudMenyLabel.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            huvudMenyLabel.Location = new Point(261, 120);
+            huvudMenyLabel.Location = new Point(307, 127);
             huvudMenyLabel.Margin = new Padding(2, 0, 2, 0);
             huvudMenyLabel.Name = "huvudMenyLabel";
-            huvudMenyLabel.Size = new Size(277, 48);
-            huvudMenyLabel.TabIndex = 0;
+            huvudMenyLabel.Size = new Size(187, 32);
+            huvudMenyLabel.TabIndex = 1;
             huvudMenyLabel.Text = "- Huvudmeny -";
             // 
             // åkhistorikButton
@@ -56,7 +56,7 @@
             åkhistorikButton.Margin = new Padding(2);
             åkhistorikButton.Name = "åkhistorikButton";
             åkhistorikButton.Size = new Size(180, 40);
-            åkhistorikButton.TabIndex = 3;
+            åkhistorikButton.TabIndex = 4;
             åkhistorikButton.Text = "Visa åkhistorik";
             åkhistorikButton.UseVisualStyleBackColor = true;
             åkhistorikButton.Click += btnVisaHyreshistorik;
@@ -68,7 +68,7 @@
             hyraFordonButton.Margin = new Padding(2);
             hyraFordonButton.Name = "hyraFordonButton";
             hyraFordonButton.Size = new Size(180, 40);
-            hyraFordonButton.TabIndex = 1;
+            hyraFordonButton.TabIndex = 2;
             hyraFordonButton.Text = "Hyra fordon";
             hyraFordonButton.UseVisualStyleBackColor = true;
             hyraFordonButton.Click += hyraFordonButton_Click;
@@ -80,7 +80,7 @@
             visaPersonuppgifterButton.Margin = new Padding(2);
             visaPersonuppgifterButton.Name = "visaPersonuppgifterButton";
             visaPersonuppgifterButton.Size = new Size(180, 40);
-            visaPersonuppgifterButton.TabIndex = 2;
+            visaPersonuppgifterButton.TabIndex = 3;
             visaPersonuppgifterButton.Text = "Dina personuppgifter";
             visaPersonuppgifterButton.UseVisualStyleBackColor = true;
             visaPersonuppgifterButton.Click += visaPersonuppgifterButton_Click;
@@ -88,28 +88,28 @@
             // inloggadTextLabel
             // 
             inloggadTextLabel.Name = "inloggadTextLabel";
-            inloggadTextLabel.Size = new Size(128, 25);
+            inloggadTextLabel.Size = new Size(83, 17);
             inloggadTextLabel.Text = "Inloggad som:";
             // 
             // inloggadKundLabel
             // 
             inloggadKundLabel.Name = "inloggadKundLabel";
-            inloggadKundLabel.Size = new Size(0, 25);
+            inloggadKundLabel.Size = new Size(0, 17);
             // 
             // kundStatusStrip
             // 
             kundStatusStrip.ImageScalingSize = new Size(20, 20);
             kundStatusStrip.Items.AddRange(new ToolStripItem[] { inloggadTextLabel, inloggadKundLabel });
-            kundStatusStrip.Location = new Point(0, 429);
+            kundStatusStrip.Location = new Point(0, 439);
             kundStatusStrip.Name = "kundStatusStrip";
             kundStatusStrip.Padding = new Padding(1, 0, 10, 0);
-            kundStatusStrip.Size = new Size(784, 32);
+            kundStatusStrip.Size = new Size(784, 22);
             kundStatusStrip.TabIndex = 6;
             kundStatusStrip.Text = "statusStrip";
             // 
             // huvudMenyKundForm
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
+            AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(784, 461);
             Controls.Add(kundStatusStrip);

@@ -176,9 +176,9 @@ namespace HyraFordon.Datalager
         {
             return new List<Fordon>(fordon);
         }
-        public void TaBortFordon(int fordonId)
+        public void TaBortFordon(int fordonID)
         {
-            var fordonet = fordon.Find(f => f.FordonID == fordonId);
+            Fordon fordonet = fordon.Find(f => f.FordonID == fordonID);
             if (fordonet != null)
             {
                 fordon.Remove(fordonet); // Ta bort från listan

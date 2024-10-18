@@ -8,9 +8,9 @@
         private string status { get; set; }
         private Station tillhörStation { get; set; }
 
-        public Fordon(int fordonId, string typ, int batteriNivå, string status, Station tillhörStation)
+        public Fordon(int fordonID, string typ, int batteriNivå, string status, Station tillhörStation)
         {
-            this.fordonID = fordonId;
+            this.fordonID = fordonID;
             this.typ = typ;
             this.batteriNivå = batteriNivå;
             this.status = status;

@@ -44,7 +44,7 @@
             namnUppgifterLabel.Location = new Point(185, 167);
             namnUppgifterLabel.Margin = new Padding(2, 0, 2, 0);
             namnUppgifterLabel.Name = "namnUppgifterLabel";
-            namnUppgifterLabel.Size = new Size(79, 32);
+            namnUppgifterLabel.Size = new Size(53, 21);
             namnUppgifterLabel.TabIndex = 0;
             namnUppgifterLabel.Text = "Namn";
             // 
@@ -52,23 +52,23 @@
             // 
             inloggadStatusStrip.ImageScalingSize = new Size(20, 20);
             inloggadStatusStrip.Items.AddRange(new ToolStripItem[] { inloggadTextLabel, inloggadMeddelandeLabel });
-            inloggadStatusStrip.Location = new Point(0, 412);
+            inloggadStatusStrip.Location = new Point(0, 439);
             inloggadStatusStrip.Name = "inloggadStatusStrip";
             inloggadStatusStrip.Padding = new Padding(1, 0, 10, 0);
-            inloggadStatusStrip.Size = new Size(778, 32);
+            inloggadStatusStrip.Size = new Size(784, 22);
             inloggadStatusStrip.TabIndex = 7;
             inloggadStatusStrip.Text = "statusStrip";
             // 
             // inloggadTextLabel
             // 
             inloggadTextLabel.Name = "inloggadTextLabel";
-            inloggadTextLabel.Size = new Size(128, 25);
+            inloggadTextLabel.Size = new Size(83, 17);
             inloggadTextLabel.Text = "Inloggad som:";
             // 
             // inloggadMeddelandeLabel
             // 
             inloggadMeddelandeLabel.Name = "inloggadMeddelandeLabel";
-            inloggadMeddelandeLabel.Size = new Size(0, 25);
+            inloggadMeddelandeLabel.Size = new Size(0, 17);
             // 
             // mejlAdressUppgifterLabel
             // 
@@ -76,7 +76,7 @@
             mejlAdressUppgifterLabel.Location = new Point(185, 215);
             mejlAdressUppgifterLabel.Margin = new Padding(2, 0, 2, 0);
             mejlAdressUppgifterLabel.Name = "mejlAdressUppgifterLabel";
-            mejlAdressUppgifterLabel.Size = new Size(128, 32);
+            mejlAdressUppgifterLabel.Size = new Size(85, 21);
             mejlAdressUppgifterLabel.TabIndex = 8;
             mejlAdressUppgifterLabel.Text = "Mejladress";
             // 
@@ -86,7 +86,7 @@
             accessUppgifterLabel.Location = new Point(185, 262);
             accessUppgifterLabel.Margin = new Padding(2, 0, 2, 0);
             accessUppgifterLabel.Name = "accessUppgifterLabel";
-            accessUppgifterLabel.Size = new Size(84, 32);
+            accessUppgifterLabel.Size = new Size(56, 21);
             accessUppgifterLabel.TabIndex = 9;
             accessUppgifterLabel.Text = "Access";
             // 
@@ -97,15 +97,15 @@
             huvudMenyLabel.Location = new Point(185, 77);
             huvudMenyLabel.Margin = new Padding(2, 0, 2, 0);
             huvudMenyLabel.Name = "huvudMenyLabel";
-            huvudMenyLabel.Size = new Size(433, 48);
+            huvudMenyLabel.Size = new Size(295, 32);
             huvudMenyLabel.TabIndex = 11;
             huvudMenyLabel.Text = "- Dina personuppgifter -";
             // 
             // personUppgifterKundForm
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
+            AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(778, 444);
+            ClientSize = new Size(784, 461);
             Controls.Add(huvudMenyLabel);
             Controls.Add(accessUppgifterLabel);
             Controls.Add(mejlAdressUppgifterLabel);

@@ -15,9 +15,9 @@ namespace HyraFordon.Datalager
         {
             return databas.HämtaFordon();
         }
-        public void TaBortFordon(int fordonId)
+        public void TaBortFordon(int fordonID)
         {
-            databas.TaBortFordon(fordonId);
+            databas.TaBortFordon(fordonID);
         }
     }
 }

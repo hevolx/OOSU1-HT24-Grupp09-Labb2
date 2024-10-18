@@ -38,10 +38,10 @@
             // registreraButton
             // 
             registreraButton.Location = new Point(310, 260);
-            registreraButton.Margin = new Padding(2, 2, 2, 2);
+            registreraButton.Margin = new Padding(2);
             registreraButton.Name = "registreraButton";
             registreraButton.Size = new Size(180, 40);
-            registreraButton.TabIndex = 23;
+            registreraButton.TabIndex = 1;
             registreraButton.Text = "Registrera";
             registreraButton.UseVisualStyleBackColor = true;
             registreraButton.Click += registreraButton_Click;
@@ -50,42 +50,42 @@
             // 
             lösenOrdText.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lösenOrdText.Location = new Point(310, 215);
-            lösenOrdText.Margin = new Padding(2, 2, 2, 2);
+            lösenOrdText.Margin = new Padding(2);
             lösenOrdText.Name = "lösenOrdText";
             lösenOrdText.PlaceholderText = "Lösenord";
             lösenOrdText.Size = new Size(180, 35);
-            lösenOrdText.TabIndex = 22;
+            lösenOrdText.TabIndex = 5;
             lösenOrdText.UseSystemPasswordChar = true;
             // 
             // mejlAdressText
             // 
             mejlAdressText.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             mejlAdressText.Location = new Point(310, 170);
-            mejlAdressText.Margin = new Padding(2, 2, 2, 2);
+            mejlAdressText.Margin = new Padding(2);
             mejlAdressText.Name = "mejlAdressText";
             mejlAdressText.PlaceholderText = "Mejladress";
             mejlAdressText.Size = new Size(180, 35);
-            mejlAdressText.TabIndex = 20;
+            mejlAdressText.TabIndex = 4;
             // 
             // efterNamnText
             // 
             efterNamnText.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             efterNamnText.Location = new Point(310, 127);
-            efterNamnText.Margin = new Padding(2, 2, 2, 2);
+            efterNamnText.Margin = new Padding(2);
             efterNamnText.Name = "efterNamnText";
             efterNamnText.PlaceholderText = "Efternamn";
             efterNamnText.Size = new Size(180, 35);
-            efterNamnText.TabIndex = 27;
+            efterNamnText.TabIndex = 3;
             // 
             // förNamnText
             // 
             förNamnText.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             förNamnText.Location = new Point(310, 80);
-            förNamnText.Margin = new Padding(2, 2, 2, 2);
+            förNamnText.Margin = new Padding(2);
             förNamnText.Name = "förNamnText";
             förNamnText.PlaceholderText = "Förnamn";
             förNamnText.Size = new Size(180, 35);
-            förNamnText.TabIndex = 25;
+            förNamnText.TabIndex = 2;
             // 
             // skapaKontoMenyForm
             // 
@@ -98,7 +98,7 @@
             Controls.Add(lösenOrdText);
             Controls.Add(mejlAdressText);
             Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            Margin = new Padding(4, 4, 4, 4);
+            Margin = new Padding(4);
             Name = "skapaKontoMenyForm";
             Text = "Skapa konto";
             ResumeLayout(false);
