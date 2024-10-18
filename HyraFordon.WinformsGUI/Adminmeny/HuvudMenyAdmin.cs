@@ -45,6 +45,7 @@ namespace HyraFordon.WinformsGUI
             {
                 UppdateraFordon uppdateraFordonForm = new UppdateraFordon(valtFordon); // Skicka valt fordon till UppdateraFordon
                 uppdateraFordonForm.ShowDialog(); // Använd ShowDialog för att öppna som modal dialog
+                UppdateraListbox();
             }
             else
             {
