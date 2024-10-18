@@ -79,13 +79,13 @@ namespace HyraFordon.Datalager
             };
             #endregion
         }
-        public void bajs()
+        public void UppdateraAntalFordonVidStation()
         {
-            foreach (var fordon in fordon) // där fordonList är din lista med fordon
+            foreach (var station in stationer)
             {
-                // Anta att TillhörStation är av typen Station
-                Station station = fordon.TillhörStation;
-                station.LäggTillFordon(fordon);
+                // Beräkna antal fordon och tillgängliga fordon för varje station
+                station.AntalFordon = fordon.Count(f => f.TillhörStation == station); // Total number of vehicles at the station
+                station.AntalTillgängligaFordon = fordon.Count(f => f.TillhörStation == station && f.Status == "Tillgänglig"); // Number of available vehicles
             }
         }
 
@@ -134,10 +134,7 @@ namespace HyraFordon.Datalager
             {
                 return new List<Fordon>();
             }
-            else
-            {
-                return fordon.Where(f => f.TillhörStation == station).ToList();
-            }
+            return fordon.Where(f => f.TillhörStation == station).ToList();
         }
 
         /// <summary>
@@ -228,12 +225,6 @@ namespace HyraFordon.Datalager
             {
                 fordon.Remove(fordonet);
             }
-        }
-
-        public void LäggTillFordon(Fordon nyttFordon)
-        {
-            nyttFordon.FordonID = fordonID++;
-            fordon.Add(nyttFordon);
         }
         #endregion
     }

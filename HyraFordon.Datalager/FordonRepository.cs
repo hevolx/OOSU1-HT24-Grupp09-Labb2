@@ -10,7 +10,6 @@ namespace HyraFordon.Datalager
         {
             databas = Databas.Instans;
         }
-
         public List<Fordon> HämtaFordon()
         {
             return databas.HämtaFordon();
@@ -22,6 +21,10 @@ namespace HyraFordon.Datalager
         public void LäggTillFordon(Fordon nyttFordon)
         {
             databas.LäggTillFordon(nyttFordon);
+        }
+        public void UppdateraAntalFordonVidStation()
+        {
+            databas.UppdateraAntalFordonVidStation();
         }
     }
 }

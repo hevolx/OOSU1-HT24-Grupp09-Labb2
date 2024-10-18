@@ -23,5 +23,9 @@ namespace HyraFordon.Affärslager
         {
             fordonRepository.LäggTillFordon(nyttFordon);
         }
+        public void UppdateraAntalFordonVidStation()
+        {
+            fordonRepository.UppdateraAntalFordonVidStation();
+        }
     }
 }

@@ -3,8 +3,8 @@
     public class Station
     {
         private string stationNamn { get; set; }
-        //private int antalFordon { get; set; }
-        //private int antalTillgängligaFordon { get; set; }
+        private int antalFordon { get; set; }
+        private int antalTillgängligaFordon { get; set; }
         private List<Fordon> fordonList { get; set; }
         public Station(string stationNamn)
         {
@@ -21,6 +21,7 @@
         public string StationNamn
         {
             get { return stationNamn; }
+            set { stationNamn = value; }
         }
         public List<Fordon> FordonList
         {
@@ -29,12 +30,14 @@
         }
         public int AntalFordon
         {
-            get { return fordonList.Count; }
+            get { return antalFordon; }
+            set { antalFordon = value; }
         }
 
         public int AntalTillgängligaFordon
         {
-            get { return fordonList.Count(f => f.Status == "Tillgänglig"); }
+            get { return antalTillgängligaFordon; }
+            set { antalTillgängligaFordon = value; }
         }
         public void LäggTillFordon(Fordon nyttFordon)
         {

@@ -7,12 +7,14 @@ namespace HyraFordon.WinformsGUI
     {
 
         private StationKontroller stationKontroller { get; set; }
+        private FordonKontroller fordonKontroller { get; set; }
         private Användare inloggadAnvändare { get; set; }
         public StationMeny(Användare inloggadAnvändare)
         {
             InitializeComponent();
             inloggadMeddelandeLabel.Text = $"{inloggadAnvändare.förNamn} {inloggadAnvändare.efterNamn} | {inloggadAnvändare.AccessNivå}";
             stationKontroller = new StationKontroller();
+            fordonKontroller = new FordonKontroller();
             this.inloggadAnvändare = inloggadAnvändare;
             VisaStationLista();
         }
@@ -20,10 +22,9 @@ namespace HyraFordon.WinformsGUI
         private void VisaStationLista()
         {
             listBoxStation.Items.Clear(); // Rensa listan först
-
+            fordonKontroller.UppdateraAntalFordonVidStation();
             // Hämta lista över stationer från stationKontroller
             List<Station> stationLista = stationKontroller.HämtaStationer();
-
             // Lägg till varje station i listan
             foreach (var station in stationLista)
             {
