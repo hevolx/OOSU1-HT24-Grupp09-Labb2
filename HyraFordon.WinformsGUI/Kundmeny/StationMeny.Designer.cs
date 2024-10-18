@@ -91,6 +91,7 @@
             Margin = new Padding(4, 3, 4, 3);
             Name = "StationMeny";
             Text = "StationMeny";
+            Load += StationMeny_Load;
             inloggadStatusStrip.ResumeLayout(false);
             inloggadStatusStrip.PerformLayout();
             ResumeLayout(false);

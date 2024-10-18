@@ -44,5 +44,10 @@ namespace HyraFordon.WinformsGUI
                 MessageBox.Show("Vänligen välj en station.");
             }
         }
+
+        private void StationMeny_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
