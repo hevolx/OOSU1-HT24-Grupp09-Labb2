@@ -74,7 +74,6 @@
             stationTextLabel.Size = new Size(93, 21);
             stationTextLabel.TabIndex = 3;
             stationTextLabel.Text = "Välj station: ";
-            stationTextLabel.Click += this.stationTextLabel_Click;
             // 
             // typComboBox
             // 
@@ -135,10 +134,9 @@
             Controls.Add(batteriNivåTextLabel);
             Controls.Add(typTextLabel);
             Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            Margin = new Padding(4, 4, 4, 4);
+            Margin = new Padding(4);
             Name = "SkapaFordon";
             Text = "SkapaFordon";
-            Load += this.SkapaFordon_Load;
             ResumeLayout(false);
             PerformLayout();
         }

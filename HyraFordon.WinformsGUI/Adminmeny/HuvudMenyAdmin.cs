@@ -14,11 +14,13 @@ namespace HyraFordon.WinformsGUI
 
             personKontroller = new PersonKontroller();
             fordonKontroller = new FordonKontroller();
+            UppdateraListbox();
         }
         private void läggaTillFordonButton_Click(object sender, EventArgs e)
         {
             SkapaFordon skapaFordonForm = new SkapaFordon();
             skapaFordonForm.ShowDialog(); // Öppna i en dialogruta
+            UppdateraListbox();
         }
 
         private void taBortFordonButton_Click(object sender, EventArgs e)
@@ -52,6 +54,11 @@ namespace HyraFordon.WinformsGUI
         private void fordonListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             valdFordonTextLabel.Text = fordonListBox.Text;
+        }
+
+        private void laddaFordonButton_Click(object sender, EventArgs e)
+        {
+            UppdateraListbox();
         }
     }
 }

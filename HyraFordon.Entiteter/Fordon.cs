@@ -19,6 +19,7 @@
         public int FordonID
         {
             get { return fordonID; }
+            set { fordonID = value; }
         }
         public string Status
         {

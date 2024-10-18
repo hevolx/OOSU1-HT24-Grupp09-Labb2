@@ -184,6 +184,12 @@ namespace HyraFordon.Datalager
                 fordon.Remove(fordonet); // Ta bort från listan
             }
         }
+
+        public void LäggTillFordon(Fordon nyttFordon)
+        {
+            nyttFordon.FordonID = fordonID++;
+            fordon.Add(nyttFordon);
+        }
         #endregion
     }
 }
