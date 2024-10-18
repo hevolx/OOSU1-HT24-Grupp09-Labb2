@@ -21,6 +21,11 @@
             get { return fordonID; }
             set { fordonID = value; }
         }
+        public string Typ
+        {
+            get { return typ; }
+            set { typ = value; }
+        }
         public string Status
         {
             get { return status; }
@@ -29,6 +34,12 @@
         public Station TillhörStation
         {
             get { return tillhörStation; }
+            set { tillhörStation = value; }
+        }
+        public int Batterinivå
+        {
+            get { return batteriNivå; }
+            set { batteriNivå = value; }
         }
         public override string ToString()
         {

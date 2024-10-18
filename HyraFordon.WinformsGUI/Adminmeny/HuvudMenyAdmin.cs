@@ -39,6 +39,17 @@ namespace HyraFordon.WinformsGUI
 
         private void uppdateraFordonButton_Click(object sender, EventArgs e)
         {
+            Fordon valtFordon = (Fordon)fordonListBox.SelectedItem; // Hämta valt fordon från listboxen
+
+            if (valtFordon != null)
+            {
+                UppdateraFordon uppdateraFordonForm = new UppdateraFordon(valtFordon); // Skicka valt fordon till UppdateraFordon
+                uppdateraFordonForm.ShowDialog(); // Använd ShowDialog för att öppna som modal dialog
+            }
+            else
+            {
+                MessageBox.Show("Välj ett fordon att uppdatera."); // Visa meddelande om inget fordon är valt
+            }
 
         }
 

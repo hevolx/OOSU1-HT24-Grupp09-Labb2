@@ -67,5 +67,10 @@ namespace HyraFordon.WinformsGUI
             // Stäng formen eller nollställ kontroller
             this.Close(); // eller nollställ kontrollerna för att skapa ett nytt fordon
         }
+
+        private void SkapaFordon_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

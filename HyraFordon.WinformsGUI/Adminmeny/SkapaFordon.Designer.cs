@@ -44,7 +44,7 @@
             typTextLabel.AutoSize = true;
             typTextLabel.Location = new Point(160, 150);
             typTextLabel.Name = "typTextLabel";
-            typTextLabel.Size = new Size(68, 21);
+            typTextLabel.Size = new Size(86, 28);
             typTextLabel.TabIndex = 0;
             typTextLabel.Text = "Välj typ: ";
             // 
@@ -53,7 +53,7 @@
             batteriNivåTextLabel.AutoSize = true;
             batteriNivåTextLabel.Location = new Point(137, 187);
             batteriNivåTextLabel.Name = "batteriNivåTextLabel";
-            batteriNivåTextLabel.Size = new Size(91, 21);
+            batteriNivåTextLabel.Size = new Size(114, 28);
             batteriNivåTextLabel.TabIndex = 1;
             batteriNivåTextLabel.Text = "Batterinivå: ";
             // 
@@ -62,7 +62,7 @@
             statusTextLabel.AutoSize = true;
             statusTextLabel.Location = new Point(141, 225);
             statusTextLabel.Name = "statusTextLabel";
-            statusTextLabel.Size = new Size(87, 21);
+            statusTextLabel.Size = new Size(108, 28);
             statusTextLabel.TabIndex = 2;
             statusTextLabel.Text = "Välj status: ";
             // 
@@ -71,7 +71,7 @@
             stationTextLabel.AutoSize = true;
             stationTextLabel.Location = new Point(135, 260);
             stationTextLabel.Name = "stationTextLabel";
-            stationTextLabel.Size = new Size(93, 21);
+            stationTextLabel.Size = new Size(117, 28);
             stationTextLabel.TabIndex = 3;
             stationTextLabel.Text = "Välj station: ";
             // 
@@ -80,7 +80,7 @@
             typComboBox.FormattingEnabled = true;
             typComboBox.Location = new Point(232, 146);
             typComboBox.Name = "typComboBox";
-            typComboBox.Size = new Size(224, 29);
+            typComboBox.Size = new Size(224, 36);
             typComboBox.TabIndex = 4;
             // 
             // statusComboBox
@@ -88,7 +88,7 @@
             statusComboBox.FormattingEnabled = true;
             statusComboBox.Location = new Point(232, 221);
             statusComboBox.Name = "statusComboBox";
-            statusComboBox.Size = new Size(224, 29);
+            statusComboBox.Size = new Size(224, 36);
             statusComboBox.TabIndex = 5;
             // 
             // stationComboBox
@@ -96,7 +96,7 @@
             stationComboBox.FormattingEnabled = true;
             stationComboBox.Location = new Point(232, 257);
             stationComboBox.Name = "stationComboBox";
-            stationComboBox.Size = new Size(224, 29);
+            stationComboBox.Size = new Size(224, 36);
             stationComboBox.TabIndex = 6;
             // 
             // batteriNivåTextBox
@@ -104,7 +104,7 @@
             batteriNivåTextBox.Location = new Point(232, 183);
             batteriNivåTextBox.Name = "batteriNivåTextBox";
             batteriNivåTextBox.PlaceholderText = "Ange batterinivå (0-100)";
-            batteriNivåTextBox.Size = new Size(224, 29);
+            batteriNivåTextBox.Size = new Size(224, 34);
             batteriNivåTextBox.TabIndex = 7;
             // 
             // läggTillFordonButton
@@ -121,7 +121,7 @@
             // 
             // SkapaFordon
             // 
-            AutoScaleDimensions = new SizeF(9F, 21F);
+            AutoScaleDimensions = new SizeF(11F, 28F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(784, 461);
             Controls.Add(läggTillFordonButton);
@@ -137,6 +137,7 @@
             Margin = new Padding(4);
             Name = "SkapaFordon";
             Text = "SkapaFordon";
+            Load += SkapaFordon_Load;
             ResumeLayout(false);
             PerformLayout();
         }
