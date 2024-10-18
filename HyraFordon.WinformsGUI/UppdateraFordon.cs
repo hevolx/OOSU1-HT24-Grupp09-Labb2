@@ -16,5 +16,10 @@ namespace HyraFordon.WinformsGUI
         {
             InitializeComponent();
         }
+
+        private void btnSparaÄndring_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
