@@ -2,16 +2,48 @@
 {
     public class Fordon
     {
-        private int fordonId { get; set; }
+        private int fordonID { get; set; }
         private string typ { get; set; }
         private int batteriNivå { get; set; }
         private string status { get; set; }
-        public Fordon(int fordonId, string typ, int batteriNivå, string status)
+        private Station tillhörStation { get; set; }
+
+        public Fordon(int fordonID, string typ, int batteriNivå, string status, Station tillhörStation)
         {
-            this.fordonId = fordonId;
+            this.fordonID = fordonID;
             this.typ = typ;
             this.batteriNivå = batteriNivå;
             this.status = status;
+            this.tillhörStation = tillhörStation;
+        }
+        public int FordonID
+        {
+            get { return fordonID; }
+            set { fordonID = value; }
+        }
+        public string Typ
+        {
+            get { return typ; }
+            set { typ = value; }
+        }
+        public int Batterinivå
+        {
+            get { return batteriNivå; }
+            set { batteriNivå = value; }
+        }
+        public string Status
+        {
+            get { return status; }
+            set { status = value; }
+        }
+        public Station TillhörStation
+        {
+            get { return tillhörStation; }
+            set { tillhörStation = value; }
+        }
+        public override string ToString()
+        {
+            return $"{typ} (ID: {fordonID}, Batterinivå: {batteriNivå}, Status: {status}, Station: {tillhörStation.StationNamn})";
         }
     }
 }

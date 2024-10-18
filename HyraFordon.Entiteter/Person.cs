@@ -29,12 +29,5 @@
             get { return användare.MejlAdress; }
         }
         #endregion
-
-        // Metoden nedan används inte i nuläget, men ta inte bort ifall lösenOrd behövs i framtiden av programmet
-
-        //public string lösenOrd
-        //{
-        //    get { return användare.LösenOrd; }
-        //}
     }
 }

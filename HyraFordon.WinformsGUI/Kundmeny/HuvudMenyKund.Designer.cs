@@ -41,43 +41,47 @@
             // huvudMenyLabel
             // 
             huvudMenyLabel.AutoSize = true;
-            huvudMenyLabel.Font = new Font("Segoe UI", 16F);
-            huvudMenyLabel.Location = new Point(260, 99);
+            huvudMenyLabel.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            huvudMenyLabel.Location = new Point(307, 127);
+            huvudMenyLabel.Margin = new Padding(2, 0, 2, 0);
             huvudMenyLabel.Name = "huvudMenyLabel";
-            huvudMenyLabel.Size = new Size(161, 30);
-            huvudMenyLabel.TabIndex = 0;
+            huvudMenyLabel.Size = new Size(187, 32);
+            huvudMenyLabel.TabIndex = 1;
             huvudMenyLabel.Text = "- Huvudmeny -";
             // 
             // åkhistorikButton
             // 
-            åkhistorikButton.Font = new Font("Segoe UI", 16F);
-            åkhistorikButton.Location = new Point(228, 234);
+            åkhistorikButton.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            åkhistorikButton.Location = new Point(310, 260);
+            åkhistorikButton.Margin = new Padding(2);
             åkhistorikButton.Name = "åkhistorikButton";
-            åkhistorikButton.Size = new Size(224, 38);
-            åkhistorikButton.TabIndex = 3;
+            åkhistorikButton.Size = new Size(180, 40);
+            åkhistorikButton.TabIndex = 4;
             åkhistorikButton.Text = "Visa åkhistorik";
             åkhistorikButton.UseVisualStyleBackColor = true;
-            åkhistorikButton.Click += åkhistorikButton_Click;
+            åkhistorikButton.Click += btnVisaHyreshistorik;
             // 
             // hyraFordonButton
             // 
-            hyraFordonButton.Font = new Font("Segoe UI", 16F);
-            hyraFordonButton.Location = new Point(228, 152);
+            hyraFordonButton.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            hyraFordonButton.Location = new Point(310, 170);
+            hyraFordonButton.Margin = new Padding(2);
             hyraFordonButton.Name = "hyraFordonButton";
-            hyraFordonButton.Size = new Size(224, 38);
-            hyraFordonButton.TabIndex = 1;
+            hyraFordonButton.Size = new Size(180, 40);
+            hyraFordonButton.TabIndex = 2;
             hyraFordonButton.Text = "Hyra fordon";
             hyraFordonButton.UseVisualStyleBackColor = true;
             hyraFordonButton.Click += hyraFordonButton_Click;
             // 
             // visaPersonuppgifterButton
             // 
-            visaPersonuppgifterButton.Font = new Font("Segoe UI", 16F);
-            visaPersonuppgifterButton.Location = new Point(227, 193);
+            visaPersonuppgifterButton.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            visaPersonuppgifterButton.Location = new Point(310, 215);
+            visaPersonuppgifterButton.Margin = new Padding(2);
             visaPersonuppgifterButton.Name = "visaPersonuppgifterButton";
-            visaPersonuppgifterButton.Size = new Size(225, 38);
-            visaPersonuppgifterButton.TabIndex = 2;
-            visaPersonuppgifterButton.Text = "Visa personuppgifter";
+            visaPersonuppgifterButton.Size = new Size(180, 40);
+            visaPersonuppgifterButton.TabIndex = 3;
+            visaPersonuppgifterButton.Text = "Dina personuppgifter";
             visaPersonuppgifterButton.UseVisualStyleBackColor = true;
             visaPersonuppgifterButton.Click += visaPersonuppgifterButton_Click;
             // 
@@ -94,25 +98,27 @@
             // 
             // kundStatusStrip
             // 
+            kundStatusStrip.ImageScalingSize = new Size(20, 20);
             kundStatusStrip.Items.AddRange(new ToolStripItem[] { inloggadTextLabel, inloggadKundLabel });
             kundStatusStrip.Location = new Point(0, 439);
             kundStatusStrip.Name = "kundStatusStrip";
-            kundStatusStrip.Size = new Size(684, 22);
+            kundStatusStrip.Padding = new Padding(1, 0, 10, 0);
+            kundStatusStrip.Size = new Size(784, 22);
             kundStatusStrip.TabIndex = 6;
             kundStatusStrip.Text = "statusStrip";
             // 
             // huvudMenyKundForm
             // 
-            AutoScaleDimensions = new SizeF(12F, 30F);
+            AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(684, 461);
+            ClientSize = new Size(784, 461);
             Controls.Add(kundStatusStrip);
             Controls.Add(huvudMenyLabel);
             Controls.Add(åkhistorikButton);
             Controls.Add(visaPersonuppgifterButton);
             Controls.Add(hyraFordonButton);
-            Font = new Font("Segoe UI", 16F);
-            Margin = new Padding(5, 6, 5, 6);
+            Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            Margin = new Padding(4);
             Name = "huvudMenyKundForm";
             Text = "Huvudmeny (Kund)";
             kundStatusStrip.ResumeLayout(false);

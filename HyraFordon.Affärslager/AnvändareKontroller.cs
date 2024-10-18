@@ -6,11 +6,11 @@ namespace HyraFordon.Affärslager
     public class AnvändareKontroller
     {
         private AnvändareRepository användareRepository = null;
-        private PersonRepository personRepository = null;
+        //private PersonRepository personRepository = null;
         public AnvändareKontroller()
         {
             användareRepository = new AnvändareRepository();
-            personRepository = new PersonRepository();
+            //personRepository = new PersonRepository(); TA BORT
         }
         public Session LoggaIn(string mejlAdress, string lösenOrd)
         {
@@ -34,10 +34,10 @@ namespace HyraFordon.Affärslager
         //}
 
         #region "Användare"
-        public List<Användare> HämtaAnvändare()
-        {
-            return användareRepository.HämtaAnvändare();
-        }
+        //public List<Användare> HämtaAnvändare()
+        //{
+        //    return användareRepository.HämtaAnvändare();
+        //}
         public Användare HämtaAnvändaren(string mejlAdress)
         {
             return användareRepository.HämtaAnvändaren(mejlAdress);

@@ -2,17 +2,49 @@
 {
     public class Hyrning
     {
-        private int tid { get; set; }
+        private DateTime startTid { get; set; }
+        private DateTime slutTid { get; set; }
         private int kostnad { get; set; }
+        private Fordon hyrtFordon { get; set; }
 
-        public Hyrning(int tid, int kostnad)
+        public Hyrning(Fordon hyrtFordon)
         {
-            this.tid = tid;
-            this.kostnad = kostnad;
+            this.startTid = DateTime.Now;
+            this.hyrtFordon = hyrtFordon;
+            this.kostnad = 0; // Initieras till 0, uppdateras vid avslut
         }
-        public void hyrningHistorik() // Test metod, ej användbar
+
+        public DateTime StartTid
         {
-            Console.WriteLine($"Din totala tid: {tid} och kostnad: {kostnad}");
+            get { return startTid; }
+        }
+        public DateTime SlutTid
+        {
+            get { return slutTid; }
+        }
+        public int Kostnad
+        {
+            get { return kostnad; }
+        }
+        public Fordon HyrtFordon
+        {
+            get { return hyrtFordon; }
+        }
+        public void AvslutaHyra() // Ändrade parametern "Användare användare"
+        {
+            this.slutTid = DateTime.Now;
+            BeräknaKostnad();
+            UppdateraFordonStatus();
+        }
+        private void BeräknaKostnad()
+        {
+            var hyrestid = (slutTid - startTid).TotalSeconds; // Använd TotalSeconds istället för TotalMinutes
+            kostnad = (int)hyrestid * 10; // Exempel: 1 kr per sekund
+        }
+
+        private void UppdateraFordonStatus()
+        {
+            hyrtFordon.Status = "Tillgänglig"; // Uppdatera fordonets status efter avslutad hyra
         }
     }
 }
