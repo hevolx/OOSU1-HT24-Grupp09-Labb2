@@ -21,19 +21,15 @@ namespace HyraFordon.WinformsGUI
             InitializeComponent();
             stationsKontroller = new StationKontroller();
             typComboBox.Items.Add("Elspark");
-            typComboBox.Items.Add("Elcykel");
+            typComboBox.Items.Add("Elscooter");
 
             statusComboBox.Items.Add("Tillgänglig");
             statusComboBox.Items.Add("Laddning");
             statusComboBox.Items.Add("Trasig");
 
-            stationComboBox.Items.Add("station1");
-            stationComboBox.Items.Add("station2");
-            stationComboBox.Items.Add("station3");
-
-        }
-        public void FyllaComboBox()
-        {
+            stationComboBox.Items.Add("Soltorget Station");
+            stationComboBox.Items.Add("Kungsbacken Station");
+            stationComboBox.Items.Add("Vinterparken Station");
 
         }
 
@@ -63,9 +59,6 @@ namespace HyraFordon.WinformsGUI
 
             // Bekräfta skapande av fordon
             MessageBox.Show($"Fordon har skapats: {nyttFordon.ToString()}");
-
-            // Stäng formen eller nollställ kontroller
-            this.Close(); // eller nollställ kontrollerna för att skapa ett nytt fordon
         }
     }
 }

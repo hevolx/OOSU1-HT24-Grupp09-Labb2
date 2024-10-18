@@ -61,11 +61,10 @@ namespace HyraFordon.Datalager
             #region "Stationer"
             stationer = new List<Station>()
             {
-                new Station("station1", 3, 3),
-                new Station("station2", 3, 3),
-                new Station("station3", 3, 2)
+                new Station("Soltorget Station"),
+                new Station("Kungsbacken Station"),
+                new Station("Vinterparken Station")
             };
-
             #endregion
 
             #region "Fordon"
@@ -80,13 +79,17 @@ namespace HyraFordon.Datalager
             };
             #endregion
         }
+        public void bajs()
+        {
+            foreach (var fordon in fordon) // där fordonList är din lista med fordon
+            {
+                // Anta att TillhörStation är av typen Station
+                Station station = fordon.TillhörStation;
+                station.LäggTillFordon(fordon);
+            }
+        }
 
         #region "Hämta metoder"
-        //public List<Användare> HämtaAnvändare()
-        //{
-        //    return new List<Användare>(användare);
-        //}
-
         /// <summary>
         /// Metod för att hämta användare baserat på mejladress. Mejladress fungerar som en unik identifierare
         /// </summary>
@@ -97,28 +100,46 @@ namespace HyraFordon.Datalager
             return användare.Find(a => a.MejlAdress == mejlAdress);
         }
 
+        /// <summary>
+        /// Hämtar en station baserat på det angivna stationnamnet.
+        /// </summary>
+        /// <param name="stationNamn">Namnet på stationen som ska hämtas.</param>
+        /// <returns>En instans av Station om stationen finns</returns>
         public Station HämtaStation(string stationNamn)
         {
             return stationer.Find(a => a.StationNamn == stationNamn);
         }
+
+        /// <summary>
+        /// Hämtar en lista över alla stationer i databasen.
+        /// </summary>
+        /// <returns>
+        /// En lista av Station-objekt som representerar alla stationer.
+        /// </returns>
         public List<Station> HämtaStationer()
         {
             return new List<Station>(stationer);
         }
-        public List<Fordon> HämtaFordonsFörStation(string stationNamn)
+        /// <summary>
+        /// Hämtar en lista över fordon som är placerade vid en specifik station.
+        /// </summary>
+        /// <param name="stationNamn">Namnet på stationen för vilken fordonen ska hämtas.</param>
+        /// <returns>En lista med fordon som tillhör den angivna stationen. 
+        /// Om ingen station med det angivna namnet hittas, returneras en tom lista.</returns>
+        public List<Fordon> HämtaFordonPlaceradStation(string stationNamn)
         {
-            // Hämta stationen baserat på namn
             Station station = stationer.Find(s => s.StationNamn == stationNamn);
 
-            // Kontrollera om stationen finns
             if (station == null)
             {
-                return new List<Fordon>(); // Återvänd en tom lista om stationen inte hittas
+                return new List<Fordon>();
             }
-
-            // Filtrera fordonen som tillhör stationen
-            return fordon.Where(f => f.TillhörStation == station).ToList();
+            else
+            {
+                return fordon.Where(f => f.TillhörStation == station).ToList();
+            }
         }
+
         /// <summary>
         /// Metod för att hämta person baserat på mejladress. Mejladress fungerar som en unik identifierare
         /// </summary>
@@ -131,22 +152,26 @@ namespace HyraFordon.Datalager
         #endregion
 
         #region "Hyrnings metoder"
-        public void UppdateraFordonStatus(int fordonId, string nyStatus)
-        {
-            var fordonet = fordon.Find(f => f.FordonID == fordonId);
-            if (fordonet != null)
-            {
-                fordonet.Status = nyStatus;
-            }
-        }
+        //public void UppdateraFordonStatus(int fordonID, string nyStatus)
+        //{
+        //    var fordonet = fordon.Find(f => f.FordonID == fordonID);
+        //    if (fordonet != null)
+        //    {
+        //        fordonet.Status = nyStatus;
+        //    }
+        //}
 
-        public void LäggTillHyresHistorik(Hyrning hyrning)
+        public void LäggTillÅkHistorik(Hyrning hyrning)
         {
             // Spara hyrningshistorik, t.ex. till en lista eller databas
         }
         #endregion
 
         #region "Skapa användare"
+        /// <summary>
+        /// Skapar en ny kund med angivna uppgifter och lägger till den i databasen.
+        /// </summary>
+        /// <returns>Den skapade kundinstansen.</returns>
         public Person SkapaKund(string mejlAdress, string lösenOrd, string förnamn, string efternamn, string accessNivå)
         {
             // Skapa en ny användare
@@ -159,12 +184,12 @@ namespace HyraFordon.Datalager
             return kund;
         }
 
-        public Person SkapaAdministratör(string mejlAdress, string lösenOrd, string förnamn, string efternamn, string accessNivå)
+        public Person SkapaAdministratör(string mejlAdress, string lösenOrd, string förNamn, string efterNamn, string accessNivå)
         {
             Användare nyAnvändare = new Användare(mejlAdress, lösenOrd, accessNivå);
             användare.Add(nyAnvändare);
 
-            Administratör administratör = new Administratör(nyAnvändare, förnamn, efternamn);
+            Administratör administratör = new Administratör(nyAnvändare, förNamn, efterNamn);
             personer.Add(administratör);
 
             return administratör;
@@ -172,16 +197,36 @@ namespace HyraFordon.Datalager
         #endregion
 
         #region "Metoder för fordon"
+        /// <summary>
+        /// Hämtar en lista över alla fordon som finns i databasen.
+        /// </summary>
+        /// <returns>En ny lista som innehåller alla fordon.</returns>
         public List<Fordon> HämtaFordon()
         {
             return new List<Fordon>(fordon);
         }
+
+        /// <summary>
+        /// Lägger till ett nytt fordon till listan och tilldelar det ett unikt FordonID.
+        /// </summary>
+        /// <param name="nyttFordon">Det nya fordonet som ska läggas till i listan.</param>
+        public void LäggTillFordon(Fordon nyttFordon)
+        {
+            nyttFordon.FordonID = fordonID++;
+            fordon.Add(nyttFordon);
+        }
+       
+        /// <summary>
+        /// Tar bort ett fordon från listan baserat på det angivna fordonID:t.
+        /// Söker efter ett fordon med det specifika ID:t och tar bort det om det hittas.
+        /// </summary>
+        /// <param name="fordonID">ID för det fordon som ska tas bort.</param>
         public void TaBortFordon(int fordonID)
         {
             Fordon fordonet = fordon.Find(f => f.FordonID == fordonID);
             if (fordonet != null)
             {
-                fordon.Remove(fordonet); // Ta bort från listan
+                fordon.Remove(fordonet);
             }
         }
         #endregion

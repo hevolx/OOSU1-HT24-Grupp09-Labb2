@@ -30,7 +30,7 @@
         {
             get { return hyrtFordon; }
         }
-        public void AvslutaHyra(Användare inloggadAnvändare)
+        public void AvslutaHyra() // Ändrade parametern "Användare användare"
         {
             this.slutTid = DateTime.Now;
             BeräknaKostnad();
@@ -39,7 +39,7 @@
         private void BeräknaKostnad()
         {
             var hyrestid = (slutTid - startTid).TotalSeconds; // Använd TotalSeconds istället för TotalMinutes
-            kostnad = (int)hyrestid * 100; // Exempel: 1 kr per sekund
+            kostnad = (int)hyrestid * 10; // Exempel: 1 kr per sekund
         }
 
         private void UppdateraFordonStatus()

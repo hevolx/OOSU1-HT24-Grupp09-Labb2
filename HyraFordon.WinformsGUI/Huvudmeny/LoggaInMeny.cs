@@ -21,7 +21,7 @@ namespace HyraFordon.WinformsGUI
             {
                 // Hämta personuppgifterna och koppla till användaren
                 Person person = personKontroller.HämtaPerson(mejlAdressText.Text);
-                användare.person = person; // Koppla person till användaren
+                användare.Person = person; // Koppla person till användaren
 
                 if (lösenOrdText.Text == "admin")
                 {
@@ -32,17 +32,17 @@ namespace HyraFordon.WinformsGUI
                 switch (lösenOrdText.Text)
                 {
                     case "admin":
-                        {
-                            huvudMenyAdminForm adminMeny = new huvudMenyAdminForm($"{mejlAdressText.Text}", användare);
-                            adminMeny.Show();
-                            break;
-                        }
+                    {
+                        huvudMenyAdminForm adminMeny = new huvudMenyAdminForm($"{mejlAdressText.Text}", användare);
+                        adminMeny.Show();
+                        break;
+                    }
                     default:
-                        {
-                            huvudMenyKundForm kundMeny = new huvudMenyKundForm($"{mejlAdressText.Text}", användare);
-                            kundMeny.Show();
-                            break;
-                        }
+                    {
+                        huvudMenyKundForm kundMeny = new huvudMenyKundForm($"{mejlAdressText.Text}", användare);
+                        kundMeny.Show();
+                        break;
+                    }
                 }
             }
             else

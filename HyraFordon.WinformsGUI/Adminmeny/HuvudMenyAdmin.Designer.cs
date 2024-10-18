@@ -39,7 +39,6 @@
             fordonTextLabel = new Label();
             valdTextLabel = new Label();
             valdFordonTextLabel = new Label();
-            laddaFordonButton = new Button();
             adminStatusStrip.SuspendLayout();
             SuspendLayout();
             // 
@@ -149,23 +148,11 @@
             valdFordonTextLabel.TabIndex = 12;
             valdFordonTextLabel.Text = "?";
             // 
-            // laddaFordonButton
-            // 
-            laddaFordonButton.Font = new Font("Segoe UI", 12F);
-            laddaFordonButton.Location = new Point(593, 304);
-            laddaFordonButton.Margin = new Padding(2);
-            laddaFordonButton.Name = "laddaFordonButton";
-            laddaFordonButton.Size = new Size(180, 40);
-            laddaFordonButton.TabIndex = 13;
-            laddaFordonButton.Text = "Ladda fordon";
-            laddaFordonButton.UseVisualStyleBackColor = true;
-            // 
             // huvudMenyAdminForm
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(784, 461);
-            Controls.Add(laddaFordonButton);
             Controls.Add(valdFordonTextLabel);
             Controls.Add(valdTextLabel);
             Controls.Add(fordonTextLabel);
@@ -198,6 +185,5 @@
         private Label fordonTextLabel;
         private Label valdTextLabel;
         private Label valdFordonTextLabel;
-        private Button laddaFordonButton;
     }
 }

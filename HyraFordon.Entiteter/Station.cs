@@ -3,35 +3,47 @@
     public class Station
     {
         private string stationNamn { get; set; }
-        private int antalFordon { get; set; }
-        private int antalTillgängligaFordon { get; set; }
-        private List<Fordon> FordonList { get; set; }
-        public Station(string stationNamn, int antalFordon, int antalTillgängligaFordon)
+        //private int antalFordon { get; set; }
+        //private int antalTillgängligaFordon { get; set; }
+        private List<Fordon> fordonList { get; set; }
+        public Station(string stationNamn)
         {
             this.stationNamn = stationNamn;
-            this.antalFordon = antalFordon;
-            this.antalTillgängligaFordon = antalTillgängligaFordon;
-            this.FordonList = new List<Fordon>();
+            //this.antalFordon = antalFordon;
+            //this.antalTillgängligaFordon = antalTillgängligaFordon;
+            this.fordonList = new List<Fordon>();
         }
+        //public List<Fordon> FordonList
+        //{
+        //    get { return fordonList; }
+        //    set { fordonList = value; }
+        //}
         public string StationNamn
         {
             get { return stationNamn; }
         }
-
+        public List<Fordon> FordonList
+        {
+            get { return fordonList; }
+            set { fordonList = value; }
+        }
         public int AntalFordon
         {
-            get { return FordonList.Count; }
+            get { return fordonList.Count; }
         }
 
         public int AntalTillgängligaFordon
         {
-            get { return FordonList.Count(f => f.Status == "Tillgänglig"); }
+            get { return fordonList.Count(f => f.Status == "Tillgänglig"); }
         }
-
+        public void LäggTillFordon(Fordon nyttFordon)
+        {
+            fordonList.Add(nyttFordon);
+        }
         // ToString-metod för att visa stationens information i ListBox
         public override string ToString()
         {
-            return $"{stationNamn} (Antal: {antalFordon}, Tillgängliga: {antalTillgängligaFordon})";
+            return $"{stationNamn} (Antal: {AntalFordon}, Tillgängliga: {AntalTillgängligaFordon})";
         }
     }
 }

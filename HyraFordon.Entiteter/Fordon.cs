@@ -19,6 +19,17 @@
         public int FordonID
         {
             get { return fordonID; }
+            set { fordonID = value; }
+        }
+        public string Typ
+        {
+            get { return typ; }
+            set { typ = value; }
+        }
+        public int Batterinivå
+        {
+            get { return batteriNivå; }
+            set { batteriNivå = value; }
         }
         public string Status
         {
@@ -28,10 +39,11 @@
         public Station TillhörStation
         {
             get { return tillhörStation; }
+            set { tillhörStation = value; }
         }
         public override string ToString()
         {
-            return $"{typ} (ID: {fordonID}, Batterinivå: {batteriNivå}, Status: {status}, Station: {TillhörStation.StationNamn})";
+            return $"{typ} (ID: {fordonID}, Batterinivå: {batteriNivå}, Status: {status}, Station: {tillhörStation.StationNamn})";
         }
     }
 }

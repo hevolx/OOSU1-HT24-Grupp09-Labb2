@@ -2,8 +2,7 @@
 {
     public class Användare
     {
-        //private Person person {get; set; }
-        public Person person { get; set; }
+        private Person person { get; set; }
         private string mejlAdress { get; set; }
         private string lösenOrd { get; set; }
         private string accessNivå { get; set; }
@@ -15,11 +14,18 @@
             this.accessNivå = accessNivå;
             this.hyresHistorik = new List<Hyrning>();
         }
-
-        public List<Hyrning> HyresHistorik
+        public Person Person
         {
-            get { return hyresHistorik; }
-            set { hyresHistorik = value; }
+            get { return person; }
+            set { person = value; }
+        }
+        public string förNamn
+        {
+            get { return person.FörNamn; }
+        }
+        public string efterNamn
+        {
+            get { return person.EfterNamn; }
         }
         public string MejlAdress
         {
@@ -31,13 +37,10 @@
             get { return accessNivå; }
             set { accessNivå = value; }
         }
-        public string förNamn
+        public List<Hyrning> HyresHistorik
         {
-            get { return person.FörNamn; }
-        }
-        public string efterNamn
-        {
-            get { return person.EfterNamn; }
+            get { return hyresHistorik; }
+            set { hyresHistorik = value; }
         }
         public bool VerifieraLösenord(string inmatatLösenord)
         {
