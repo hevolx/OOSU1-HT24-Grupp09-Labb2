@@ -10,8 +10,6 @@ namespace HyraFordon.WinformsGUI
         public huvudMenyAdminForm(string mejlAdress, Användare inloggadAnvändare)
         {
             InitializeComponent();
-            inloggadAdminLabel.Text = $"{inloggadAnvändare.förNamn} {inloggadAnvändare.efterNamn} | {inloggadAnvändare.AccessNivå}";
-
             personKontroller = new PersonKontroller();
             fordonKontroller = new FordonKontroller();
             UppdateraListbox();
@@ -25,7 +23,7 @@ namespace HyraFordon.WinformsGUI
 
         private void taBortFordonButton_Click(object sender, EventArgs e)
         {
-            Fordon valtFordon = (Fordon)fordonListBox.SelectedItem;
+            Fordon valtFordon = fordonListBox.SelectedItem as Fordon;
 
             if (valtFordon != null)
             {
@@ -39,7 +37,7 @@ namespace HyraFordon.WinformsGUI
 
         private void uppdateraFordonButton_Click(object sender, EventArgs e)
         {
-            Fordon valtFordon = (Fordon)fordonListBox.SelectedItem; // Hämta valt fordon från listboxen
+            Fordon valtFordon = fordonListBox.SelectedItem as Fordon; // Hämta valt fordon från listboxen
 
             if (valtFordon != null)
             {
@@ -64,12 +62,7 @@ namespace HyraFordon.WinformsGUI
 
         private void fordonListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            valdFordonTextLabel.Text = fordonListBox.Text;
-        }
-
-        private void laddaFordonButton_Click(object sender, EventArgs e)
-        {
-            UppdateraListbox();
+            valdFordonLabel.Text = fordonListBox.Text;
         }
     }
 }

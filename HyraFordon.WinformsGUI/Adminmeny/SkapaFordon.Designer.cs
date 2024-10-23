@@ -81,7 +81,7 @@
             typComboBox.Location = new Point(232, 146);
             typComboBox.Name = "typComboBox";
             typComboBox.Size = new Size(224, 29);
-            typComboBox.TabIndex = 4;
+            typComboBox.TabIndex = 2;
             // 
             // statusComboBox
             // 
@@ -89,7 +89,7 @@
             statusComboBox.Location = new Point(232, 221);
             statusComboBox.Name = "statusComboBox";
             statusComboBox.Size = new Size(224, 29);
-            statusComboBox.TabIndex = 5;
+            statusComboBox.TabIndex = 4;
             // 
             // stationComboBox
             // 
@@ -97,7 +97,7 @@
             stationComboBox.Location = new Point(232, 257);
             stationComboBox.Name = "stationComboBox";
             stationComboBox.Size = new Size(224, 29);
-            stationComboBox.TabIndex = 6;
+            stationComboBox.TabIndex = 5;
             // 
             // batteriNivåTextBox
             // 
@@ -105,7 +105,7 @@
             batteriNivåTextBox.Name = "batteriNivåTextBox";
             batteriNivåTextBox.PlaceholderText = "Ange batterinivå (0-100)";
             batteriNivåTextBox.Size = new Size(224, 29);
-            batteriNivåTextBox.TabIndex = 7;
+            batteriNivåTextBox.TabIndex = 3;
             // 
             // läggTillFordonButton
             // 
@@ -114,7 +114,7 @@
             läggTillFordonButton.Margin = new Padding(2);
             läggTillFordonButton.Name = "läggTillFordonButton";
             läggTillFordonButton.Size = new Size(180, 40);
-            läggTillFordonButton.TabIndex = 14;
+            läggTillFordonButton.TabIndex = 1;
             läggTillFordonButton.Text = "Lägg till fordon";
             läggTillFordonButton.UseVisualStyleBackColor = true;
             läggTillFordonButton.Click += läggTillFordonButton_Click;

@@ -46,7 +46,7 @@
             huvudMenyLabel.Margin = new Padding(2, 0, 2, 0);
             huvudMenyLabel.Name = "huvudMenyLabel";
             huvudMenyLabel.Size = new Size(187, 32);
-            huvudMenyLabel.TabIndex = 1;
+            huvudMenyLabel.TabIndex = 0;
             huvudMenyLabel.Text = "- Huvudmeny -";
             // 
             // åkhistorikButton
@@ -56,7 +56,7 @@
             åkhistorikButton.Margin = new Padding(2);
             åkhistorikButton.Name = "åkhistorikButton";
             åkhistorikButton.Size = new Size(180, 40);
-            åkhistorikButton.TabIndex = 4;
+            åkhistorikButton.TabIndex = 3;
             åkhistorikButton.Text = "Visa åkhistorik";
             åkhistorikButton.UseVisualStyleBackColor = true;
             åkhistorikButton.Click += btnVisaHyreshistorik;
@@ -68,7 +68,7 @@
             hyraFordonButton.Margin = new Padding(2);
             hyraFordonButton.Name = "hyraFordonButton";
             hyraFordonButton.Size = new Size(180, 40);
-            hyraFordonButton.TabIndex = 2;
+            hyraFordonButton.TabIndex = 1;
             hyraFordonButton.Text = "Hyra fordon";
             hyraFordonButton.UseVisualStyleBackColor = true;
             hyraFordonButton.Click += hyraFordonButton_Click;
@@ -80,7 +80,7 @@
             visaPersonuppgifterButton.Margin = new Padding(2);
             visaPersonuppgifterButton.Name = "visaPersonuppgifterButton";
             visaPersonuppgifterButton.Size = new Size(180, 40);
-            visaPersonuppgifterButton.TabIndex = 3;
+            visaPersonuppgifterButton.TabIndex = 2;
             visaPersonuppgifterButton.Text = "Dina personuppgifter";
             visaPersonuppgifterButton.UseVisualStyleBackColor = true;
             visaPersonuppgifterButton.Click += visaPersonuppgifterButton_Click;

@@ -30,6 +30,7 @@
         {
             loggaInButton = new Button();
             registreraKontoButton = new Button();
+            företagLabel = new Label();
             SuspendLayout();
             // 
             // loggaInButton
@@ -56,11 +57,23 @@
             registreraKontoButton.UseVisualStyleBackColor = true;
             registreraKontoButton.Click += registreraKontoButton_Click;
             // 
+            // företagLabel
+            // 
+            företagLabel.AutoSize = true;
+            företagLabel.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            företagLabel.Location = new Point(306, 137);
+            företagLabel.Margin = new Padding(2, 0, 2, 0);
+            företagLabel.Name = "företagLabel";
+            företagLabel.Size = new Size(198, 32);
+            företagLabel.TabIndex = 5;
+            företagLabel.Text = "- GreenWheels -";
+            // 
             // startMenyForm
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(784, 461);
+            Controls.Add(företagLabel);
             Controls.Add(registreraKontoButton);
             Controls.Add(loggaInButton);
             Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -68,11 +81,13 @@
             Name = "startMenyForm";
             Text = "Startmeny";
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
 
         private Button loggaInButton;
         private Button registreraKontoButton;
+        private Label företagLabel;
     }
 }

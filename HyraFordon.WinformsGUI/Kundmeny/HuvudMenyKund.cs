@@ -7,6 +7,8 @@ namespace HyraFordon.WinformsGUI
     {
         private Användare inloggadAnvändare { get; set; }
         private PersonKontroller personKontroller { get; set; }
+        private string historikText { get; set; }
+        private string personUppgifterText { get; set; }
         public huvudMenyKundForm(string mejlAdress, Användare inloggadAnvändare)
         {
             InitializeComponent();
@@ -20,23 +22,31 @@ namespace HyraFordon.WinformsGUI
         {
             if (inloggadAnvändare.HyresHistorik.Count == 0)
             {
-                MessageBox.Show("Ingen hyreshistorik tillgänglig.");
+                MessageBox.Show("Ingen hyreshistorik tillgänglig.", "Hyreshistorik");
                 return;
             }
 
-            string historikText = "Hyreshistorik:\n\n";
-            foreach (var hyrning in inloggadAnvändare.HyresHistorik)
+            foreach (Hyrning hyrning in inloggadAnvändare.HyresHistorik)
             {
                 historikText += $"FordonId: {hyrning.HyrtFordon.FordonID} Kostnad: {hyrning.Kostnad} kr, Tidsperiod: {hyrning.StartTid} till {hyrning.SlutTid}\n";
             }
 
-            MessageBox.Show(historikText);
+            MessageBox.Show(historikText, "Hyreshistorik");
         }
 
         private void visaPersonuppgifterButton_Click(object sender, EventArgs e)
         {
-            personUppgifterKundForm personUppgifter = new personUppgifterKundForm(inloggadAnvändare);
-            personUppgifter.Show();
+            if (inloggadAnvändare == null)
+            {
+                MessageBox.Show("Inga personuppgifter tillgängliga.", "Personuppgifter");
+                return;
+            }
+
+            string personUppgifterText = $"Mejladress: {inloggadAnvändare.MejlAdress}\n" +
+                    $"Namn: {inloggadAnvändare.förNamn} {inloggadAnvändare.efterNamn}\n" +
+                    $"Access: {inloggadAnvändare.AccessNivå}";
+
+            MessageBox.Show(personUppgifterText, "Personuppgifter");
         }
 
         private void hyraFordonButton_Click(object sender, EventArgs e)

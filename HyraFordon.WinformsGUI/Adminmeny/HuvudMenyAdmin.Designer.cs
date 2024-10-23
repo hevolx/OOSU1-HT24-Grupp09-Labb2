@@ -33,12 +33,10 @@
             uppdateraFordonButton = new Button();
             läggaTillFordonButton = new Button();
             adminStatusStrip = new StatusStrip();
-            inloggadTextLabel = new ToolStripStatusLabel();
-            inloggadAdminLabel = new ToolStripStatusLabel();
+            valdTextLabel = new ToolStripStatusLabel();
+            valdFordonLabel = new ToolStripStatusLabel();
             fordonListBox = new ListBox();
-            fordonTextLabel = new Label();
-            valdTextLabel = new Label();
-            valdFordonTextLabel = new Label();
+            adminLabel = new Label();
             adminStatusStrip.SuspendLayout();
             SuspendLayout();
             // 
@@ -46,7 +44,7 @@
             // 
             huvudMenyLabel.AutoSize = true;
             huvudMenyLabel.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            huvudMenyLabel.Location = new Point(300, 9);
+            huvudMenyLabel.Location = new Point(320, 6);
             huvudMenyLabel.Margin = new Padding(2, 0, 2, 0);
             huvudMenyLabel.Name = "huvudMenyLabel";
             huvudMenyLabel.Size = new Size(187, 32);
@@ -56,11 +54,11 @@
             // taBortFordonButton
             // 
             taBortFordonButton.Font = new Font("Segoe UI", 12F);
-            taBortFordonButton.Location = new Point(593, 216);
+            taBortFordonButton.Location = new Point(332, 397);
             taBortFordonButton.Margin = new Padding(2);
             taBortFordonButton.Name = "taBortFordonButton";
             taBortFordonButton.Size = new Size(180, 40);
-            taBortFordonButton.TabIndex = 7;
+            taBortFordonButton.TabIndex = 2;
             taBortFordonButton.Text = "Ta bort fordon";
             taBortFordonButton.UseVisualStyleBackColor = true;
             taBortFordonButton.Click += taBortFordonButton_Click;
@@ -68,11 +66,11 @@
             // uppdateraFordonButton
             // 
             uppdateraFordonButton.Font = new Font("Segoe UI", 12F);
-            uppdateraFordonButton.Location = new Point(593, 260);
+            uppdateraFordonButton.Location = new Point(516, 397);
             uppdateraFordonButton.Margin = new Padding(2);
             uppdateraFordonButton.Name = "uppdateraFordonButton";
             uppdateraFordonButton.Size = new Size(180, 40);
-            uppdateraFordonButton.TabIndex = 6;
+            uppdateraFordonButton.TabIndex = 3;
             uppdateraFordonButton.Text = "Uppdatera fordon";
             uppdateraFordonButton.UseVisualStyleBackColor = true;
             uppdateraFordonButton.Click += uppdateraFordonButton_Click;
@@ -80,11 +78,11 @@
             // läggaTillFordonButton
             // 
             läggaTillFordonButton.Font = new Font("Segoe UI", 12F);
-            läggaTillFordonButton.Location = new Point(593, 170);
+            läggaTillFordonButton.Location = new Point(148, 397);
             läggaTillFordonButton.Margin = new Padding(2);
             läggaTillFordonButton.Name = "läggaTillFordonButton";
             läggaTillFordonButton.Size = new Size(180, 40);
-            läggaTillFordonButton.TabIndex = 5;
+            läggaTillFordonButton.TabIndex = 1;
             läggaTillFordonButton.Text = "Lägga till fordon";
             läggaTillFordonButton.UseVisualStyleBackColor = true;
             läggaTillFordonButton.Click += läggaTillFordonButton_Click;
@@ -92,7 +90,7 @@
             // adminStatusStrip
             // 
             adminStatusStrip.ImageScalingSize = new Size(24, 24);
-            adminStatusStrip.Items.AddRange(new ToolStripItem[] { inloggadTextLabel, inloggadAdminLabel });
+            adminStatusStrip.Items.AddRange(new ToolStripItem[] { valdTextLabel, valdFordonLabel });
             adminStatusStrip.Location = new Point(0, 439);
             adminStatusStrip.Name = "adminStatusStrip";
             adminStatusStrip.Padding = new Padding(1, 0, 10, 0);
@@ -100,62 +98,45 @@
             adminStatusStrip.TabIndex = 8;
             adminStatusStrip.Text = "statusStrip1";
             // 
-            // inloggadTextLabel
+            // valdTextLabel
             // 
-            inloggadTextLabel.Name = "inloggadTextLabel";
-            inloggadTextLabel.Size = new Size(83, 17);
-            inloggadTextLabel.Text = "Inloggad som:";
+            valdTextLabel.Name = "valdTextLabel";
+            valdTextLabel.Size = new Size(35, 17);
+            valdTextLabel.Text = "Vald: ";
             // 
-            // inloggadAdminLabel
+            // valdFordonLabel
             // 
-            inloggadAdminLabel.Name = "inloggadAdminLabel";
-            inloggadAdminLabel.Size = new Size(0, 17);
+            valdFordonLabel.Name = "valdFordonLabel";
+            valdFordonLabel.Size = new Size(0, 17);
             // 
             // fordonListBox
             // 
             fordonListBox.FormattingEnabled = true;
             fordonListBox.ItemHeight = 21;
-            fordonListBox.Location = new Point(144, 60);
+            fordonListBox.Location = new Point(50, 65);
             fordonListBox.Name = "fordonListBox";
-            fordonListBox.Size = new Size(427, 319);
-            fordonListBox.TabIndex = 9;
+            fordonListBox.Size = new Size(680, 214);
+            fordonListBox.TabIndex = 4;
             fordonListBox.SelectedIndexChanged += fordonListBox_SelectedIndexChanged;
             // 
-            // fordonTextLabel
+            // adminLabel
             // 
-            fordonTextLabel.AutoSize = true;
-            fordonTextLabel.Location = new Point(75, 60);
-            fordonTextLabel.Name = "fordonTextLabel";
-            fordonTextLabel.Size = new Size(63, 21);
-            fordonTextLabel.TabIndex = 10;
-            fordonTextLabel.Text = "Fordon:";
-            // 
-            // valdTextLabel
-            // 
-            valdTextLabel.AutoSize = true;
-            valdTextLabel.Location = new Point(95, 382);
-            valdTextLabel.Name = "valdTextLabel";
-            valdTextLabel.Size = new Size(43, 21);
-            valdTextLabel.TabIndex = 11;
-            valdTextLabel.Text = "Vald:";
-            // 
-            // valdFordonTextLabel
-            // 
-            valdFordonTextLabel.AutoSize = true;
-            valdFordonTextLabel.Location = new Point(144, 382);
-            valdFordonTextLabel.Name = "valdFordonTextLabel";
-            valdFordonTextLabel.Size = new Size(17, 21);
-            valdFordonTextLabel.TabIndex = 12;
-            valdFordonTextLabel.Text = "?";
+            adminLabel.AutoSize = true;
+            adminLabel.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            adminLabel.Location = new Point(364, 38);
+            adminLabel.Margin = new Padding(2, 0, 2, 0);
+            adminLabel.Name = "adminLabel";
+            adminLabel.Size = new Size(68, 25);
+            adminLabel.TabIndex = 13;
+            adminLabel.Text = "admin";
+            adminLabel.TextAlign = ContentAlignment.TopRight;
             // 
             // huvudMenyAdminForm
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(784, 461);
-            Controls.Add(valdFordonTextLabel);
-            Controls.Add(valdTextLabel);
-            Controls.Add(fordonTextLabel);
+            Controls.Add(adminLabel);
             Controls.Add(fordonListBox);
             Controls.Add(adminStatusStrip);
             Controls.Add(huvudMenyLabel);
@@ -179,11 +160,9 @@
         private Button uppdateraFordonButton;
         private Button läggaTillFordonButton;
         private StatusStrip adminStatusStrip;
-        private ToolStripStatusLabel inloggadTextLabel;
-        private ToolStripStatusLabel inloggadAdminLabel;
+        private ToolStripStatusLabel valdTextLabel;
+        private ToolStripStatusLabel valdFordonLabel;
         private ListBox fordonListBox;
-        private Label fordonTextLabel;
-        private Label valdTextLabel;
-        private Label valdFordonTextLabel;
+        private Label adminLabel;
     }
 }

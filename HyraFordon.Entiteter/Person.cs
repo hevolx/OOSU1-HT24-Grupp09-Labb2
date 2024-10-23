@@ -14,10 +14,12 @@
         public string FörNamn
         {
             get { return förNamn; }
+            set { förNamn = value; }
         }
         public string EfterNamn
         {
             get { return efterNamn; }
+            set { efterNamn = value; }
         }
         #region "Komposition genom Användare"       
         public string AccessNivå

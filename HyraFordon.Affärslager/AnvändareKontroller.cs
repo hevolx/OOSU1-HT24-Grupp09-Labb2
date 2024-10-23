@@ -12,16 +12,16 @@ namespace HyraFordon.Affärslager
             användareRepository = new AnvändareRepository();
             //personRepository = new PersonRepository(); TA BORT
         }
-        public Session LoggaIn(string mejlAdress, string lösenOrd)
-        {
-            Användare användare = användareRepository.HämtaAnvändaren(mejlAdress);
+        //public Session LoggaIn(string mejlAdress, string lösenOrd)
+        //{
+        //    Användare användare = användareRepository.HämtaAnvändaren(mejlAdress);
 
-            if (användare != null && användare.VerifieraLösenord(lösenOrd))
-            {
-                return new Session(användare);
-            }
-            return null;
-        }
+        //    if (användare != null && användare.VerifieraLösenord(lösenOrd))
+        //    {
+        //        return new Session(användare);
+        //    }
+        //    return null;
+        //}
 
         //public List<Person> HämtaPersoner()
         //{

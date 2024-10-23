@@ -46,7 +46,7 @@
             uppdateraFordonButton.Margin = new Padding(2);
             uppdateraFordonButton.Name = "uppdateraFordonButton";
             uppdateraFordonButton.Size = new Size(180, 40);
-            uppdateraFordonButton.TabIndex = 23;
+            uppdateraFordonButton.TabIndex = 1;
             uppdateraFordonButton.Text = "Uppdatera fordon";
             uppdateraFordonButton.UseVisualStyleBackColor = true;
             uppdateraFordonButton.Click += uppdateraFordonButton_Click;
@@ -57,7 +57,7 @@
             batteriNivåTextBox.Name = "batteriNivåTextBox";
             batteriNivåTextBox.PlaceholderText = "Ange batterinivå (0-100)";
             batteriNivåTextBox.Size = new Size(224, 29);
-            batteriNivåTextBox.TabIndex = 22;
+            batteriNivåTextBox.TabIndex = 3;
             // 
             // stationComboBox
             // 
@@ -65,7 +65,7 @@
             stationComboBox.Location = new Point(229, 271);
             stationComboBox.Name = "stationComboBox";
             stationComboBox.Size = new Size(224, 29);
-            stationComboBox.TabIndex = 21;
+            stationComboBox.TabIndex = 5;
             // 
             // statusComboBox
             // 
@@ -73,7 +73,7 @@
             statusComboBox.Location = new Point(229, 235);
             statusComboBox.Name = "statusComboBox";
             statusComboBox.Size = new Size(224, 29);
-            statusComboBox.TabIndex = 20;
+            statusComboBox.TabIndex = 4;
             // 
             // typComboBox
             // 
@@ -81,7 +81,7 @@
             typComboBox.Location = new Point(229, 160);
             typComboBox.Name = "typComboBox";
             typComboBox.Size = new Size(224, 29);
-            typComboBox.TabIndex = 19;
+            typComboBox.TabIndex = 2;
             // 
             // stationTextLabel
             // 
@@ -134,7 +134,7 @@
             Controls.Add(batteriNivåTextLabel);
             Controls.Add(typTextLabel);
             Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            Margin = new Padding(4, 4, 4, 4);
+            Margin = new Padding(4);
             Name = "UppdateraFordon";
             Text = "UppdateraFordon";
             ResumeLayout(false);
