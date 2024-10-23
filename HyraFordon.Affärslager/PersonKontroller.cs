@@ -13,10 +13,10 @@ namespace HyraFordon.Affärslager
         }
 
         #region "Hämta metoder"
-        public Användare HämtaAnvändare(string mejlAdress)
-        {
-            return personRepository.HämtaAnvändare(mejlAdress);
-        }
+        //public Användare HämtaAnvändare(string mejlAdress)
+        //{
+        //    return personRepository.HämtaAnvändare(mejlAdress);
+        //}
 
         public Person HämtaPerson(string mejlAdress)
         {

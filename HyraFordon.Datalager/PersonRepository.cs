@@ -10,11 +10,6 @@ namespace HyraFordon.Datalager
             databas = Databas.Instans;
         }
         #region "Hämta metoder"
-        public Användare HämtaAnvändare(string mejlAdress)
-        {
-            return databas.HämtaAnvändare(mejlAdress);
-        }
-
         public Person HämtaPerson(string mejlAdress)
         {
             return databas.HämtaPerson(mejlAdress);

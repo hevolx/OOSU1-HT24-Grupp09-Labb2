@@ -1,54 +1,89 @@
-﻿using HyraFordon.Affärslager;
-using HyraFordon.Entiteter;
+﻿using HyraFordon.Entiteter;
 
 namespace HyraFordon.WinformsGUI
 {
     public partial class loggaInMenyForm : Form
     {
-        private PersonKontroller personKontroller { get; set; }
-        public loggaInMenyForm()
+        private MenyKontext kontext;
+        public loggaInMenyForm(MenyKontext kontext)
         {
             InitializeComponent();
-            personKontroller = new PersonKontroller();
+            this.kontext = kontext;
         }
 
         private void loggaInButton_Click(object sender, EventArgs e)
         {
+            #region "Inmatning kontroller"
+            string mejlAdress = KontrolleraInmatning(mejlAdressText.Text, "Mejladress");
+            string lösenOrd = KontrolleraInmatning(lösenOrdText.Text, "Lösenord");
 
-            Användare användare = personKontroller.HämtaAnvändare(mejlAdressText.Text);
-
-            if (användare != null && användare.VerifieraLösenord(lösenOrdText.Text))
+            if (mejlAdress == null || lösenOrd == null)
             {
-                // Hämta personuppgifterna och koppla till användaren
-                Person person = personKontroller.HämtaPerson(mejlAdressText.Text);
-                användare.Person = person; // Koppla person till användaren
+                return;
+            }
+            #endregion
+            kontext.session = kontext.användareKontroller.LoggaIn(mejlAdress, lösenOrd);
+            Användare befintligAnvändare = kontext.session.användare;
 
-                if (lösenOrdText.Text == "admin")
-                {
-                    användare.AccessNivå = "Administratör";
-                }
-                else { användare.AccessNivå = "Kund"; }
-                // Gör hämta metod för att hämta objektet.
-                switch (lösenOrdText.Text)
-                {
-                    case "admin":
+
+            //if (befintligAnvändare != null && befintligAnvändare.VerifieraLösenord(lösenOrd))
+            //{
+            //    // Hämta personuppgifterna och koppla till användaren
+            //    Person person = kontext.personKontroller.HämtaPerson(mejlAdress);
+            //    befintligAnvändare.Person = person; // Koppla person till användaren
+            //    new Session(befintligAnvändare);
+            if (befintligAnvändare == null)
+            {
+                MessageBox.Show("Kontrollera mejladressen och lösenordet.", "Inloggningen misslyckades");
+                return;
+            }
+
+            Person person = kontext.personKontroller.HämtaPerson(mejlAdress);
+            if (person == null)
+            {
+                MessageBox.Show("Kunde inte hämta personuppgifter.", "Inloggningen misslyckades");
+                return;
+            }
+
+            // Koppla person till användaren
+            befintligAnvändare.person = person;
+
+
+            if (lösenOrd == "admin")
+            {
+                befintligAnvändare.AccessNivå = "Administratör";
+            }
+            else { befintligAnvändare.AccessNivå = "Kund"; }
+
+            switch (befintligAnvändare.AccessNivå)
+            {
+                case "Administratör":
                     {
-                        huvudMenyAdminForm adminMeny = new huvudMenyAdminForm($"{mejlAdressText.Text}", användare);
+                        huvudMenyAdminForm adminMeny = new huvudMenyAdminForm(kontext);
                         adminMeny.Show();
                         break;
                     }
-                    default:
+                default:
                     {
-                        huvudMenyKundForm kundMeny = new huvudMenyKundForm($"{mejlAdressText.Text}", användare);
+                        huvudMenyKundForm kundMeny = new huvudMenyKundForm(kontext);
                         kundMeny.Show();
                         break;
                     }
-                }
             }
-            else
+            //else
+            //{
+            //    MessageBox.Show("Kontrollera mejladressen och lösenordet.", "Inloggningen misslyckades");
+            //}
+        }
+        private string KontrolleraInmatning(string inmatning, string fältNamn)
+        {
+            // Kontrollera om inmatningen är tom eller innehåller endast vita tecken
+            while (string.IsNullOrWhiteSpace(inmatning))
             {
-                MessageBox.Show("Inloggningen misslyckades. Kontrollera mejladressen och lösenordet.");
+                MessageBox.Show($"{fältNamn} får inte vara tomt. Försök igen.", "Fel");
+                return null; // Returnera null för ogiltig inmatning
             }
+            return inmatning; // Returnera det giltiga inmatade värdet
         }
     }
 }

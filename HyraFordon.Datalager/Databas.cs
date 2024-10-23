@@ -169,13 +169,13 @@ namespace HyraFordon.Datalager
         /// Skapar en ny kund med angivna uppgifter och lägger till den i databasen.
         /// </summary>
         /// <returns>Den skapade kundinstansen.</returns>
-        public Person SkapaKund(string mejlAdress, string lösenOrd, string förnamn, string efternamn, string accessNivå)
+        public Person SkapaKund(string mejlAdress, string lösenOrd, string förNamn, string efterNamn, string accessNivå)
         {
             // Skapa en ny användare
             Användare nyAnvändare = new Användare(mejlAdress, lösenOrd, accessNivå);
             användare.Add(nyAnvändare); // Lägg till den i användarlistan
 
-            Kund kund = new Kund(nyAnvändare, förnamn, efternamn);
+            Kund kund = new Kund(nyAnvändare, förNamn, efterNamn);
             personer.Add(kund);
 
             return kund;
@@ -212,7 +212,7 @@ namespace HyraFordon.Datalager
             nyttFordon.FordonID = fordonID++;
             fordon.Add(nyttFordon);
         }
-       
+
         /// <summary>
         /// Tar bort ett fordon från listan baserat på det angivna fordonID:t.
         /// Söker efter ett fordon med det specifika ID:t och tar bort det om det hittas.

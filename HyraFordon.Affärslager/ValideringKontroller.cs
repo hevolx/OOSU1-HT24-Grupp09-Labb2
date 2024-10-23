@@ -17,6 +17,7 @@
 
             return inmatning; // Returnera det giltiga inmatade värdet
         }
+
         public int HämtaInmatning(int nummer)
         {
             Console.Write(": ");

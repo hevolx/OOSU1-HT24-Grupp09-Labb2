@@ -1,25 +1,15 @@
 ﻿using HyraFordon.Affärslager;
 using HyraFordon.Entiteter;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using System.Windows.Forms.VisualStyles;
 
 namespace HyraFordon.WinformsGUI
 {
     public partial class SkapaFordon : Form
     {
-        private StationKontroller stationsKontroller;
-        public SkapaFordon()
+        private MenyKontext kontext;
+        public SkapaFordon(MenyKontext kontext)
         {
             InitializeComponent();
-            stationsKontroller = new StationKontroller();
+            this.kontext = kontext;
             typComboBox.Items.Add("Elspark");
             typComboBox.Items.Add("Elscooter");
 
@@ -48,7 +38,7 @@ namespace HyraFordon.WinformsGUI
             string stationNamn = stationComboBox.SelectedItem.ToString();
 
             // Hämta station objektet
-            Station tillhörStation = stationsKontroller.HämtaStation(stationNamn);
+            Station tillhörStation = kontext.stationKontroller.HämtaStation(stationNamn);
 
             // Skapa nytt fordon
             Fordon nyttFordon = new Fordon(0, typ, batterinivå, status, tillhörStation);
