@@ -51,5 +51,6 @@
             HyresHistorik.Add(hyrning); // Lägg till hyrningen i listan
         }
 
+
     }
 }

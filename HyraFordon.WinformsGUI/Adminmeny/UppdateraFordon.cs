@@ -21,7 +21,7 @@ namespace HyraFordon.WinformsGUI
             InitializeComponent();
             this.fordon = fordon;
             stationsKontroller = new StationKontroller();
-            stationsKontroller = new StationKontroller();
+            //stationsKontroller = new StationKontroller();
             typComboBox.Items.Add("Elspark");
             typComboBox.Items.Add("Elscooter");
 
@@ -40,7 +40,7 @@ namespace HyraFordon.WinformsGUI
             batteriNivåTextBox.Text = fordon.Batterinivå.ToString(); // TextBox för batterinivå
             statusComboBox.SelectedItem = fordon.Status; // ComboBox för status
 
-            // Anta att du har en lista med stationer
+            // Lista med stationer
             stationComboBox.DataSource = HämtaStationer(); // Metod för att hämta stationer
             stationComboBox.DisplayMember = "stationNamn"; // Anta att Station har en egenskap som heter stationNamn
             stationComboBox.SelectedItem = fordon.TillhörStation; // Välj den aktuella stationen
@@ -49,7 +49,6 @@ namespace HyraFordon.WinformsGUI
         public List<Station> HämtaStationer()
         {
             // Logik för att hämta stationer
-            // Exempel: return stationKontroller.HämtaStationer();
             return stationsKontroller.HämtaStationer();
         }
 

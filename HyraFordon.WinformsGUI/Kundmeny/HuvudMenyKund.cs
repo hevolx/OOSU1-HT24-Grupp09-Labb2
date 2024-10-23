@@ -42,7 +42,8 @@ namespace HyraFordon.WinformsGUI
                 return;
             }
 
-            string personUppgifterText = $"Mejladress: {inloggadAnvändare.MejlAdress}\n" +
+             
+            personUppgifterText = $"Mejladress: {inloggadAnvändare.MejlAdress}\n" +
                     $"Namn: {inloggadAnvändare.förNamn} {inloggadAnvändare.efterNamn}\n" +
                     $"Access: {inloggadAnvändare.AccessNivå}";
 
