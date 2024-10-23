@@ -40,10 +40,10 @@
             // listBoxFordon
             // 
             listBoxFordon.FormattingEnabled = true;
-            listBoxFordon.ItemHeight = 21;
+            listBoxFordon.ItemHeight = 28;
             listBoxFordon.Location = new Point(115, 55);
             listBoxFordon.Name = "listBoxFordon";
-            listBoxFordon.Size = new Size(550, 277);
+            listBoxFordon.Size = new Size(550, 256);
             listBoxFordon.TabIndex = 0;
             // 
             // btnHyr
@@ -70,29 +70,29 @@
             // 
             inloggadStatusStrip.ImageScalingSize = new Size(20, 20);
             inloggadStatusStrip.Items.AddRange(new ToolStripItem[] { inloggadTextLabel, inloggadMeddelandeLabel });
-            inloggadStatusStrip.Location = new Point(0, 439);
+            inloggadStatusStrip.Location = new Point(0, 516);
             inloggadStatusStrip.Name = "inloggadStatusStrip";
             inloggadStatusStrip.Padding = new Padding(1, 0, 18, 0);
-            inloggadStatusStrip.Size = new Size(784, 22);
+            inloggadStatusStrip.Size = new Size(960, 26);
             inloggadStatusStrip.TabIndex = 8;
             inloggadStatusStrip.Text = "statusStrip";
             // 
             // inloggadTextLabel
             // 
             inloggadTextLabel.Name = "inloggadTextLabel";
-            inloggadTextLabel.Size = new Size(83, 17);
+            inloggadTextLabel.Size = new Size(104, 20);
             inloggadTextLabel.Text = "Inloggad som:";
             // 
             // inloggadMeddelandeLabel
             // 
             inloggadMeddelandeLabel.Name = "inloggadMeddelandeLabel";
-            inloggadMeddelandeLabel.Size = new Size(0, 17);
+            inloggadMeddelandeLabel.Size = new Size(0, 20);
             // 
             // FordonMeny
             // 
-            AutoScaleDimensions = new SizeF(9F, 21F);
+            AutoScaleDimensions = new SizeF(11F, 28F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(784, 461);
+            ClientSize = new Size(960, 542);
             Controls.Add(inloggadStatusStrip);
             Controls.Add(btnAvslutaHyrning);
             Controls.Add(btnHyr);

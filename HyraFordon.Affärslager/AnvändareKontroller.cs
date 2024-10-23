@@ -12,6 +12,8 @@ namespace HyraFordon.Affärslager
             användareRepository = new AnvändareRepository();
             //personRepository = new PersonRepository(); TA BORT
         }
+        #region "Tog bort denna, men om något fackar, ta tillbaka"
+        /*
         public Session LoggaIn(string mejlAdress, string lösenOrd)
         {
             Användare användare = användareRepository.HämtaAnvändaren(mejlAdress);
@@ -21,8 +23,8 @@ namespace HyraFordon.Affärslager
                 return new Session(användare);
             }
             return null;
-        }
-
+        }*/
+        #endregion
         //public List<Person> HämtaPersoner()
         //{
         //    return personRepository.HämtaPersoner();

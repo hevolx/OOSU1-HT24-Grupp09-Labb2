@@ -38,22 +38,30 @@ namespace HyraFordon.WinformsGUI
             // Skapa ny användare om mejladressen inte finns
             Användare nyAnvändare = new Användare(mejlAdressText.Text, lösenOrdText.Text, accessNivå);
 
+            // Skapa ett Person-objekt och koppla det till användaren
+            Person nyPerson = new Person(nyAnvändare, förNamnText.Text, efterNamnText.Text);
+            nyAnvändare.Person = nyPerson;  // Koppla Person till Användare
+
             switch (accessNivå)
             {
                 case "Kund":
                     {
                         personKontroller.SkapaKund(mejlAdressText.Text, lösenOrdText.Text, förNamnText.Text,
                             efterNamnText.Text, nyAnvändare.AccessNivå);
-                        huvudMenyKundForm skapaKund = new huvudMenyKundForm($"{mejlAdressText.Text}", nyAnvändare);
-                        skapaKund.Show();
+
+                        //huvudMenyKundForm skapaKund = new huvudMenyKundForm($"{mejlAdressText.Text}", nyAnvändare);
+                        //skapaKund.Show();
+                        MessageBox.Show($"Kundkonto nu skapat");
                         break;
                     }
                 case "Administratör":
                     {
                         personKontroller.SkapaAdministratör(mejlAdressText.Text, lösenOrdText.Text, förNamnText.Text,
                             efterNamnText.Text, nyAnvändare.AccessNivå);
-                        huvudMenyAdminForm skapaAdmin = new huvudMenyAdminForm($"{mejlAdressText.Text}", nyAnvändare);
-                        skapaAdmin.Show();
+
+                        //huvudMenyAdminForm skapaAdmin = new huvudMenyAdminForm($"{mejlAdressText.Text}", nyAnvändare);
+                        //skapaAdmin.Show();
+                        MessageBox.Show($"Adminkonto nu skapat");
                         break;
                     }
             }

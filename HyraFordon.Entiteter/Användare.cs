@@ -11,7 +11,7 @@
         {
             this.mejlAdress = mejlAdress;
             this.lösenOrd = lösenOrd;
-            this.accessNivå = accessNivå;
+            this.accessNivå = accessNivå;            
             this.hyresHistorik = new List<Hyrning>();
         }
         public Person Person

@@ -80,11 +80,7 @@ namespace HyraFordon.WinformsGUI
                 MessageBox.Show("Ingen aktiv hyra.");
             }
         }
-        #endregion
 
-        private void FordonMeny_Load(object sender, EventArgs e)
-        {
-
-        }
+#endregion
     }
 }
