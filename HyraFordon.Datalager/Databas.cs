@@ -7,7 +7,6 @@ namespace HyraFordon.Datalager
         private static object lockToken = new object();
 
         private static List<Användare> användare;
-        private static List<Person> personer;
         private static List<Fordon> fordon;
         private static List<Station> stationer;
 
@@ -34,27 +33,8 @@ namespace HyraFordon.Datalager
             #region "Användare"
             användare = new List<Användare>()
             {
-                new Användare("1", "admin", "Administratör"),
-                new Användare("2", "2", "Kund"),
-                new Användare("zlat@gmail.com", "password2", "Kund"),
-                new Användare("justin@gmail.com", "password3", "Kund"),
-                new Användare("love@gmail.com", "admin", "Administratör"),
-                new Användare("sam@gmail.com", "admin", "Administratör"),
-                new Användare("charlie@gmail.com", "admin", "Administratör")
-            };
-            #endregion
-
-            #region "Personer"
-            personer = new List<Person>()
-            {
-                new Administratör(användare.Find(a => a.MejlAdress == "1"), "Test", "Testsson"),
-                new Kund(användare.Find(a => a.MejlAdress == "2"), "Ronald", "Ronaldo"),
-                new Kund(användare.Find(a => a.MejlAdress == "zlat@gmail.com"), "Zlat", "Bramovich"),
-                new Kund(användare.Find(a => a.MejlAdress == "justin@gmail.com"), "Justin", "Bäver"),
-                new Administratör(användare.Find(a => a.MejlAdress == "love@gmail.com"), "Love", "Holmgren"),
-                new Administratör(användare.Find(a => a.MejlAdress == "sam@gmail.com"), "Sam", "Airey"),
-                new Administratör(användare.Find(a => a.MejlAdress == "charlie@gmail.com"), "Charlie", "Löfving")
-
+                new Användare("1", "admin", "Test", "Testssonn", "Administratör"),
+                new Användare("2", "2", "Ronald", "Ronaldo", "Kund")
             };
             #endregion
 
@@ -136,32 +116,6 @@ namespace HyraFordon.Datalager
             }
             return fordon.Where(f => f.TillhörStation == station).ToList();
         }
-
-        /// <summary>
-        /// Metod för att hämta person baserat på mejladress. Mejladress fungerar som en unik identifierare
-        /// </summary>
-        /// <param name="mejlAdress"></param>
-        /// <returns></returns>
-        public Person HämtaPerson(string mejlAdress)
-        {
-            return personer.Find(p => p.mejlAdress == mejlAdress);
-        }
-        #endregion
-
-        #region "Hyrnings metoder"
-        //public void UppdateraFordonStatus(int fordonID, string nyStatus)
-        //{
-        //    var fordonet = fordon.Find(f => f.FordonID == fordonID);
-        //    if (fordonet != null)
-        //    {
-        //        fordonet.Status = nyStatus;
-        //    }
-        //}
-
-        public void LäggTillÅkHistorik(Hyrning hyrning)
-        {
-            // Spara hyrningshistorik, t.ex. till en lista eller databas
-        }
         #endregion
 
         #region "Skapa användare"
@@ -169,25 +123,19 @@ namespace HyraFordon.Datalager
         /// Skapar en ny kund med angivna uppgifter och lägger till den i databasen.
         /// </summary>
         /// <returns>Den skapade kundinstansen.</returns>
-        public Person SkapaKund(string mejlAdress, string lösenOrd, string förNamn, string efterNamn, string accessNivå)
+        public Användare SkapaKund(string mejlAdress, string lösenOrd, string förNamn, string efterNamn, string accessNivå)
         {
-            // Skapa en ny användare
-            Användare nyAnvändare = new Användare(mejlAdress, lösenOrd, accessNivå);
-            användare.Add(nyAnvändare); // Lägg till den i användarlistan
-
-            Kund kund = new Kund(nyAnvändare, förNamn, efterNamn);
-            personer.Add(kund);
+            Kund kund = new Kund(mejlAdress, lösenOrd, förNamn, efterNamn, accessNivå);
+            användare.Add(kund);
 
             return kund;
         }
 
-        public Person SkapaAdministratör(string mejlAdress, string lösenOrd, string förNamn, string efterNamn, string accessNivå)
+        public Användare SkapaAdministratör(string mejlAdress, string lösenOrd, string förNamn, string efterNamn, string accessNivå)
         {
-            Användare nyAnvändare = new Användare(mejlAdress, lösenOrd, accessNivå);
-            användare.Add(nyAnvändare);
 
-            Administratör administratör = new Administratör(nyAnvändare, förNamn, efterNamn);
-            personer.Add(administratör);
+            Administratör administratör = new Administratör(mejlAdress, lösenOrd, förNamn, efterNamn, accessNivå);
+            användare.Add(administratör);
 
             return administratör;
         }

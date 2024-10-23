@@ -20,5 +20,25 @@ namespace HyraFordon.Datalager
             return databas.HämtaAnvändare(mejlAdress);
         }
         #endregion
+
+        #region "Gamla person"
+        //Hämta metoder
+        //public Person HämtaPerson(string mejlAdress)
+        //{
+        //    return databas.HämtaPerson(mejlAdress);
+        //}
+        #endregion
+
+        #region "Skapa användare"
+        public Användare SkapaKund(string mejlAdress, string lösenOrd, string förnamn, string efternamn, string accessNivå)
+        {
+            return databas.SkapaKund(mejlAdress, lösenOrd, förnamn, efternamn, accessNivå);
+        }
+
+        public Användare SkapaAdministratör(string mejlAdress, string lösenOrd, string förnamn, string efternamn, string accessNivå)
+        {
+            return databas.SkapaAdministratör(mejlAdress, lösenOrd, förnamn, efternamn, accessNivå);
+        }
+        #endregion
     }
 }

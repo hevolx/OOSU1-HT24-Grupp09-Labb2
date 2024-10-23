@@ -42,20 +42,18 @@ namespace HyraFordon.WinformsGUI
             }
 
             // Skapa ny användare om mejladressen inte finns
-            Användare nyAnvändare = new Användare(mejlAdress, lösenOrd, accessNivå);
-            Person nyPerson = new Person(nyAnvändare, förNamn, efterNamn);
-            nyAnvändare.person = nyPerson;
+            //Användare nyAnvändare = new Användare(mejlAdress, lösenOrd, förNamn, efterNamn, accessNivå);
             switch (accessNivå)
             {
                 case "Kund":
                     {
-                        kontext.personKontroller.SkapaKund(mejlAdress, lösenOrd, förNamn, efterNamn, nyAnvändare.AccessNivå);
+                        kontext.användareKontroller.SkapaKund(mejlAdress, lösenOrd, förNamn, efterNamn, accessNivå);
                         MessageBox.Show($"Du kan nu logga in med: {mejlAdress}", "Skapat konto");
                         break;
                     }
                 case "Administratör":
                     {
-                        kontext.personKontroller.SkapaAdministratör(mejlAdress, lösenOrd, förNamn, efterNamn, nyAnvändare.AccessNivå);
+                        kontext.användareKontroller.SkapaAdministratör(mejlAdress, lösenOrd, förNamn, efterNamn, accessNivå);
                         MessageBox.Show($"Du kan nu logga in med: {mejlAdress}", "Skapat konto");
                         break;
                     }

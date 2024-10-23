@@ -38,15 +38,13 @@ namespace HyraFordon.WinformsGUI
                 return;
             }
 
-            Person person = kontext.personKontroller.HämtaPerson(mejlAdress);
-            if (person == null)
-            {
-                MessageBox.Show("Kunde inte hämta personuppgifter.", "Inloggningen misslyckades");
-                return;
-            }
-
-            // Koppla person till användaren
-            befintligAnvändare.person = person;
+            /* DENNA KANSKE BEHÖVS */
+            //Användare person = kontext.användareKontroller.HämtaPerson(mejlAdress);
+            //if (person == null)
+            //{
+            //    MessageBox.Show("Kunde inte hämta personuppgifter.", "Inloggningen misslyckades");
+            //    return;
+            //}
 
 
             if (lösenOrd == "admin")

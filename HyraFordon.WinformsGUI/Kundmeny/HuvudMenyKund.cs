@@ -14,7 +14,7 @@ namespace HyraFordon.WinformsGUI
 
             inloggadAnvändare = kontext.session.användare;
 
-            personUppgifterText = $"Mejladress: {inloggadAnvändare.person.mejlAdress}\nNamn: {inloggadAnvändare.person.förNamn} {inloggadAnvändare.person.efterNamn}\nAccess: {inloggadAnvändare.person.AccessNivå}";
+            personUppgifterText = $"Mejladress: {inloggadAnvändare.MejlAdress}\nNamn: {inloggadAnvändare.FörNamn} {inloggadAnvändare.EfterNamn}\nAccess: {inloggadAnvändare.AccessNivå}";
             InitializeComponent();
         }
 

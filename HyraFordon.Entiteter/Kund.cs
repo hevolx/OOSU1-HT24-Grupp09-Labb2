@@ -1,9 +1,9 @@
 ﻿namespace HyraFordon.Entiteter
 {
-    public class Kund : Person
+    public class Kund : Användare
     {
-        public Kund(Användare användare, string förNamn, string efterNamn)
-            : base(användare, förNamn, efterNamn)
+        public Kund(string mejlAdress, string lösenOrd, string förNamn, string efterNamn, string accessNivå)
+            : base(mejlAdress, lösenOrd, förNamn, efterNamn, accessNivå)
         {
         }
     }
