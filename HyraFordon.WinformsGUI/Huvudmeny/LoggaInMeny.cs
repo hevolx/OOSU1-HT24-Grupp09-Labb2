@@ -1,15 +1,14 @@
-﻿using HyraFordon.Affärslager;
-using HyraFordon.Entiteter;
+﻿using HyraFordon.Entiteter;
 
 namespace HyraFordon.WinformsGUI
 {
     public partial class loggaInMenyForm : Form
     {
-        private PersonKontroller personKontroller { get; set; }
-        public loggaInMenyForm()
+        private MenyKontext kontext;
+        public loggaInMenyForm(MenyKontext kontext)
         {
             InitializeComponent();
-            personKontroller = new PersonKontroller();
+            this.kontext = kontext;
         }
 
         private void loggaInButton_Click(object sender, EventArgs e)
@@ -23,41 +22,58 @@ namespace HyraFordon.WinformsGUI
                 return;
             }
             #endregion
+            kontext.session = kontext.användareKontroller.LoggaIn(mejlAdress, lösenOrd);
+            Användare befintligAnvändare = kontext.session.användare;
 
-            Användare befintligAnvändare = personKontroller.HämtaAnvändare(mejlAdress);
 
-            if (befintligAnvändare != null && befintligAnvändare.VerifieraLösenord(lösenOrd))
-            {
-                // Hämta personuppgifterna och koppla till användaren
-                Person person = personKontroller.HämtaPerson(mejlAdress);
-                befintligAnvändare.Person = person; // Koppla person till användaren
-                new Session(befintligAnvändare);
-                if (lösenOrd == "admin")
-                {
-                    befintligAnvändare.AccessNivå = "Administratör";
-                }
-                else { befintligAnvändare.AccessNivå = "Kund"; }
-
-                switch (lösenOrd)
-                {
-                    case "admin":
-                        {
-                            huvudMenyAdminForm adminMeny = new huvudMenyAdminForm($"{mejlAdress}", befintligAnvändare);
-                            adminMeny.Show();
-                            break;
-                        }
-                    default:
-                        {
-                            huvudMenyKundForm kundMeny = new huvudMenyKundForm($"{mejlAdress}", befintligAnvändare);
-                            kundMeny.Show();
-                            break;
-                        }
-                }
-            }
-            else
+            //if (befintligAnvändare != null && befintligAnvändare.VerifieraLösenord(lösenOrd))
+            //{
+            //    // Hämta personuppgifterna och koppla till användaren
+            //    Person person = kontext.personKontroller.HämtaPerson(mejlAdress);
+            //    befintligAnvändare.Person = person; // Koppla person till användaren
+            //    new Session(befintligAnvändare);
+            if (befintligAnvändare == null)
             {
                 MessageBox.Show("Kontrollera mejladressen och lösenordet.", "Inloggningen misslyckades");
+                return;
             }
+
+            Person person = kontext.personKontroller.HämtaPerson(mejlAdress);
+            if (person == null)
+            {
+                MessageBox.Show("Kunde inte hämta personuppgifter.", "Inloggningen misslyckades");
+                return;
+            }
+
+            // Koppla person till användaren
+            befintligAnvändare.person = person;
+
+
+            if (lösenOrd == "admin")
+            {
+                befintligAnvändare.AccessNivå = "Administratör";
+            }
+            else { befintligAnvändare.AccessNivå = "Kund"; }
+
+            switch (befintligAnvändare.AccessNivå)
+            {
+                case "Administratör":
+                    {
+                        huvudMenyAdminForm adminMeny = new huvudMenyAdminForm(kontext);
+                        adminMeny.Show();
+                        break;
+                    }
+                default:
+                    {
+                        huvudMenyKundForm kundMeny = new huvudMenyKundForm(kontext);
+                        kundMeny.Show();
+                        break;
+                    }
+            }
+            //else
+            //{
+            //    MessageBox.Show("Kontrollera mejladressen och lösenordet.", "Inloggningen misslyckades");
+            //}
         }
         private string KontrolleraInmatning(string inmatning, string fältNamn)
         {

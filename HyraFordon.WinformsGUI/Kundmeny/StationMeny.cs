@@ -1,30 +1,29 @@
-﻿using HyraFordon.Affärslager;
-using HyraFordon.Entiteter;
+﻿using HyraFordon.Entiteter;
 
 namespace HyraFordon.WinformsGUI
 {
     public partial class StationMeny : Form
     {
 
-        private StationKontroller stationKontroller { get; set; }
-        private FordonKontroller fordonKontroller { get; set; }
+        private MenyKontext kontext { get; set; }
         private Användare inloggadAnvändare { get; set; }
-        public StationMeny(Användare inloggadAnvändare)
+        public StationMeny(MenyKontext kontext)
         {
             InitializeComponent();
-            inloggadMeddelandeLabel.Text = $"{inloggadAnvändare.förNamn} {inloggadAnvändare.efterNamn} | {inloggadAnvändare.AccessNivå}";
-            stationKontroller = new StationKontroller();
-            fordonKontroller = new FordonKontroller();
-            this.inloggadAnvändare = inloggadAnvändare;
+            this.kontext = kontext;
+            this.inloggadAnvändare = kontext.session.användare;
+            //inloggadMeddelandeLabel.Text = $"{inloggadAnvändare.förNamn} {inloggadAnvändare.efterNamn} | {inloggadAnvändare.AccessNivå}";
+            //stationKontroller = new StationKontroller();
+            //fordonKontroller = new FordonKontroller();
             VisaStationLista();
         }
 
         private void VisaStationLista()
         {
             listBoxStation.Items.Clear(); // Rensa listan först
-            fordonKontroller.UppdateraAntalFordonVidStation();
+            kontext.fordonKontroller.UppdateraAntalFordonVidStation();
             // Hämta lista över stationer från stationKontroller
-            List<Station> stationLista = stationKontroller.HämtaStationer();
+            List<Station> stationLista = kontext.stationKontroller.HämtaStationer();
             // Lägg till varje station i listan
             foreach (var station in stationLista)
             {
@@ -36,8 +35,8 @@ namespace HyraFordon.WinformsGUI
         {
             if (listBoxStation.SelectedItem != null)
             {
-                var valdStation = (Station)listBoxStation.SelectedItem; // Kasta vald post till Station
-                FordonMeny fordonMeny = new FordonMeny(valdStation, inloggadAnvändare); // Skicka vald station till nästa fönster
+                Station valdStation = listBoxStation.SelectedItem as Station; // Kasta vald post till Station
+                FordonMeny fordonMeny = new FordonMeny(valdStation, kontext); // Skicka vald station till nästa fönster
                 fordonMeny.Show();
             }
             else

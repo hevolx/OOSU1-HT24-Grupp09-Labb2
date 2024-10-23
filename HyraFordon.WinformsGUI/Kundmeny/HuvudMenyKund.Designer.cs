@@ -32,10 +32,6 @@
             åkhistorikButton = new Button();
             hyraFordonButton = new Button();
             visaPersonuppgifterButton = new Button();
-            inloggadTextLabel = new ToolStripStatusLabel();
-            inloggadKundLabel = new ToolStripStatusLabel();
-            kundStatusStrip = new StatusStrip();
-            kundStatusStrip.SuspendLayout();
             SuspendLayout();
             // 
             // huvudMenyLabel
@@ -85,34 +81,11 @@
             visaPersonuppgifterButton.UseVisualStyleBackColor = true;
             visaPersonuppgifterButton.Click += visaPersonuppgifterButton_Click;
             // 
-            // inloggadTextLabel
-            // 
-            inloggadTextLabel.Name = "inloggadTextLabel";
-            inloggadTextLabel.Size = new Size(83, 17);
-            inloggadTextLabel.Text = "Inloggad som:";
-            // 
-            // inloggadKundLabel
-            // 
-            inloggadKundLabel.Name = "inloggadKundLabel";
-            inloggadKundLabel.Size = new Size(0, 17);
-            // 
-            // kundStatusStrip
-            // 
-            kundStatusStrip.ImageScalingSize = new Size(20, 20);
-            kundStatusStrip.Items.AddRange(new ToolStripItem[] { inloggadTextLabel, inloggadKundLabel });
-            kundStatusStrip.Location = new Point(0, 439);
-            kundStatusStrip.Name = "kundStatusStrip";
-            kundStatusStrip.Padding = new Padding(1, 0, 10, 0);
-            kundStatusStrip.Size = new Size(784, 22);
-            kundStatusStrip.TabIndex = 6;
-            kundStatusStrip.Text = "statusStrip";
-            // 
             // huvudMenyKundForm
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(784, 461);
-            Controls.Add(kundStatusStrip);
             Controls.Add(huvudMenyLabel);
             Controls.Add(åkhistorikButton);
             Controls.Add(visaPersonuppgifterButton);
@@ -121,8 +94,6 @@
             Margin = new Padding(4);
             Name = "huvudMenyKundForm";
             Text = "Huvudmeny (Kund)";
-            kundStatusStrip.ResumeLayout(false);
-            kundStatusStrip.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -132,8 +103,5 @@
         private Button åkhistorikButton;
         private Button hyraFordonButton;
         private Button visaPersonuppgifterButton;
-        private ToolStripStatusLabel inloggadTextLabel;
-        private ToolStripStatusLabel inloggadKundLabel;
-        private StatusStrip kundStatusStrip;
     }
 }

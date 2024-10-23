@@ -1,20 +1,16 @@
-﻿using HyraFordon.Affärslager;
-using HyraFordon.Entiteter;
+﻿using HyraFordon.Entiteter;
 
 namespace HyraFordon.WinformsGUI
 {
     public partial class skapaKontoMenyForm : Form
     {
-        private PersonKontroller personKontroller { get; set; }
-        private AnvändareKontroller användareKontroller { get; set; }
+        private MenyKontext kontext;
         private string accessNivå { get; set; }
-        public skapaKontoMenyForm()
+        public skapaKontoMenyForm(MenyKontext kontext)
         {
             InitializeComponent();
-            personKontroller = new PersonKontroller();
-            användareKontroller = new AnvändareKontroller();
+            this.kontext = kontext;
         }
-
         private void registreraButton_Click(object sender, EventArgs e)
         {
             string förNamn = KontrolleraInmatning(förNamnText.Text, "Förnamn");
@@ -37,7 +33,7 @@ namespace HyraFordon.WinformsGUI
                 accessNivå = "Kund";
             }
             // Kontrollera om mejladressen redan finns
-            Användare existerandeAnvändare = användareKontroller.HämtaAnvändaren(mejlAdress);
+            Användare existerandeAnvändare = kontext.användareKontroller.HämtaAnvändare(mejlAdress);
             if (existerandeAnvändare != null)
             {
                 // Om mejladressen redan finns, visa felmeddelande och returnera
@@ -48,18 +44,18 @@ namespace HyraFordon.WinformsGUI
             // Skapa ny användare om mejladressen inte finns
             Användare nyAnvändare = new Användare(mejlAdress, lösenOrd, accessNivå);
             Person nyPerson = new Person(nyAnvändare, förNamn, efterNamn);
-            nyAnvändare.Person = nyPerson;
+            nyAnvändare.person = nyPerson;
             switch (accessNivå)
             {
                 case "Kund":
                     {
-                        personKontroller.SkapaKund(mejlAdress, lösenOrd, förNamn, efterNamn, nyAnvändare.AccessNivå);
+                        kontext.personKontroller.SkapaKund(mejlAdress, lösenOrd, förNamn, efterNamn, nyAnvändare.AccessNivå);
                         MessageBox.Show($"Du kan nu logga in med: {mejlAdress}", "Skapat konto");
                         break;
                     }
                 case "Administratör":
                     {
-                        personKontroller.SkapaAdministratör(mejlAdress, lösenOrd, förNamn, efterNamn, nyAnvändare.AccessNivå);
+                        kontext.personKontroller.SkapaAdministratör(mejlAdress, lösenOrd, förNamn, efterNamn, nyAnvändare.AccessNivå);
                         MessageBox.Show($"Du kan nu logga in med: {mejlAdress}", "Skapat konto");
                         break;
                     }

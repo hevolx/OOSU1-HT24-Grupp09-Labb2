@@ -1,27 +1,16 @@
-﻿using HyraFordon.Affärslager;
-using HyraFordon.Entiteter;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿using HyraFordon.Entiteter;
 
 namespace HyraFordon.WinformsGUI
 {
     public partial class UppdateraFordon : Form
     {
         private Fordon fordon;
-        private StationKontroller stationsKontroller;
-        public UppdateraFordon(Fordon fordon)
+        private MenyKontext kontext;
+        public UppdateraFordon(Fordon fordon, MenyKontext kontext)
         {
             InitializeComponent();
             this.fordon = fordon;
-            stationsKontroller = new StationKontroller();
-            stationsKontroller = new StationKontroller();
+            this.kontext = kontext;
             typComboBox.Items.Add("Elspark");
             typComboBox.Items.Add("Elscooter");
 
@@ -50,7 +39,7 @@ namespace HyraFordon.WinformsGUI
         {
             // Logik för att hämta stationer
             // Exempel: return stationKontroller.HämtaStationer();
-            return stationsKontroller.HämtaStationer();
+            return kontext.stationKontroller.HämtaStationer();
         }
 
         private void uppdateraFordonButton_Click(object sender, EventArgs e)

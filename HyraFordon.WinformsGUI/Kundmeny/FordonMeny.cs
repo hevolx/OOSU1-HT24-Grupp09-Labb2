@@ -1,31 +1,26 @@
-﻿using HyraFordon.Affärslager;
-using HyraFordon.Entiteter;
+﻿using HyraFordon.Entiteter;
 
 namespace HyraFordon.WinformsGUI
 {
     public partial class FordonMeny : Form
     {
-        private StationKontroller stationKontroller { get; set; }
-        private Station selectedStation { get; set; }
+        private MenyKontext kontext;
+        private Station station { get; set; }
         private Hyrning aktuellHyrning { get; set; }
         private Användare inloggadAnvändare { get; set; }
-        public FordonMeny(Station station, Användare inloggadAnvändare)
+        public FordonMeny(Station station, MenyKontext kontext)
         {
             InitializeComponent();
-            stationKontroller = new StationKontroller();
-
-            inloggadMeddelandeLabel.Text = $"{inloggadAnvändare.förNamn} {inloggadAnvändare.efterNamn} | {inloggadAnvändare.AccessNivå}";
-
-            selectedStation = station;
+            this.station = station;
+            this.kontext = kontext;
+            this.inloggadAnvändare = kontext.session.användare;
             VisaFordonsLista();
-            this.inloggadAnvändare = inloggadAnvändare;
-
         }
         private void VisaFordonsLista()
         {
             listBoxFordon.Items.Clear(); // Rensa listan först
-            var fordonLista = stationKontroller.HämtaFordonPlaceradStation(selectedStation.StationNamn);
-            foreach (var fordon in fordonLista)
+            List<Fordon> fordonLista = kontext.stationKontroller.HämtaFordonPlaceradStation(station.StationNamn);
+            foreach (Fordon fordon in fordonLista)
             {
                 listBoxFordon.Items.Add(fordon); // Lägger till fordon-objektet
             }
@@ -35,7 +30,7 @@ namespace HyraFordon.WinformsGUI
         {
             if (listBoxFordon.SelectedItem != null)
             {
-                var valtFordon = (Fordon)listBoxFordon.SelectedItem; // Nu kan vi kasta till Fordon
+                Fordon valtFordon = listBoxFordon.SelectedItem as Fordon; // Nu kan vi kasta till Fordon
 
                 if (valtFordon.Status == "Tillgänglig")
                 {
@@ -48,12 +43,12 @@ namespace HyraFordon.WinformsGUI
                 }
                 else
                 {
-                    MessageBox.Show("Fordonet är inte tillgängligt.");
+                    MessageBox.Show("Fordonet är inte tillgängligt.", "Fel");
                 }
             }
             else
             {
-                MessageBox.Show("Vänligen välj ett fordon.");
+                MessageBox.Show("Vänligen välj ett fordon.", "Försök igen");
             }
         }
         #endregion
@@ -61,30 +56,21 @@ namespace HyraFordon.WinformsGUI
         #region "Button Avsluta hyrning"
         private void btnAvslutaHyrning_Click(object sender, EventArgs e)
         {
-            if (aktuellHyrning != null)
+            if (aktuellHyrning == null)
             {
-                aktuellHyrning.AvslutaHyra(); // Ändrade parametern inloggadanvändare
-                MessageBox.Show($"Hyra avslutad! Kostnad: {aktuellHyrning.Kostnad} kr");
-
-                // Uppdatera status för fordon i databasen och spara hyreshistorik
-                inloggadAnvändare.LäggTillHyresHistorik(aktuellHyrning); // Lägg till hyrningen i användarens hyreshistorik
-
-                // Logik för att uppdatera fordonets status i databasen, om det behövs
-                // exempel: stationKontroller.UppdateraFordonStatus(aktuellHyrning.Fordon);
-
-                // Nollställ aktuellHyrning om du vill
-                aktuellHyrning = null;
+                MessageBox.Show("Ingen aktiv hyra att avsluta.", "Fel");
+                return;
             }
-            else
-            {
-                MessageBox.Show("Ingen aktiv hyra.");
-            }
+            // Om aktuell hyrning finns, avsluta hyran
+            aktuellHyrning.AvslutaHyra();
+            MessageBox.Show($"Hyra avslutad! Kostnad: {aktuellHyrning.Kostnad} kr");
+
+            // Uppdatera fordonets status och lägg till i användarens hyreshistorik
+            inloggadAnvändare.LäggTillHyresHistorik(aktuellHyrning);
+
+            // Nollställ hyrningen efter att den avslutats
+            aktuellHyrning = null;
         }
         #endregion
-
-        private void FordonMeny_Load(object sender, EventArgs e)
-        {
-
-        }
     }
 }
