@@ -5,35 +5,48 @@ namespace HyraFordon.WinformsGUI
 {
     public partial class SkapaFordon : Form
     {
+        private Fordon fordon;
         private MenyKontext kontext;
         public SkapaFordon(MenyKontext kontext)
         {
             this.kontext = kontext;
             InitializeComponent();
-          
-            #region "ComboBox alternativ"
-            typComboBox.Items.Add("Elspark");
-            typComboBox.Items.Add("Elscooter");
+            FyllIStationComboBox();
+            FyllIStatusComboBox();
+            FyllITypComboBox();
 
-            statusComboBox.Items.Add("Tillgänglig");
-            statusComboBox.Items.Add("Laddning");
-            statusComboBox.Items.Add("Trasig");
-
-            stationComboBox.Items.Add("Soltorget Station");
-            stationComboBox.Items.Add("Kungsbacken Station");
-            stationComboBox.Items.Add("Vinterparken Station");
-            #endregion
+        }
+        public List<Station> HämtaStationer()
+        {
+            // Logik för att hämta stationer
+            // Exempel: return stationKontroller.HämtaStationer();
+            return kontext.stationKontroller.HämtaStationer();
+        }
+        private void FyllITypComboBox()
+        {
+            // Hämta fordonstyper och lägg till i typComboBox
+            typComboBox.DataSource = kontext.fordonKontroller.HämtaFordonTyp();
         }
 
+        private void FyllIStatusComboBox()
+        {
+            // Hämta statusar och lägg till i statusComboBox
+            statusComboBox.DataSource = kontext.fordonKontroller.HämtaFordonStatus();
+        }
+        private void FyllIStationComboBox()
+        {
+            // Hämta stationer och sätt DataSource för stationComboBox
+            stationComboBox.DataSource = HämtaStationer();
+            stationComboBox.DisplayMember = "stationNamn"; // Anta att Station har en egenskap som heter stationNamn
+            stationComboBox.ValueMember = "stationNamn"; // Om du har en ID-egenskap, ställ in ValueMember
+        }
         private void läggTillFordonButton_Click(object sender, EventArgs e)
         {
-            #region "Kontroll"
-            string typ = KontrolleraInmatning(typComboBox.SelectedItem, "typ");
-            string status = KontrolleraInmatning(statusComboBox.SelectedItem, "status");
-            string stationNamn = KontrolleraInmatning(stationComboBox.SelectedItem, "station");
+            string typ = typComboBox.SelectedItem.ToString();
+            string status = statusComboBox.SelectedItem.ToString();
+            string stationNamn = stationComboBox.SelectedItem.ToString();
             int batterinivå;
             bool ärBatterinivåGiltig = int.TryParse(batteriNivåTextBox.Text, out batterinivå);
-            if (typ == null || status == null || stationNamn == null) return;
 
             if (!ärBatterinivåGiltig || batterinivå < 0 || batterinivå > 100)
             {
@@ -41,8 +54,7 @@ namespace HyraFordon.WinformsGUI
                 MessageBox.Show("Skriv in en batterinivå som är mellan 0 och 100.", "Försök igen");
                 return;
             }
-            #endregion
-
+            
             // Hämta station objektet
             Station tillhörStation = kontext.stationKontroller.HämtaStation(stationNamn);
 

@@ -15,6 +15,14 @@ namespace HyraFordon.Affärslager
         {
             return fordonRepository.HämtaFordon();
         }
+        public List<string> HämtaFordonTyp()
+        {
+            return new List<string> { "Elspark", "Elscooter" };
+        }
+        public List<string> HämtaFordonStatus()
+        {
+            return new List<string> { "Tillgänglig", "Laddning", "Trasig" };
+        }
         public void TaBortFordon(int fordonID)
         {
             fordonRepository.TaBortFordon(fordonID);
