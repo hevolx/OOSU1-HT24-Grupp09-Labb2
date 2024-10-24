@@ -7,7 +7,7 @@
         private string förNamn { get; set; }
         private string efterNamn { get; set; }
         private string accessNivå { get; set; }
-        public List<Hyrning> hyresHistorik { get; set; }
+        private List<Hyrning> hyresHistorik { get; set; }
         public Användare(string mejlAdress, string lösenOrd, string förNamn, string efterNamn, string accessNivå)
         {
             this.mejlAdress = mejlAdress;
@@ -15,8 +15,9 @@
             this.förNamn = förNamn;
             this.efterNamn = efterNamn;
             this.accessNivå = accessNivå;
-            this.hyresHistorik = new List<Hyrning>();
+            hyresHistorik = new List<Hyrning>();
         }
+        #region "Full property"       
         public string MejlAdress
         {
             get { return mejlAdress; }
@@ -42,6 +43,9 @@
             get { return hyresHistorik; }
             set { hyresHistorik = value; }
         }
+        #endregion
+
+        #region "Metoder"
         public bool VerifieraLösenord(string inmatatLösenord)
         {
             return lösenOrd == inmatatLösenord;
@@ -50,6 +54,6 @@
         {
             HyresHistorik.Add(hyrning); // Lägg till hyrningen i listan
         }
-
+        #endregion
     }
 }

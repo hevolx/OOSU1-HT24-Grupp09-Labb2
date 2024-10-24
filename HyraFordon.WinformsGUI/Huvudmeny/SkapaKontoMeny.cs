@@ -13,6 +13,7 @@ namespace HyraFordon.WinformsGUI
         }
         private void registreraButton_Click(object sender, EventArgs e)
         {
+            #region "Valideringskontroll"
             string förNamn = KontrolleraInmatning(förNamnText.Text, "Förnamn");
             string efterNamn = KontrolleraInmatning(efterNamnText.Text, "Efternamn");
             string mejlAdress = KontrolleraInmatning(mejlAdressText.Text, "Mejladress");
@@ -23,6 +24,7 @@ namespace HyraFordon.WinformsGUI
             {
                 return; // Avbryt registreringen om inmatningen inte är giltig
             }
+            #endregion
 
             if (lösenOrd == "admin")
             {
@@ -32,14 +34,15 @@ namespace HyraFordon.WinformsGUI
             {
                 accessNivå = "Kund";
             }
-            // Kontrollera om mejladressen redan finns
+
+            #region "Kontrollera om mejladressen redan finns"
             Användare existerandeAnvändare = kontext.användareKontroller.HämtaAnvändare(mejlAdress);
             if (existerandeAnvändare != null)
             {
-                // Om mejladressen redan finns, visa felmeddelande och returnera
                 MessageBox.Show($"Mejladress: {mejlAdress} finns redan. Vänligen ange en annan mejladress.");
                 return;
             }
+            #endregion
 
             // Skapa ny användare om mejladressen inte finns
             //Användare nyAnvändare = new Användare(mejlAdress, lösenOrd, förNamn, efterNamn, accessNivå);
