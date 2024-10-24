@@ -13,6 +13,11 @@ namespace HyraFordon.Datalager
         private static int fordonID = 1;
 
         private Databas() { }
+       
+        /// <summary>
+        /// Hämtar den unika instansen av Databas (singleton). 
+        /// Om instansen inte redan är skapad, skapas den vid första begäran.
+        /// </summary>
         public static Databas Instans
         {
             get
@@ -59,22 +64,30 @@ namespace HyraFordon.Datalager
             };
             #endregion
         }
+
+        #region "Uppdatera fordon"
+        /// <summary>
+        /// Uppdaterar antalet fordon vid varje station.
+        /// </summary>
         public void UppdateraAntalFordonVidStation()
         {
             foreach (var station in stationer)
             {
-                // Beräkna antal fordon och tillgängliga fordon för varje station
-                station.AntalFordon = fordon.Count(f => f.TillhörStation == station); // Total number of vehicles at the station
-                station.AntalTillgängligaFordon = fordon.Count(f => f.TillhörStation == station && f.Status == "Tillgänglig"); // Number of available vehicles
+                // Räknar antal fordon vid varje station
+                station.AntalFordon = fordon.Count(f => f.TillhörStation == station);
+
+                // Räkna antalet tillgängliga fordon som tillhör den specifika stationen
+                station.AntalTillgängligaFordon = fordon.Count(f => f.TillhörStation == station && f.Status == "Tillgänglig");
             }
         }
+        #endregion
 
         #region "Hämta metoder"
         /// <summary>
         /// Metod för att hämta användare baserat på mejladress. Mejladress fungerar som en unik identifierare
         /// </summary>
         /// <param name="mejlAdress"></param>
-        /// <returns></returns>
+        /// <returns>Returnerar en instans av användaren om den angivna e-postadressen finns; annars null</returns>
         public Användare HämtaAnvändare(string mejlAdress)
         {
             return användare.Find(a => a.MejlAdress == mejlAdress);
@@ -83,8 +96,8 @@ namespace HyraFordon.Datalager
         /// <summary>
         /// Hämtar en station baserat på det angivna stationnamnet.
         /// </summary>
-        /// <param name="stationNamn">Namnet på stationen som ska hämtas.</param>
-        /// <returns>En instans av Station om stationen finns</returns>
+        /// <param name="stationNamn"> Namnet på stationen som ska hämtas. </param>
+        /// <returns> En instans av Station om stationen finns; annars null </returns>
         public Station HämtaStation(string stationNamn)
         {
             return stationer.Find(a => a.StationNamn == stationNamn);
@@ -93,9 +106,7 @@ namespace HyraFordon.Datalager
         /// <summary>
         /// Hämtar en lista över alla stationer i databasen.
         /// </summary>
-        /// <returns>
-        /// En lista av Station-objekt som representerar alla stationer.
-        /// </returns>
+        /// <returns> En lista av Station-objekt som representerar alla stationer. </returns>
         public List<Station> HämtaStationer()
         {
             return new List<Station>(stationer);
@@ -105,7 +116,7 @@ namespace HyraFordon.Datalager
         /// </summary>
         /// <param name="stationNamn">Namnet på stationen för vilken fordonen ska hämtas.</param>
         /// <returns>En lista med fordon som tillhör den angivna stationen. 
-        /// Om ingen station med det angivna namnet hittas, returneras en tom lista.</returns>
+        /// Om ingen station med det angivna namnet hittas; returnera en tom lista.</returns>
         public List<Fordon> HämtaFordonPlaceradStation(string stationNamn)
         {
             Station station = stationer.Find(s => s.StationNamn == stationNamn);

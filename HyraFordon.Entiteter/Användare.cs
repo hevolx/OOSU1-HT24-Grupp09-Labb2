@@ -2,12 +2,15 @@
 {
     public class Användare
     {
+        // Egenskaper
         private string mejlAdress { get; set; }
         private string lösenOrd { get; set; }
         private string förNamn { get; set; }
         private string efterNamn { get; set; }
         private string accessNivå { get; set; }
         private List<Hyrning> hyresHistorik { get; set; }
+        
+        // Konstruktor
         public Användare(string mejlAdress, string lösenOrd, string förNamn, string efterNamn, string accessNivå)
         {
             this.mejlAdress = mejlAdress;
@@ -23,10 +26,10 @@
             get { return mejlAdress; }
             set { mejlAdress = value; }
         }
-        public string LösenOrd
-        {
-            get { return lösenOrd; }
-        }
+        //public string LösenOrd
+        //{
+        //    get { return lösenOrd; }
+        //}
         public string FörNamn
         {
             get { return förNamn; }

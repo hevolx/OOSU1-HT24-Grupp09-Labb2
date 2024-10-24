@@ -29,15 +29,6 @@ namespace HyraFordon.Affärslager
         }
         #endregion
 
-        #region "Gamla person"
-        //Hämta metoder
-
-        //public Person HämtaPerson(string mejlAdress)
-        //{
-        //    return användareRepository.HämtaPerson(mejlAdress);
-        //}
-        #endregion
-
         #region "Skapa användare"
         public Användare SkapaKund(string mejlAdress, string lösenOrd, string förnamn, string efternamn, string accessNivå)
         {

@@ -2,12 +2,14 @@
 {
     public class Fordon
     {
+        // Egenskaper
         private int fordonID { get; set; }
         private string typ { get; set; }
         private int batteriNivå { get; set; }
         private string status { get; set; }
         private Station tillhörStation { get; set; }
 
+        // Konstruktor
         public Fordon(int fordonID, string typ, int batteriNivå, string status, Station tillhörStation)
         {
             this.fordonID = fordonID;
@@ -16,6 +18,8 @@
             this.status = status;
             this.tillhörStation = tillhörStation;
         }
+       
+        #region "Full properties"
         public int FordonID
         {
             get { return fordonID; }
@@ -41,6 +45,8 @@
             get { return tillhörStation; }
             set { tillhörStation = value; }
         }
+        #endregion
+
         public override string ToString()
         {
             return $"{typ} (ID: {fordonID}, Batterinivå: {batteriNivå}, Status: {status}, Station: {tillhörStation.StationNamn})";

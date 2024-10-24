@@ -11,6 +11,8 @@ namespace HyraFordon.WinformsGUI
             this.fordon = fordon;
             this.kontext = kontext;
             InitializeComponent();
+
+            #region "ComboBox alternativ"
             typComboBox.Items.Add("Elspark");
             typComboBox.Items.Add("Elscooter");
 
@@ -21,6 +23,8 @@ namespace HyraFordon.WinformsGUI
             stationComboBox.Items.Add("Soltorget Station");
             stationComboBox.Items.Add("Kungsbacken Station");
             stationComboBox.Items.Add("Vinterparken Station");
+            #endregion
+
             FyllIFormulär();
         }
         private void FyllIFormulär()
@@ -48,7 +52,7 @@ namespace HyraFordon.WinformsGUI
             fordon.Typ = typComboBox.Text;
             fordon.Batterinivå = int.Parse(batteriNivåTextBox.Text);
             fordon.Status = statusComboBox.SelectedItem.ToString();
-            fordon.TillhörStation = (Station)stationComboBox.SelectedItem; // Välj den station som användaren valt
+            fordon.TillhörStation = stationComboBox.SelectedItem as Station; // Välj den station som användaren valt
             // Bekräfta skapande av fordon
             MessageBox.Show($"Fordon har uppdaterats: {fordon.ToString()}");
         }

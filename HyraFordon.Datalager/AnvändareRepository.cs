@@ -11,22 +11,10 @@ namespace HyraFordon.Datalager
         }
 
         #region "Användare"
-        //public List<Användare> HämtaAnvändare()
-        //{
-        //    return databas.HämtaAnvändare();
-        //}
         public Användare HämtaAnvändare(string mejlAdress)
         {
             return databas.HämtaAnvändare(mejlAdress);
         }
-        #endregion
-
-        #region "Gamla person"
-        //Hämta metoder
-        //public Person HämtaPerson(string mejlAdress)
-        //{
-        //    return databas.HämtaPerson(mejlAdress);
-        //}
         #endregion
 
         #region "Skapa användare"
