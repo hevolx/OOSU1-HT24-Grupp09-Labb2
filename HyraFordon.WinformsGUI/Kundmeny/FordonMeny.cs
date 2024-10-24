@@ -4,22 +4,20 @@ namespace HyraFordon.WinformsGUI
 {
     public partial class FordonMeny : Form
     {
-        private MenyKontext kontext;
+        private MenyKontext menyKontext;
         private Station station { get; set; }
         private Hyrning aktuellHyrning { get; set; }
-        private Användare inloggadAnvändare { get; set; }
-        public FordonMeny(Station station, MenyKontext kontext)
+        public FordonMeny(Station station, MenyKontext menyKontext)
         {
-            InitializeComponent();
             this.station = station;
-            this.kontext = kontext;
-            this.inloggadAnvändare = kontext.session.användare;
+            this.menyKontext = menyKontext;
+            InitializeComponent();
             VisaFordonsLista();
         }
         private void VisaFordonsLista()
         {
             listBoxFordon.Items.Clear(); // Rensa listan först
-            List<Fordon> fordonLista = kontext.stationKontroller.HämtaFordonPlaceradStation(station.StationNamn);
+            List<Fordon> fordonLista = menyKontext.stationKontroller.HämtaFordonPlaceradStation(station.StationNamn);
             foreach (Fordon fordon in fordonLista)
             {
                 listBoxFordon.Items.Add(fordon); // Lägger till fordon-objektet
@@ -37,9 +35,6 @@ namespace HyraFordon.WinformsGUI
                     aktuellHyrning = new Hyrning(valtFordon);
                     valtFordon.Status = "Upptagen";
                     MessageBox.Show("Hyran har börjat!");
-
-
-                    // Logik för att uppdatera fordonets status i databasen
                 }
                 else
                 {
@@ -66,7 +61,7 @@ namespace HyraFordon.WinformsGUI
             MessageBox.Show($"Hyra avslutad! Kostnad: {aktuellHyrning.Kostnad} kr");
 
             // Uppdatera fordonets status och lägg till i användarens hyreshistorik
-            inloggadAnvändare.LäggTillHyresHistorik(aktuellHyrning);
+            menyKontext.session.användare.LäggTillHyresHistorik(aktuellHyrning);
 
             // Nollställ hyrningen efter att den avslutats
             aktuellHyrning = null;

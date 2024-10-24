@@ -77,6 +77,7 @@
             // 
             // typComboBox
             // 
+            typComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
             typComboBox.FormattingEnabled = true;
             typComboBox.Location = new Point(232, 146);
             typComboBox.Name = "typComboBox";
@@ -85,6 +86,7 @@
             // 
             // statusComboBox
             // 
+            statusComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
             statusComboBox.FormattingEnabled = true;
             statusComboBox.Location = new Point(232, 221);
             statusComboBox.Name = "statusComboBox";
@@ -93,6 +95,7 @@
             // 
             // stationComboBox
             // 
+            stationComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
             stationComboBox.FormattingEnabled = true;
             stationComboBox.Location = new Point(232, 257);
             stationComboBox.Name = "stationComboBox";

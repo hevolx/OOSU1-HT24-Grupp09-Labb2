@@ -13,6 +13,7 @@ namespace HyraFordon.WinformsGUI
         }
         private void registreraButton_Click(object sender, EventArgs e)
         {
+            #region "Valideringskontroll"
             string förNamn = KontrolleraInmatning(förNamnText.Text, "Förnamn");
             string efterNamn = KontrolleraInmatning(efterNamnText.Text, "Efternamn");
             string mejlAdress = KontrolleraInmatning(mejlAdressText.Text, "Mejladress");
@@ -23,6 +24,7 @@ namespace HyraFordon.WinformsGUI
             {
                 return; // Avbryt registreringen om inmatningen inte är giltig
             }
+            #endregion
 
             if (lösenOrd == "admin")
             {
@@ -32,30 +34,27 @@ namespace HyraFordon.WinformsGUI
             {
                 accessNivå = "Kund";
             }
-            // Kontrollera om mejladressen redan finns
+
+            #region "Kontrollera om mejladressen redan finns"
             Användare existerandeAnvändare = kontext.användareKontroller.HämtaAnvändare(mejlAdress);
             if (existerandeAnvändare != null)
             {
-                // Om mejladressen redan finns, visa felmeddelande och returnera
-                MessageBox.Show($"Mejladress: {mejlAdress} finns redan. Vänligen ange en annan mejladress.");
+                MessageBox.Show($"Mejladress: {mejlAdress} finns redan. Vänligen ange en annan mejladress.", "Försök igen");
                 return;
             }
+            #endregion
 
-            // Skapa ny användare om mejladressen inte finns
-            Användare nyAnvändare = new Användare(mejlAdress, lösenOrd, accessNivå);
-            Person nyPerson = new Person(nyAnvändare, förNamn, efterNamn);
-            nyAnvändare.person = nyPerson;
             switch (accessNivå)
             {
                 case "Kund":
                     {
-                        kontext.personKontroller.SkapaKund(mejlAdress, lösenOrd, förNamn, efterNamn, nyAnvändare.AccessNivå);
+                        kontext.användareKontroller.SkapaKund(mejlAdress, lösenOrd, förNamn, efterNamn, accessNivå);
                         MessageBox.Show($"Du kan nu logga in med: {mejlAdress}", "Skapat konto");
                         break;
                     }
                 case "Administratör":
                     {
-                        kontext.personKontroller.SkapaAdministratör(mejlAdress, lösenOrd, förNamn, efterNamn, nyAnvändare.AccessNivå);
+                        kontext.användareKontroller.SkapaAdministratör(mejlAdress, lösenOrd, förNamn, efterNamn, accessNivå);
                         MessageBox.Show($"Du kan nu logga in med: {mejlAdress}", "Skapat konto");
                         break;
                     }
@@ -63,13 +62,12 @@ namespace HyraFordon.WinformsGUI
         }
         private string KontrolleraInmatning(string inmatning, string fältNamn)
         {
-            // Kontrollera om inmatningen är tom eller innehåller endast vita tecken
             while (string.IsNullOrWhiteSpace(inmatning))
             {
                 MessageBox.Show($"{fältNamn} får inte vara tomt. Försök igen.", "Fel");
-                return null; // Returnera null för ogiltig inmatning
+                return null;
             }
-            return inmatning; // Returnera det giltiga inmatade värdet
+            return inmatning;
         }
     }
 }

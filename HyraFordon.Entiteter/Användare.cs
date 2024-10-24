@@ -2,36 +2,43 @@
 {
     public class Användare
     {
-        public Person person { get; set; }
+        // Egenskaper
         private string mejlAdress { get; set; }
         private string lösenOrd { get; set; }
+        private string förNamn { get; set; }
+        private string efterNamn { get; set; }
         private string accessNivå { get; set; }
-        public List<Hyrning> hyresHistorik { get; set; }
-        public Användare(string mejlAdress, string lösenOrd, string accessNivå)
+        private List<Hyrning> hyresHistorik { get; set; }
+        
+        // Konstruktor
+        public Användare(string mejlAdress, string lösenOrd, string förNamn, string efterNamn, string accessNivå)
         {
             this.mejlAdress = mejlAdress;
             this.lösenOrd = lösenOrd;
+            this.förNamn = förNamn;
+            this.efterNamn = efterNamn;
             this.accessNivå = accessNivå;
-            this.hyresHistorik = new List<Hyrning>();
+            hyresHistorik = new List<Hyrning>();
         }
-        //public Person Person
-        //{
-        //    get { return person; }
-        //    set { person = value; }
-        //}
-        //public string förNamn
-        //{
-        //    get { return person.förNamn; }
-        //    set { Person.FörNamn = value; }
-        //}
-        //public string efterNamn
-        //{
-        //    get { return Person.EfterNamn; }
-        //}
+        #region "Full property"       
         public string MejlAdress
         {
             get { return mejlAdress; }
             set { mejlAdress = value; }
+        }
+        //public string LösenOrd
+        //{
+        //    get { return lösenOrd; }
+        //}
+        public string FörNamn
+        {
+            get { return förNamn; }
+            set { förNamn = value; }
+        }
+        public string EfterNamn
+        {
+            get { return efterNamn; }
+            set { efterNamn = value; }
         }
         public string AccessNivå
         {
@@ -43,6 +50,9 @@
             get { return hyresHistorik; }
             set { hyresHistorik = value; }
         }
+        #endregion
+
+        #region "Metoder"
         public bool VerifieraLösenord(string inmatatLösenord)
         {
             return lösenOrd == inmatatLösenord;
@@ -51,6 +61,6 @@
         {
             HyresHistorik.Add(hyrning); // Lägg till hyrningen i listan
         }
-
+        #endregion
     }
 }

@@ -9,8 +9,9 @@ namespace HyraFordon.Affärslager
         public AnvändareKontroller()
         {
             användareRepository = new AnvändareRepository();
-            //personRepository = new PersonRepository(); TA BORT
         }
+
+        #region "Användare"
         public Session LoggaIn(string mejlAdress, string lösenOrd)
         {
             Användare användare = användareRepository.HämtaAnvändare(mejlAdress);
@@ -19,36 +20,25 @@ namespace HyraFordon.Affärslager
             {
                 return new Session(användare);
             }
-            return new Session(användare);
+            return null;
         }
 
-        //public List<Person> HämtaPersoner()
-        //{
-        //    return personRepository.HämtaPersoner();
-        //}
-
-        //public Person HämtaPerson(int personID)
-        //{
-        //    return personRepository.HämtaPerson(personID);
-        //}
-
-        #region "Användare"
-        //public List<Användare> HämtaAnvändare()
-        //{
-        //    return användareRepository.HämtaAnvändare();
-        //}
         public Användare HämtaAnvändare(string mejlAdress)
         {
             return användareRepository.HämtaAnvändare(mejlAdress);
         }
-        //public Användare HämtaAnvändaren(int användarID)
-        //{
-        //    return användareRepository.HämtaAnvändaren(användarID);
-        //}
-        //public Användare SkapaAnvändaren(Person person, string mejlAdress, string lösenOrd)
-        //{
-        //    return användareRepository.SkapaAnvändaren(person, mejlAdress, lösenOrd);
-        //}
+        #endregion
+
+        #region "Skapa användare"
+        public Användare SkapaKund(string mejlAdress, string lösenOrd, string förnamn, string efternamn, string accessNivå)
+        {
+            return användareRepository.SkapaKund(mejlAdress, lösenOrd, förnamn, efternamn, accessNivå);
+        }
+
+        public Användare SkapaAdministratör(string mejlAdress, string lösenOrd, string förnamn, string efternamn, string accessNivå)
+        {
+            return användareRepository.SkapaAdministratör(mejlAdress, lösenOrd, förnamn, efternamn, accessNivå);
+        }
         #endregion
     }
 }

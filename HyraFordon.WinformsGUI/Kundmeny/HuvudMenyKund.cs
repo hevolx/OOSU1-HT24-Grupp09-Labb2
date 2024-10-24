@@ -4,17 +4,17 @@ namespace HyraFordon.WinformsGUI
 {
     public partial class huvudMenyKundForm : Form
     {
-        public Användare inloggadAnvändare { get; set; }
         private MenyKontext kontext;
-        private string historikText { get; set; }
-        private string personUppgifterText { get; set; }
+        private string historikText;
+        private string personUppgifterText;
+        public Användare inloggadAnvändare;
         public huvudMenyKundForm(MenyKontext kontext)
         {
             this.kontext = kontext;
 
             inloggadAnvändare = kontext.session.användare;
 
-            personUppgifterText = $"Mejladress: {inloggadAnvändare.person.mejlAdress}\nNamn: {inloggadAnvändare.person.förNamn} {inloggadAnvändare.person.efterNamn}\nAccess: {inloggadAnvändare.person.AccessNivå}";
+            personUppgifterText = $"Mejladress: {inloggadAnvändare.MejlAdress}\nNamn: {inloggadAnvändare.FörNamn} {inloggadAnvändare.EfterNamn}\nAccess: {inloggadAnvändare.AccessNivå}";
             InitializeComponent();
         }
 
