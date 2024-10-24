@@ -18,22 +18,6 @@ namespace HyraFordon.WinformsGUI
             InitializeComponent();
         }
 
-        private void btnVisaHyreshistorik(object sender, EventArgs e)
-        {
-            if (inloggadAnvändare.HyresHistorik.Count == 0)
-            {
-                MessageBox.Show("Ingen hyreshistorik tillgänglig.", "Hyreshistorik");
-                return;
-            }
-
-            historikText = "";
-            foreach (Hyrning hyrning in inloggadAnvändare.HyresHistorik)
-            {
-                historikText += $"ID: {hyrning.HyrtFordon.FordonID} Kostnad: {hyrning.Kostnad}kr, Tidsperiod: {hyrning.StartTid} till {hyrning.SlutTid}\n";
-            }
-            MessageBox.Show(historikText, "Hyreshistorik");
-        }
-
         private void visaPersonuppgifterButton_Click(object sender, EventArgs e)
         {
 
@@ -52,6 +36,22 @@ namespace HyraFordon.WinformsGUI
         {
             StationMeny StationMeny = new StationMeny(kontext);
             StationMeny.Show();
+        }
+
+        private void visaHyreshistorikButton(object sender, EventArgs e)
+        {
+            if (inloggadAnvändare.HyresHistorik.Count == 0)
+            {
+                MessageBox.Show("Ingen hyreshistorik tillgänglig.", "Hyreshistorik");
+                return;
+            }
+
+            historikText = "";
+            foreach (Hyrning hyrning in inloggadAnvändare.HyresHistorik)
+            {
+                historikText += $"ID: {hyrning.HyrtFordon.FordonID} Kostnad: {hyrning.Kostnad}kr, Tidsperiod: {hyrning.StartTid} till {hyrning.SlutTid}\n";
+            }
+            MessageBox.Show(historikText, "Hyreshistorik");
         }
     }
 }

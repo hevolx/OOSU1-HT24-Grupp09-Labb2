@@ -55,7 +55,7 @@
             åkhistorikButton.TabIndex = 3;
             åkhistorikButton.Text = "Visa åkhistorik";
             åkhistorikButton.UseVisualStyleBackColor = true;
-            åkhistorikButton.Click += btnVisaHyreshistorik;
+            åkhistorikButton.Click += visaHyreshistorikButton;
             // 
             // hyraFordonButton
             // 
