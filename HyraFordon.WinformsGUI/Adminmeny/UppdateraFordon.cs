@@ -12,38 +12,39 @@ namespace HyraFordon.WinformsGUI
             this.kontext = kontext;
             InitializeComponent();
 
-            #region "ComboBox alternativ"
-            typComboBox.Items.Add("Elspark");
-            typComboBox.Items.Add("Elscooter");
-
-            statusComboBox.Items.Add("Tillgänglig");
-            statusComboBox.Items.Add("Laddning");
-            statusComboBox.Items.Add("Trasig");
-
-            stationComboBox.Items.Add("Soltorget Station");
-            stationComboBox.Items.Add("Kungsbacken Station");
-            stationComboBox.Items.Add("Vinterparken Station");
-            #endregion
-
-            FyllIFormulär();
+            FyllIStationComboBox();
+            FyllIStatusComboBox();
+            FyllIBatteriComboBox();
+            FyllITypComboBox();
         }
-        private void FyllIFormulär()
-        {
-            typComboBox.Text = fordon.Typ; // TextBox för typ
-            batteriNivåTextBox.Text = fordon.Batterinivå.ToString(); // TextBox för batterinivå
-            statusComboBox.SelectedItem = fordon.Status; // ComboBox för status
-
-            // Anta att du har en lista med stationer
-            stationComboBox.DataSource = HämtaStationer(); // Metod för att hämta stationer
-            stationComboBox.DisplayMember = "stationNamn"; // Anta att Station har en egenskap som heter stationNamn
-            stationComboBox.SelectedItem = fordon.TillhörStation; // Välj den aktuella stationen
-        }
-
         public List<Station> HämtaStationer()
         {
             // Logik för att hämta stationer
             // Exempel: return stationKontroller.HämtaStationer();
             return kontext.stationKontroller.HämtaStationer();
+        }
+        private void FyllITypComboBox()
+        {
+            // Hämta fordonstyper och lägg till i typComboBox
+            typComboBox.DataSource = kontext.fordonKontroller.HämtaFordonTyp();
+        }
+
+        private void FyllIStatusComboBox()
+        {
+            // Hämta statusar och lägg till i statusComboBox
+            statusComboBox.DataSource = kontext.fordonKontroller.HämtaFordonStatus();
+        }
+        private void FyllIBatteriComboBox()
+        {
+            // Hämta statusar och lägg till i statusComboBox
+            batteriNivåTextBox.Text = fordon.Batterinivå.ToString();
+        }
+        private void FyllIStationComboBox()
+        {
+            // Hämta stationer och sätt DataSource för stationComboBox
+            stationComboBox.DataSource = HämtaStationer();
+            stationComboBox.DisplayMember = "stationNamn"; // Anta att Station har en egenskap som heter stationNamn
+            stationComboBox.ValueMember = "stationNamn"; // Om du har en ID-egenskap, ställ in ValueMember
         }
 
         private void uppdateraFordonButton_Click(object sender, EventArgs e)
@@ -53,7 +54,8 @@ namespace HyraFordon.WinformsGUI
             fordon.Batterinivå = int.Parse(batteriNivåTextBox.Text);
             fordon.Status = statusComboBox.SelectedItem.ToString();
             fordon.TillhörStation = stationComboBox.SelectedItem as Station; // Välj den station som användaren valt
-            // Bekräfta skapande av fordon
+
+            // Bekräfta uppdateringen av fordon
             MessageBox.Show($"Fordon har uppdaterats: {fordon.ToString()}");
         }
     }
