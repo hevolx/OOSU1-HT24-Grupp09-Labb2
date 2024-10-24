@@ -8,8 +8,8 @@ namespace HyraFordon.WinformsGUI
         private MenyKontext kontext;
         public SkapaFordon(MenyKontext kontext)
         {
-            InitializeComponent();
             this.kontext = kontext;
+            InitializeComponent();
             typComboBox.Items.Add("Elspark");
             typComboBox.Items.Add("Elscooter");
 
@@ -25,8 +25,10 @@ namespace HyraFordon.WinformsGUI
 
         private void läggTillFordonButton_Click(object sender, EventArgs e)
         {
-            // Hämta värden från kontroller
-            string typ = typComboBox.SelectedItem.ToString();
+            string typ = KontrolleraInmatning(typComboBox.SelectedItem.ToString(), "typ");
+            string status = KontrolleraInmatning(statusComboBox.SelectedItem.ToString(), "status");
+            string stationNamn = KontrolleraInmatning(stationComboBox.SelectedItem.ToString(), "status");
+            string batteriNivå = KontrollBatteriNivå(batteriNivåTextBox.Text.ToString());
             int batterinivå;
             if (!int.TryParse(batteriNivåTextBox.Text, out batterinivå) || batterinivå < 0 || batterinivå > 100)
             {
@@ -34,8 +36,6 @@ namespace HyraFordon.WinformsGUI
                 return;
             }
 
-            string status = statusComboBox.SelectedItem.ToString();
-            string stationNamn = stationComboBox.SelectedItem.ToString();
 
             // Hämta station objektet
             Station tillhörStation = kontext.stationKontroller.HämtaStation(stationNamn);
@@ -49,6 +49,24 @@ namespace HyraFordon.WinformsGUI
 
             // Bekräfta skapande av fordon
             MessageBox.Show($"Fordon har skapats: {nyttFordon.ToString()}");
+        }
+        private string KontrolleraInmatning(string inmatning, string fältNamn)
+        {
+            while (inmatning == null)
+            {
+                MessageBox.Show($"Vänligen välj en {fältNamn} för fordonet.", "Försök igen");
+                return null;
+            }
+            return inmatning;
+        }
+        private string KontrollBatteriNivå(string inmatning)
+        {
+            if (inmatning < 0 || inmatning > 100)
+            {
+                MessageBox.Show("Vänligen ange en giltig batterinivå mellan 0 och 100.", "Ogiltig batterinivå");
+                return -1; // Returnera -1 för att indikera ogiltigt värde
+            }
+            return inmatning; // Returnera den giltiga batterinivån
         }
     }
 }

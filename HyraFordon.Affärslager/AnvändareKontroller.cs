@@ -20,7 +20,7 @@ namespace HyraFordon.Affärslager
             {
                 return new Session(användare);
             }
-            return new Session(användare);
+            return null;
         }
 
         public Användare HämtaAnvändare(string mejlAdress)

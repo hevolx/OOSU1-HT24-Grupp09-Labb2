@@ -22,66 +22,34 @@ namespace HyraFordon.WinformsGUI
                 return;
             }
             #endregion
+
             kontext.session = kontext.användareKontroller.LoggaIn(mejlAdress, lösenOrd);
-            Användare befintligAnvändare = kontext.session.användare;
-
-
-            //if (befintligAnvändare != null && befintligAnvändare.VerifieraLösenord(lösenOrd))
-            //{
-            //    // Hämta personuppgifterna och koppla till användaren
-            //    Person person = kontext.personKontroller.HämtaPerson(mejlAdress);
-            //    befintligAnvändare.Person = person; // Koppla person till användaren
-            //    new Session(befintligAnvändare);
-            if (befintligAnvändare == null)
+            if (kontext.session != null)
             {
-                MessageBox.Show("Kontrollera mejladressen och lösenordet.", "Inloggningen misslyckades");
-                return;
+                if (kontext.session.användare.AccessNivå == "Administratör")
+                {
+                    huvudMenyAdminForm adminMeny = new huvudMenyAdminForm(kontext);
+                    adminMeny.Show();
+                }
+                else if (kontext.session.användare.AccessNivå == "Kund")
+                {
+                    huvudMenyKundForm kundMeny = new huvudMenyKundForm(kontext);
+                    kundMeny.Show();
+                }
             }
-
-            /* DENNA KANSKE BEHÖVS */
-            //Användare person = kontext.användareKontroller.HämtaPerson(mejlAdress);
-            //if (person == null)
-            //{
-            //    MessageBox.Show("Kunde inte hämta personuppgifter.", "Inloggningen misslyckades");
-            //    return;
-            //}
-
-
-            if (lösenOrd == "admin")
+            else
             {
-                befintligAnvändare.AccessNivå = "Administratör";
+                MessageBox.Show("Ogiltig e-postadress eller lösenord.");
             }
-            else { befintligAnvändare.AccessNivå = "Kund"; }
-
-            switch (befintligAnvändare.AccessNivå)
-            {
-                case "Administratör":
-                    {
-                        huvudMenyAdminForm adminMeny = new huvudMenyAdminForm(kontext);
-                        adminMeny.Show();
-                        break;
-                    }
-                default:
-                    {
-                        huvudMenyKundForm kundMeny = new huvudMenyKundForm(kontext);
-                        kundMeny.Show();
-                        break;
-                    }
-            }
-            //else
-            //{
-            //    MessageBox.Show("Kontrollera mejladressen och lösenordet.", "Inloggningen misslyckades");
-            //}
         }
         private string KontrolleraInmatning(string inmatning, string fältNamn)
         {
-            // Kontrollera om inmatningen är tom eller innehåller endast vita tecken
             while (string.IsNullOrWhiteSpace(inmatning))
             {
                 MessageBox.Show($"{fältNamn} får inte vara tomt. Försök igen.", "Fel");
-                return null; // Returnera null för ogiltig inmatning
+                return null;
             }
-            return inmatning; // Returnera det giltiga inmatade värdet
+            return inmatning;
         }
     }
 }

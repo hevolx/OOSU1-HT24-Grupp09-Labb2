@@ -8,9 +8,9 @@ namespace HyraFordon.WinformsGUI
         private MenyKontext kontext;
         public UppdateraFordon(Fordon fordon, MenyKontext kontext)
         {
-            InitializeComponent();
             this.fordon = fordon;
             this.kontext = kontext;
+            InitializeComponent();
             typComboBox.Items.Add("Elspark");
             typComboBox.Items.Add("Elscooter");
 

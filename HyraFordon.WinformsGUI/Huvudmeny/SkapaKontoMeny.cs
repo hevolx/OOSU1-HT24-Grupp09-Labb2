@@ -39,13 +39,11 @@ namespace HyraFordon.WinformsGUI
             Användare existerandeAnvändare = kontext.användareKontroller.HämtaAnvändare(mejlAdress);
             if (existerandeAnvändare != null)
             {
-                MessageBox.Show($"Mejladress: {mejlAdress} finns redan. Vänligen ange en annan mejladress.");
+                MessageBox.Show($"Mejladress: {mejlAdress} finns redan. Vänligen ange en annan mejladress.", "Försök igen");
                 return;
             }
             #endregion
 
-            // Skapa ny användare om mejladressen inte finns
-            //Användare nyAnvändare = new Användare(mejlAdress, lösenOrd, förNamn, efterNamn, accessNivå);
             switch (accessNivå)
             {
                 case "Kund":
@@ -64,13 +62,12 @@ namespace HyraFordon.WinformsGUI
         }
         private string KontrolleraInmatning(string inmatning, string fältNamn)
         {
-            // Kontrollera om inmatningen är tom eller innehåller endast vita tecken
             while (string.IsNullOrWhiteSpace(inmatning))
             {
                 MessageBox.Show($"{fältNamn} får inte vara tomt. Försök igen.", "Fel");
-                return null; // Returnera null för ogiltig inmatning
+                return null;
             }
-            return inmatning; // Returnera det giltiga inmatade värdet
+            return inmatning;
         }
     }
 }

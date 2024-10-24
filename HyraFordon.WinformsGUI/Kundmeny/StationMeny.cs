@@ -4,26 +4,20 @@ namespace HyraFordon.WinformsGUI
 {
     public partial class StationMeny : Form
     {
-
-        private MenyKontext kontext { get; set; }
-        private Användare inloggadAnvändare { get; set; }
-        public StationMeny(MenyKontext kontext)
+        private MenyKontext menyKontext { get; set; }
+        public StationMeny(MenyKontext menyKontext)
         {
+            this.menyKontext = menyKontext;
             InitializeComponent();
-            this.kontext = kontext;
-            this.inloggadAnvändare = kontext.session.användare;
-            //inloggadMeddelandeLabel.Text = $"{inloggadAnvändare.förNamn} {inloggadAnvändare.efterNamn} | {inloggadAnvändare.AccessNivå}";
-            //stationKontroller = new StationKontroller();
-            //fordonKontroller = new FordonKontroller();
             VisaStationLista();
         }
 
         private void VisaStationLista()
         {
             listBoxStation.Items.Clear(); // Rensa listan först
-            kontext.fordonKontroller.UppdateraAntalFordonVidStation();
+            menyKontext.fordonKontroller.UppdateraAntalFordonVidStation();
             // Hämta lista över stationer från stationKontroller
-            List<Station> stationLista = kontext.stationKontroller.HämtaStationer();
+            List<Station> stationLista = menyKontext.stationKontroller.HämtaStationer();
             // Lägg till varje station i listan
             foreach (var station in stationLista)
             {
@@ -36,7 +30,7 @@ namespace HyraFordon.WinformsGUI
             if (listBoxStation.SelectedItem != null)
             {
                 Station valdStation = listBoxStation.SelectedItem as Station; // Kasta vald post till Station
-                FordonMeny fordonMeny = new FordonMeny(valdStation, kontext); // Skicka vald station till nästa fönster
+                FordonMeny fordonMeny = new FordonMeny(valdStation, menyKontext); // Skicka vald station till nästa fönster
                 fordonMeny.Show();
             }
             else
