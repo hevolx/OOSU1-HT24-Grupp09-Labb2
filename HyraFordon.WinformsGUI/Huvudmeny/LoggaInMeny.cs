@@ -1,14 +1,11 @@
-﻿using HyraFordon.Entiteter;
-
-namespace HyraFordon.WinformsGUI
+﻿namespace HyraFordon.WinformsGUI
 {
     public partial class LoggaInMeny : Form
     {
         private MenyKontext menyKontext;
-        public LoggaInMeny(MenyKontext menyKontext)
+        public LoggaInMeny()
         {
             InitializeComponent();
-            this.menyKontext = menyKontext;
         }
 
         private void loggaInButton_Click(object sender, EventArgs e)
