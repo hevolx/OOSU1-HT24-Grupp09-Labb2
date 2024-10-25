@@ -17,11 +17,6 @@
             get { return stationNamn; }
             set { stationNamn = value; }
         }
-        //public List<Fordon> FordonList
-        //{
-        //    get { return fordonList; }
-        //    set { fordonList = value; }
-        //}
         public int AntalFordon
         {
             get { return antalFordon; }
@@ -33,18 +28,9 @@
             set { antalTillgängligaFordon = value; }
         }
         #endregion
-
-        #region "Metoder"
-        public void LäggTillFordon(Fordon nyttFordon)
-        {
-            fordonList.Add(nyttFordon);
-        }
-
-        // ToString-metod för att visa stationens information i ListBox
         public override string ToString()
         {
-            return $"{stationNamn} (Antal: {AntalFordon}, Tillgängliga: {AntalTillgängligaFordon})";
+            return $"{StationNamn} (Antal: {AntalFordon}, Tillgängliga: {AntalTillgängligaFordon})";
         }
-        #endregion
     }
 }

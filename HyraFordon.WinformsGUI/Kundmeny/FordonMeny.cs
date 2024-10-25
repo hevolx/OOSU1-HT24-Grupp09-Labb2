@@ -5,8 +5,8 @@ namespace HyraFordon.WinformsGUI
     public partial class FordonMeny : Form
     {
         private MenyKontext menyKontext;
-        private Station station { get; set; }
-        private Hyrning aktuellHyrning { get; set; }
+        private Station station;
+        private Hyrning aktuellHyrning;
         public FordonMeny(Station station, MenyKontext menyKontext)
         {
             this.station = station;
@@ -16,7 +16,7 @@ namespace HyraFordon.WinformsGUI
         }
         private void VisaFordonsLista()
         {
-            listBoxFordon.Items.Clear(); // Rensa listan först
+            listBoxFordon.Items.Clear(); // Rensa listan först  
             List<Fordon> fordonLista = menyKontext.stationKontroller.HämtaFordonPlaceradStation(station.StationNamn);
             foreach (Fordon fordon in fordonLista)
             {
@@ -24,7 +24,7 @@ namespace HyraFordon.WinformsGUI
             }
         }
         #region "Button hyr fordon"
-        private void btnHyr_Click(object sender, EventArgs e)
+        private void hyrButton_Click(object sender, EventArgs e)
         {
             if (listBoxFordon.SelectedItem != null)
             {
@@ -49,7 +49,7 @@ namespace HyraFordon.WinformsGUI
         #endregion
 
         #region "Button Avsluta hyrning"
-        private void btnAvslutaHyrning_Click(object sender, EventArgs e)
+        private void avslutaHyrningButton_Click(object sender, EventArgs e)
         {
             if (aktuellHyrning == null)
             {
@@ -61,7 +61,7 @@ namespace HyraFordon.WinformsGUI
             MessageBox.Show($"Hyra avslutad! Kostnad: {aktuellHyrning.Kostnad} kr");
 
             // Uppdatera fordonets status och lägg till i användarens hyreshistorik
-            menyKontext.session.användare.LäggTillHyresHistorik(aktuellHyrning);
+            menyKontext.session.Användare.LäggTillHyresHistorik(aktuellHyrning);
 
             // Nollställ hyrningen efter att den avslutats
             aktuellHyrning = null;

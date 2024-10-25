@@ -26,10 +26,6 @@
             get { return mejlAdress; }
             set { mejlAdress = value; }
         }
-        //public string LösenOrd
-        //{
-        //    get { return lösenOrd; }
-        //}
         public string FörNamn
         {
             get { return förNamn; }

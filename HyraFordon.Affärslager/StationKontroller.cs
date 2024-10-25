@@ -16,10 +16,6 @@ namespace HyraFordon.Affärslager
         { 
             stationRepository = new StationRepository();
         }
-        public Station HämtaStation(string stationNamn)
-        {
-            return stationRepository.HämtaStation(stationNamn);
-        }
         public List<Station> HämtaStationer()
         {
             return stationRepository.HämtaStationer();

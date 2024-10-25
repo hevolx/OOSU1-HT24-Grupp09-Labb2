@@ -1,6 +1,6 @@
 ﻿namespace HyraFordon.WinformsGUI
 {
-    partial class huvudMenyKundForm
+    partial class HuvudMenyKund
     {
         /// <summary>
         /// Required designer variable.
@@ -81,7 +81,7 @@
             visaPersonuppgifterButton.UseVisualStyleBackColor = true;
             visaPersonuppgifterButton.Click += visaPersonuppgifterButton_Click;
             // 
-            // huvudMenyKundForm
+            // HuvudMenyKund
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -92,7 +92,7 @@
             Controls.Add(hyraFordonButton);
             Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Margin = new Padding(4);
-            Name = "huvudMenyKundForm";
+            Name = "HuvudMenyKund";
             Text = "Huvudmeny (Kund)";
             ResumeLayout(false);
             PerformLayout();

@@ -1,6 +1,6 @@
 ﻿namespace HyraFordon.WinformsGUI
 {
-    partial class startMenyForm
+    partial class StartMeny
     {
         /// <summary>
         /// Required designer variable.
@@ -68,7 +68,7 @@
             företagLabel.TabIndex = 5;
             företagLabel.Text = "- GreenWheels -";
             // 
-            // startMenyForm
+            // StartMeny
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -78,7 +78,7 @@
             Controls.Add(loggaInButton);
             Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Margin = new Padding(4);
-            Name = "startMenyForm";
+            Name = "StartMeny";
             Text = "Startmeny";
             ResumeLayout(false);
             PerformLayout();

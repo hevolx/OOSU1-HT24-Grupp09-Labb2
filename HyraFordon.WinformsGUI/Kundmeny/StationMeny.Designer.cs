@@ -30,12 +30,8 @@
         {
             btnVisaFordon = new Button();
             listBoxStation = new ListBox();
-            inloggadStatusStrip = new StatusStrip();
-            inloggadTextLabel = new ToolStripStatusLabel();
-            inloggadMeddelandeLabel = new ToolStripStatusLabel();
             huvudMenyLabel = new Label();
             adminLabel = new Label();
-            inloggadStatusStrip.SuspendLayout();
             SuspendLayout();
             // 
             // btnVisaFordon
@@ -58,28 +54,6 @@
             listBoxStation.Name = "listBoxStation";
             listBoxStation.Size = new Size(520, 214);
             listBoxStation.TabIndex = 6;
-            // 
-            // inloggadStatusStrip
-            // 
-            inloggadStatusStrip.ImageScalingSize = new Size(20, 20);
-            inloggadStatusStrip.Items.AddRange(new ToolStripItem[] { inloggadTextLabel, inloggadMeddelandeLabel });
-            inloggadStatusStrip.Location = new Point(0, 435);
-            inloggadStatusStrip.Name = "inloggadStatusStrip";
-            inloggadStatusStrip.Padding = new Padding(1, 0, 18, 0);
-            inloggadStatusStrip.Size = new Size(784, 26);
-            inloggadStatusStrip.TabIndex = 8;
-            inloggadStatusStrip.Text = "statusStrip";
-            // 
-            // inloggadTextLabel
-            // 
-            inloggadTextLabel.Name = "inloggadTextLabel";
-            inloggadTextLabel.Size = new Size(104, 20);
-            inloggadTextLabel.Text = "Inloggad som:";
-            // 
-            // inloggadMeddelandeLabel
-            // 
-            inloggadMeddelandeLabel.Name = "inloggadMeddelandeLabel";
-            inloggadMeddelandeLabel.Size = new Size(0, 20);
             // 
             // huvudMenyLabel
             // 
@@ -106,20 +80,17 @@
             // 
             // StationMeny
             // 
-            AutoScaleDimensions = new SizeF(11F, 28F);
+            AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(784, 461);
             Controls.Add(adminLabel);
             Controls.Add(huvudMenyLabel);
-            Controls.Add(inloggadStatusStrip);
             Controls.Add(listBoxStation);
             Controls.Add(btnVisaFordon);
             Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Margin = new Padding(4, 3, 4, 3);
             Name = "StationMeny";
             Text = "StationMeny";
-            inloggadStatusStrip.ResumeLayout(false);
-            inloggadStatusStrip.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -127,9 +98,6 @@
         #endregion
         private Button btnVisaFordon;
         private ListBox listBoxStation;
-        private StatusStrip inloggadStatusStrip;
-        private ToolStripStatusLabel inloggadTextLabel;
-        private ToolStripStatusLabel inloggadMeddelandeLabel;
         private Label huvudMenyLabel;
         private Label adminLabel;
     }

@@ -12,10 +12,10 @@ namespace HyraFordon.WinformsGUI
             this.kontext = kontext;
             InitializeComponent();
 
-            FyllIStationComboBox();
-            FyllIStatusComboBox();
-            FyllIBatteriComboBox();
-            FyllITypComboBox();
+            HämtaStationComboBox();
+            HämtaStatusComboBox();
+            HämtaBatteriTextBox();
+            HämtaTypComboBox();
         }
         public List<Station> HämtaStationer()
         {
@@ -23,23 +23,22 @@ namespace HyraFordon.WinformsGUI
             // Exempel: return stationKontroller.HämtaStationer();
             return kontext.stationKontroller.HämtaStationer();
         }
-        private void FyllITypComboBox()
+        private void HämtaTypComboBox()
         {
             // Hämta fordonstyper och lägg till i typComboBox
             typComboBox.DataSource = kontext.fordonKontroller.HämtaFordonTyp();
         }
-
-        private void FyllIStatusComboBox()
+        private void HämtaStatusComboBox()
         {
             // Hämta statusar och lägg till i statusComboBox
             statusComboBox.DataSource = kontext.fordonKontroller.HämtaFordonStatus();
         }
-        private void FyllIBatteriComboBox()
+        private void HämtaBatteriTextBox()
         {
             // Hämta statusar och lägg till i statusComboBox
             batteriNivåTextBox.Text = fordon.Batterinivå.ToString();
         }
-        private void FyllIStationComboBox()
+        private void HämtaStationComboBox()
         {
             // Hämta stationer och sätt DataSource för stationComboBox
             stationComboBox.DataSource = HämtaStationer();

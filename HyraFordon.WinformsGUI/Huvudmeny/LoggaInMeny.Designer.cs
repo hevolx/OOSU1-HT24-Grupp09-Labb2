@@ -1,6 +1,6 @@
 ﻿namespace HyraFordon.WinformsGUI
 {
-    partial class loggaInMenyForm
+    partial class LoggaInMeny
     {
         /// <summary>
         /// Required designer variable.
@@ -69,7 +69,7 @@
             mejlAdressText.TabIndex = 2;
             mejlAdressText.Tag = "";
             // 
-            // loggaInMenyForm
+            // LoggaInMeny
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -79,7 +79,7 @@
             Controls.Add(mejlAdressText);
             Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Margin = new Padding(4);
-            Name = "loggaInMenyForm";
+            Name = "LoggaInMeny";
             Text = "Logga in";
             ResumeLayout(false);
             PerformLayout();

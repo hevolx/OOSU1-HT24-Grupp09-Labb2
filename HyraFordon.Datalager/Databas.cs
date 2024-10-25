@@ -94,16 +94,6 @@ namespace HyraFordon.Datalager
         }
 
         /// <summary>
-        /// Hämtar en station baserat på det angivna stationnamnet.
-        /// </summary>
-        /// <param name="stationNamn"> Namnet på stationen som ska hämtas. </param>
-        /// <returns> En instans av Station om stationen finns; annars null </returns>
-        public Station HämtaStation(string stationNamn)
-        {
-            return stationer.Find(a => a.StationNamn == stationNamn);
-        }
-
-        /// <summary>
         /// Hämtar en lista över alla stationer i databasen.
         /// </summary>
         /// <returns> En lista av Station-objekt som representerar alla stationer. </returns>

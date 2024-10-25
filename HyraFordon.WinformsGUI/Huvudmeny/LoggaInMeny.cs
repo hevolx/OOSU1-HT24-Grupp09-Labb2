@@ -2,13 +2,13 @@
 
 namespace HyraFordon.WinformsGUI
 {
-    public partial class loggaInMenyForm : Form
+    public partial class LoggaInMeny : Form
     {
-        private MenyKontext kontext;
-        public loggaInMenyForm(MenyKontext kontext)
+        private MenyKontext menyKontext;
+        public LoggaInMeny(MenyKontext menyKontext)
         {
             InitializeComponent();
-            this.kontext = kontext;
+            this.menyKontext = menyKontext;
         }
 
         private void loggaInButton_Click(object sender, EventArgs e)
@@ -23,17 +23,17 @@ namespace HyraFordon.WinformsGUI
             }
             #endregion
 
-            kontext.session = kontext.användareKontroller.LoggaIn(mejlAdress, lösenOrd);
-            if (kontext.session != null)
+            menyKontext.session = menyKontext.användareKontroller.LoggaIn(mejlAdress, lösenOrd);
+            if (menyKontext.session != null)
             {
-                if (kontext.session.användare.AccessNivå == "Administratör")
+                if (menyKontext.session.Användare.AccessNivå == "Administratör")
                 {
-                    huvudMenyAdminForm adminMeny = new huvudMenyAdminForm(kontext);
+                    HuvudMenyAdmin adminMeny = new HuvudMenyAdmin(menyKontext);
                     adminMeny.Show();
                 }
-                else if (kontext.session.användare.AccessNivå == "Kund")
+                else if (menyKontext.session.Användare.AccessNivå == "Kund")
                 {
-                    huvudMenyKundForm kundMeny = new huvudMenyKundForm(kontext);
+                    HuvudMenyKund kundMeny = new HuvudMenyKund(menyKontext);
                     kundMeny.Show();
                 }
             }

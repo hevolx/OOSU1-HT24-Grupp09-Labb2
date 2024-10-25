@@ -2,18 +2,18 @@
 
 namespace HyraFordon.WinformsGUI
 {
-    public partial class huvudMenyAdminForm : Form
+    public partial class HuvudMenyAdmin : Form
     {
-        private MenyKontext kontext;
-        public huvudMenyAdminForm(MenyKontext kontext)
+        private MenyKontext menyKontext;
+        public HuvudMenyAdmin(MenyKontext menyKontext)
         {
             InitializeComponent();
-            this.kontext = kontext;
+            this.menyKontext = menyKontext;
             UppdateraListbox();
         }
         private void läggaTillFordonButton_Click(object sender, EventArgs e)
         {
-            SkapaFordon skapaFordonForm = new SkapaFordon(kontext);
+            SkapaFordon skapaFordonForm = new SkapaFordon(menyKontext);
             skapaFordonForm.ShowDialog(); // Öppna i en dialogruta
             UppdateraListbox();
         }
@@ -25,7 +25,7 @@ namespace HyraFordon.WinformsGUI
             if (valtFordon != null)
             {
                 // Ta bort fordonet via kontrollern
-                kontext.fordonKontroller.TaBortFordon(valtFordon.FordonID);
+                menyKontext.fordonKontroller.TaBortFordon(valtFordon.FordonID);
 
                 // Uppdatera listbox eller andra GUI-element
                 UppdateraListbox();
@@ -38,7 +38,7 @@ namespace HyraFordon.WinformsGUI
 
             if (valtFordon != null)
             {
-                UppdateraFordon uppdateraFordonForm = new UppdateraFordon(valtFordon, kontext); // Skicka valt fordon till UppdateraFordon
+                UppdateraFordon uppdateraFordonForm = new UppdateraFordon(valtFordon, menyKontext); // Skicka valt fordon till UppdateraFordon
                 uppdateraFordonForm.ShowDialog(); // Använd ShowDialog för att öppna som modal dialog
                 UppdateraListbox();
             }
@@ -51,7 +51,7 @@ namespace HyraFordon.WinformsGUI
         private void UppdateraListbox()
         {
             fordonListBox.DataSource = null; // Töm listboxen först
-            List<Fordon> fordonsLista = kontext.fordonKontroller.HämtaFordon(); // Hämta uppdaterad lista
+            List<Fordon> fordonsLista = menyKontext.fordonKontroller.HämtaFordon(); // Hämta uppdaterad lista
             fordonListBox.DataSource = fordonsLista; // Sätt den nya listan som datakälla
             fordonListBox.DisplayMember = ""; // Använd ToString() istället för att specificera en egenskap
                                               //fordonListBox.ValueMember = "fordonId"; // Sätt ValueMember till fordonets ID

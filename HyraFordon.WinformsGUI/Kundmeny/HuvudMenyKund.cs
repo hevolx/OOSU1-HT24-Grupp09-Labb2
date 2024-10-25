@@ -2,17 +2,17 @@
 
 namespace HyraFordon.WinformsGUI
 {
-    public partial class huvudMenyKundForm : Form
+    public partial class HuvudMenyKund : Form
     {
-        private MenyKontext kontext;
+        private MenyKontext menyKontext;
         private string historikText;
         private string personUppgifterText;
         public Användare inloggadAnvändare;
-        public huvudMenyKundForm(MenyKontext kontext)
+        public HuvudMenyKund(MenyKontext menyKontext)
         {
-            this.kontext = kontext;
+            this.menyKontext = menyKontext;
 
-            inloggadAnvändare = kontext.session.användare;
+            inloggadAnvändare = menyKontext.session.Användare;
 
             personUppgifterText = $"Mejladress: {inloggadAnvändare.MejlAdress}\nNamn: {inloggadAnvändare.FörNamn} {inloggadAnvändare.EfterNamn}\nAccess: {inloggadAnvändare.AccessNivå}";
             InitializeComponent();
@@ -34,7 +34,7 @@ namespace HyraFordon.WinformsGUI
 
         private void hyraFordonButton_Click(object sender, EventArgs e)
         {
-            StationMeny StationMeny = new StationMeny(kontext);
+            StationMeny StationMeny = new StationMeny(menyKontext);
             StationMeny.Show();
         }
 

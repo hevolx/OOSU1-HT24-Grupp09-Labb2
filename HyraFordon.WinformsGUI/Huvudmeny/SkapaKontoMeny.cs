@@ -2,14 +2,14 @@
 
 namespace HyraFordon.WinformsGUI
 {
-    public partial class skapaKontoMenyForm : Form
+    public partial class SkapaKontoMeny : Form
     {
-        private MenyKontext kontext;
+        private MenyKontext menyKontext;
         private string accessNivå { get; set; }
-        public skapaKontoMenyForm(MenyKontext kontext)
+        public SkapaKontoMeny(MenyKontext menyKontext)
         {
             InitializeComponent();
-            this.kontext = kontext;
+            this.menyKontext = menyKontext;
         }
         private void registreraButton_Click(object sender, EventArgs e)
         {
@@ -36,7 +36,7 @@ namespace HyraFordon.WinformsGUI
             }
 
             #region "Kontrollera om mejladressen redan finns"
-            Användare existerandeAnvändare = kontext.användareKontroller.HämtaAnvändare(mejlAdress);
+            Användare existerandeAnvändare = menyKontext.användareKontroller.HämtaAnvändare(mejlAdress);
             if (existerandeAnvändare != null)
             {
                 MessageBox.Show($"Mejladress: {mejlAdress} finns redan. Vänligen ange en annan mejladress.", "Försök igen");
@@ -48,13 +48,13 @@ namespace HyraFordon.WinformsGUI
             {
                 case "Kund":
                     {
-                        kontext.användareKontroller.SkapaKund(mejlAdress, lösenOrd, förNamn, efterNamn, accessNivå);
+                        menyKontext.användareKontroller.SkapaKund(mejlAdress, lösenOrd, förNamn, efterNamn, accessNivå);
                         MessageBox.Show($"Du kan nu logga in med: {mejlAdress}", "Skapat konto");
                         break;
                     }
                 case "Administratör":
                     {
-                        kontext.användareKontroller.SkapaAdministratör(mejlAdress, lösenOrd, förNamn, efterNamn, accessNivå);
+                        menyKontext.användareKontroller.SkapaAdministratör(mejlAdress, lösenOrd, förNamn, efterNamn, accessNivå);
                         MessageBox.Show($"Du kan nu logga in med: {mejlAdress}", "Skapat konto");
                         break;
                     }

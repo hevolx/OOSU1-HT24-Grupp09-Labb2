@@ -1,6 +1,6 @@
 ﻿namespace HyraFordon.WinformsGUI
 {
-    partial class skapaKontoMenyForm
+    partial class SkapaKontoMeny
     {
         /// <summary>
         /// Required designer variable.
@@ -87,7 +87,7 @@
             förNamnText.Size = new Size(180, 35);
             förNamnText.TabIndex = 2;
             // 
-            // skapaKontoMenyForm
+            // SkapaKontoMeny
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -99,7 +99,7 @@
             Controls.Add(mejlAdressText);
             Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Margin = new Padding(4);
-            Name = "skapaKontoMenyForm";
+            Name = "SkapaKontoMeny";
             Text = "Skapa konto";
             ResumeLayout(false);
             PerformLayout();
