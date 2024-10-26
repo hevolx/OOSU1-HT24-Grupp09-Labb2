@@ -38,8 +38,8 @@ namespace HyraFordon.Datalager
             #region "Användare"
             användare = new List<Användare>()
             {
-                new Användare("1", "admin", "Test", "Testssonn", "Administratör"),
-                new Användare("2", "2", "Ronald", "Ronaldo", "Kund")
+                new Användare("erik@gmail.com", "admin", "Erik", "Svensson", "Administratör"),
+                new Användare("johan@gmail.com", "banan123", "Johan", "Björnstad", "Kund")
             };
             #endregion
 
