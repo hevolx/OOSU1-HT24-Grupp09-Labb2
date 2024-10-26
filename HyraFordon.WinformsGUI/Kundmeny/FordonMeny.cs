@@ -75,11 +75,7 @@ namespace HyraFordon.WinformsGUI
             
             aktuellHyrning.AvslutaHyra();
             MessageBox.Show($"Hyra avslutad! Kostnad: {aktuellHyrning.Kostnad} kr");
-
-            menyKontext.session.Användare.LäggTillHyresHistorik(aktuellHyrning);
-
-            MessageBox.Show($"Hyra avslutad! Kostnad: {aktuellHyrning.Kostnad} kr");           
-            menyKontext.session.Användare.LäggTillHyresHistorik(aktuellHyrning);           
+            menyKontext.session.Användare.LäggTillHyresHistorik(aktuellHyrning);       
             aktuellHyrning = null;
         }
         #endregion
