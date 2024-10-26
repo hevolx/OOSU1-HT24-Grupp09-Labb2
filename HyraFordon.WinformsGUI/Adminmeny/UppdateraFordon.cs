@@ -5,11 +5,11 @@ namespace HyraFordon.WinformsGUI
     public partial class UppdateraFordon : Form
     {
         private Fordon fordon;
-        private MenyKontext kontext;
-        public UppdateraFordon(Fordon fordon, MenyKontext kontext)
+        private MenyKontext menyKontext;
+        public UppdateraFordon(Fordon fordon, MenyKontext menyKontext)
         {
             this.fordon = fordon;
-            this.kontext = kontext;
+            this.menyKontext = menyKontext;
             InitializeComponent();
 
             HämtaStationComboBox();
@@ -21,17 +21,17 @@ namespace HyraFordon.WinformsGUI
         {
             // Logik för att hämta stationer
             // Exempel: return stationKontroller.HämtaStationer();
-            return kontext.stationKontroller.HämtaStationer();
+            return menyKontext.stationKontroller.HämtaStationer();
         }
         private void HämtaTypComboBox()
         {
             // Hämta fordonstyper och lägg till i typComboBox
-            typComboBox.DataSource = kontext.fordonKontroller.HämtaFordonTyp();
+            typComboBox.DataSource = menyKontext.fordonKontroller.HämtaFordonTyp();
         }
         private void HämtaStatusComboBox()
         {
             // Hämta statusar och lägg till i statusComboBox
-            statusComboBox.DataSource = kontext.fordonKontroller.HämtaFordonStatus();
+            statusComboBox.DataSource = menyKontext.fordonKontroller.HämtaFordonStatus();
         }
         private void HämtaBatteriTextBox()
         {

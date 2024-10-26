@@ -7,8 +7,8 @@ namespace HyraFordon.WinformsGUI
         private MenyKontext menyKontext;
         public HuvudMenyAdmin(MenyKontext menyKontext)
         {
-            InitializeComponent();
             this.menyKontext = menyKontext;
+            InitializeComponent();
             UppdateraListbox();
         }
         private void läggaTillFordonButton_Click(object sender, EventArgs e)

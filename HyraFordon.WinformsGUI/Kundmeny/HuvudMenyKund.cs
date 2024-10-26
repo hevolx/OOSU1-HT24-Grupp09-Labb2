@@ -11,9 +11,7 @@ namespace HyraFordon.WinformsGUI
         public HuvudMenyKund(MenyKontext menyKontext)
         {
             this.menyKontext = menyKontext;
-
-            inloggadAnvändare = menyKontext.session.Användare;
-
+            inloggadAnvändare = menyKontext.session.användare;
             personUppgifterText = $"Mejladress: {inloggadAnvändare.MejlAdress}\nNamn: {inloggadAnvändare.FörNamn} {inloggadAnvändare.EfterNamn}\nAccess: {inloggadAnvändare.AccessNivå}";
             InitializeComponent();
         }

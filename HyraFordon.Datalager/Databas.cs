@@ -67,16 +67,14 @@ namespace HyraFordon.Datalager
 
         #region "Uppdatera fordon"
         /// <summary>
-        /// Uppdaterar antalet fordon vid varje station.
+        /// Uppdatera antalet fordon vid varje station och uppdatera fordon baserat på aktuell status och tillgänglighet.
         /// </summary>
         public void UppdateraAntalFordonVidStation()
         {
             foreach (var station in stationer)
             {
-                // Räknar antal fordon vid varje station
                 station.AntalFordon = fordon.Count(f => f.TillhörStation == station);
 
-                // Räkna antalet tillgängliga fordon som tillhör den specifika stationen
                 station.AntalTillgängligaFordon = fordon.Count(f => f.TillhörStation == station && f.Status == "Tillgänglig");
             }
         }
@@ -87,7 +85,7 @@ namespace HyraFordon.Datalager
         /// Metod för att hämta användare baserat på mejladress. Mejladress fungerar som en unik identifierare
         /// </summary>
         /// <param name="mejlAdress"></param>
-        /// <returns>Returnerar en instans av användaren om den angivna e-postadressen finns; annars null</returns>
+        /// <returns>Returnerar en instans av användaren om den angivna mejladressen finns; annars null</returns>
         public Användare HämtaAnvändare(string mejlAdress)
         {
             return användare.Find(a => a.MejlAdress == mejlAdress);
@@ -102,7 +100,7 @@ namespace HyraFordon.Datalager
             return new List<Station>(stationer);
         }
         /// <summary>
-        /// Hämtar en lista över fordon som är placerade vid en specifik station.
+        /// Hämtar en lista över fordon som är placerade vid den angivna stationen.
         /// </summary>
         /// <param name="stationNamn">Namnet på stationen för vilken fordonen ska hämtas.</param>
         /// <returns>En lista med fordon som tillhör den angivna stationen. 
@@ -119,7 +117,7 @@ namespace HyraFordon.Datalager
         }
         #endregion
 
-        #region "Skapa användare"
+        #region "Skapa användare (kund eller administratör)"
         /// <summary>
         /// Skapar en ny kund med angivna uppgifter och lägger till den i databasen.
         /// </summary>
@@ -132,6 +130,10 @@ namespace HyraFordon.Datalager
             return kund;
         }
 
+        /// <summary>
+        /// Skapar en ny administratör med angivna uppgifter och lägger till den i databasen.
+        /// </summary>
+        /// <returns>Den skapade administratörinstansen.</returns>
         public Användare SkapaAdministratör(string mejlAdress, string lösenOrd, string förNamn, string efterNamn, string accessNivå)
         {
 

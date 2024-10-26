@@ -3,9 +3,10 @@
     public partial class LoggaInMeny : Form
     {
         private MenyKontext menyKontext;
-        public LoggaInMeny()
+        public LoggaInMeny(MenyKontext menyKontext)
         {
             InitializeComponent();
+            this.menyKontext = menyKontext;
         }
 
         private void loggaInButton_Click(object sender, EventArgs e)
@@ -23,12 +24,12 @@
             menyKontext.session = menyKontext.användareKontroller.LoggaIn(mejlAdress, lösenOrd);
             if (menyKontext.session != null)
             {
-                if (menyKontext.session.Användare.AccessNivå == "Administratör")
+                if (menyKontext.session.användare.AccessNivå == "Administratör")
                 {
                     HuvudMenyAdmin adminMeny = new HuvudMenyAdmin(menyKontext);
                     adminMeny.Show();
                 }
-                else if (menyKontext.session.Användare.AccessNivå == "Kund")
+                else if (menyKontext.session.användare.AccessNivå == "Kund")
                 {
                     HuvudMenyKund kundMeny = new HuvudMenyKund(menyKontext);
                     kundMeny.Show();

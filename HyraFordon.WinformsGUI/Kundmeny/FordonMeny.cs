@@ -61,7 +61,7 @@ namespace HyraFordon.WinformsGUI
             MessageBox.Show($"Hyra avslutad! Kostnad: {aktuellHyrning.Kostnad} kr");
 
             // Uppdatera fordonets status och lägg till i användarens hyreshistorik
-            menyKontext.session.Användare.LäggTillHyresHistorik(aktuellHyrning);
+            menyKontext.session.användare.LäggTillHyresHistorik(aktuellHyrning);
 
             // Nollställ hyrningen efter att den avslutats
             aktuellHyrning = null;

@@ -4,7 +4,7 @@ namespace HyraFordon.WinformsGUI
 {
     public partial class StationMeny : Form
     {
-        private MenyKontext menyKontext { get; set; }
+        private MenyKontext menyKontext;
         public StationMeny(MenyKontext menyKontext)
         {
             this.menyKontext = menyKontext;

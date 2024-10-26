@@ -5,8 +5,10 @@ namespace HyraFordon.Affärslager
 {
     public class FordonKontroller
     {
+        // Egenskap
         private FordonRepository fordonRepository = null;
-
+        
+        // Konstruktor
         public FordonKontroller()
         {
             fordonRepository = new FordonRepository();
@@ -15,6 +17,12 @@ namespace HyraFordon.Affärslager
         {
             return fordonRepository.HämtaFordon();
         }
+        
+        #region "Hämta fordonets typ & status"
+        /// <summary>
+        /// Hämtar en lista över fordonstyper.
+        /// </summary>
+        /// <returns>En lista av strängar som representerar typer av fordon</returns>
         public List<string> HämtaFordonTyp()
         {
             return new List<string> { "Elspark", "Elscooter" };
@@ -23,6 +31,8 @@ namespace HyraFordon.Affärslager
         {
             return new List<string> { "Tillgänglig", "Laddning", "Trasig" };
         }
+        #endregion
+        
         public void TaBortFordon(int fordonID)
         {
             fordonRepository.TaBortFordon(fordonID);

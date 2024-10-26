@@ -2,15 +2,15 @@
 {
     public class Session
     {
-        private Användare användare { get; set; }
+        public Användare användare { get; set; }
         public Session(Användare användare)
         {
             this.användare = användare;
         }
-        public Användare Användare
-        {
-            get { return användare; }
-            set { användare = value; }
-        }
+        //public Användare Användare
+        //{
+        //    get { return användare; }
+        //    set { användare = value; }
+        //}
     }
 }

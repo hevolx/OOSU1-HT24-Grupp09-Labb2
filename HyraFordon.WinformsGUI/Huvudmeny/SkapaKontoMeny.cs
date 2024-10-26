@@ -5,9 +5,10 @@ namespace HyraFordon.WinformsGUI
     public partial class SkapaKontoMeny : Form
     {
         private MenyKontext menyKontext;
-        private string accessNivå { get; set; }
-        public SkapaKontoMeny()
+        private string accessNivå;
+        public SkapaKontoMeny(MenyKontext menyKontext)
         {
+            this.menyKontext = menyKontext;
             InitializeComponent();
         }
         private void registreraButton_Click(object sender, EventArgs e)
