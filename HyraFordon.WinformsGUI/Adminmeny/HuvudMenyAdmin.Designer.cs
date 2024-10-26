@@ -1,6 +1,6 @@
 ﻿namespace HyraFordon.WinformsGUI
 {
-    partial class huvudMenyAdminForm
+    partial class HuvudMenyAdmin
     {
         /// <summary>
         /// Required designer variable.
@@ -131,7 +131,7 @@
             adminLabel.Text = "admin";
             adminLabel.TextAlign = ContentAlignment.TopRight;
             // 
-            // huvudMenyAdminForm
+            // HuvudMenyAdmin
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -145,7 +145,7 @@
             Controls.Add(läggaTillFordonButton);
             Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Margin = new Padding(4);
-            Name = "huvudMenyAdminForm";
+            Name = "HuvudMenyAdmin";
             Text = "Huvudmeny (Admin)";
             adminStatusStrip.ResumeLayout(false);
             adminStatusStrip.PerformLayout();

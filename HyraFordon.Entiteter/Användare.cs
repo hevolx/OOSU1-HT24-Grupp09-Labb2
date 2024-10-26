@@ -20,16 +20,12 @@
             this.accessNivå = accessNivå;
             hyresHistorik = new List<Hyrning>();
         }
-        #region "Full property"       
+        #region "Full properties"       
         public string MejlAdress
         {
             get { return mejlAdress; }
             set { mejlAdress = value; }
         }
-        //public string LösenOrd
-        //{
-        //    get { return lösenOrd; }
-        //}
         public string FörNamn
         {
             get { return förNamn; }
@@ -53,13 +49,23 @@
         #endregion
 
         #region "Metoder"
+        /// <summary>
+        /// Verifierar om det angivna lösenordet matchar det lagrade lösenordet.
+        /// </summary>
+        /// <param name="inmatatLösenord">Det lösenord som ska verifieras mot det lagrade lösenordet.</param>
+        /// <returns>Returerar true om lösenorden matchar, annars false.</returns>
         public bool VerifieraLösenord(string inmatatLösenord)
         {
             return lösenOrd == inmatatLösenord;
         }
+
+        /// <summary>
+        /// Lägger till en ny hyrning i hyreshistoriken.
+        /// </summary>
+        /// <param name="hyrning">Instansen av hyresobjektet som ska läggas till i historiken.</param>
         public void LäggTillHyresHistorik(Hyrning hyrning)
         {
-            HyresHistorik.Add(hyrning); // Lägg till hyrningen i listan
+            HyresHistorik.Add(hyrning);
         }
         #endregion
     }

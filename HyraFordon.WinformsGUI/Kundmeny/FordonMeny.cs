@@ -4,9 +4,12 @@ namespace HyraFordon.WinformsGUI
 {
     public partial class FordonMeny : Form
     {
+        // Egenskaper
         private MenyKontext menyKontext;
-        private Station station { get; set; }
-        private Hyrning aktuellHyrning { get; set; }
+        private Station station;
+        private Hyrning aktuellHyrning;
+
+        // Konstruktor
         public FordonMeny(Station station, MenyKontext menyKontext)
         {
             this.station = station;
@@ -14,17 +17,26 @@ namespace HyraFordon.WinformsGUI
             InitializeComponent();
             VisaFordonsLista();
         }
+
+        /// <summary>
+        /// Visar listan över fordon som är placerade på en specifik station 
+        /// i listBoxFordon-kontrollen.
+        /// </summary>
         private void VisaFordonsLista()
         {
-            listBoxFordon.Items.Clear(); // Rensa listan först
+            listBoxFordon.Items.Clear();  
             List<Fordon> fordonLista = menyKontext.stationKontroller.HämtaFordonPlaceradStation(station.StationNamn);
             foreach (Fordon fordon in fordonLista)
             {
-                listBoxFordon.Items.Add(fordon); // Lägger till fordon-objektet
+                listBoxFordon.Items.Add(fordon); 
             }
         }
         #region "Button hyr fordon"
-        private void btnHyr_Click(object sender, EventArgs e)
+        /// <summary>
+        /// Hanterar klickhändelsen för knappen hyrButton. 
+        /// Startar en hyra för det valda fordonet om det är tillgängligt.
+        /// </summary>
+        private void hyrButton_Click(object sender, EventArgs e)
         {
             if (listBoxFordon.SelectedItem != null)
             {
@@ -49,21 +61,21 @@ namespace HyraFordon.WinformsGUI
         #endregion
 
         #region "Button Avsluta hyrning"
-        private void btnAvslutaHyrning_Click(object sender, EventArgs e)
+        /// <summary>
+        /// Hanterar klickhändelsen för knappen avslutaHyrningButton. 
+        /// Avslutar den pågående hyran om en aktiv hyra finns.
+        /// </summary>
+        private void avslutaHyrningButton_Click(object sender, EventArgs e)
         {
             if (aktuellHyrning == null)
             {
                 MessageBox.Show("Ingen aktiv hyra att avsluta.", "Fel");
                 return;
             }
-            // Om aktuell hyrning finns, avsluta hyran
+            
             aktuellHyrning.AvslutaHyra();
             MessageBox.Show($"Hyra avslutad! Kostnad: {aktuellHyrning.Kostnad} kr");
-
-            // Uppdatera fordonets status och lägg till i användarens hyreshistorik
-            menyKontext.session.användare.LäggTillHyresHistorik(aktuellHyrning);
-
-            // Nollställ hyrningen efter att den avslutats
+            menyKontext.session.Användare.LäggTillHyresHistorik(aktuellHyrning);       
             aktuellHyrning = null;
         }
         #endregion

@@ -5,77 +5,79 @@ namespace HyraFordon.WinformsGUI
 {
     public partial class SkapaFordon : Form
     {
-        private Fordon fordon;
-        private MenyKontext kontext;
-        public SkapaFordon(MenyKontext kontext)
+        // Egenskap
+        private MenyKontext menyKontext;
+        
+        // Konstruktor
+        public SkapaFordon(MenyKontext menyKontext)
         {
-            this.kontext = kontext;
+            this.menyKontext = menyKontext;
             InitializeComponent();
-            FyllIStationComboBox();
-            FyllIStatusComboBox();
-            FyllITypComboBox();
-
+            HämtaTypComboBox();
+            HämtaStatusComboBox();
+            HämtaStationComboBox();
         }
+
+        /// <summary>
+        /// Hämtar en lista över stationer via databasen.
+        /// Denna metod fungerar som ett gränssnitt mellan den aktuella klassen och stationkontrollern.
+        /// </summary>
         public List<Station> HämtaStationer()
         {
-            // Logik för att hämta stationer
-            // Exempel: return stationKontroller.HämtaStationer();
-            return kontext.stationKontroller.HämtaStationer();
-        }
-        private void FyllITypComboBox()
-        {
-            // Hämta fordonstyper och lägg till i typComboBox
-            typComboBox.DataSource = kontext.fordonKontroller.HämtaFordonTyp();
+            return menyKontext.stationKontroller.HämtaStationer();
         }
 
-        private void FyllIStatusComboBox()
+        /// <summary>
+        /// Hämta fordonstyper från fordonKontroller och lägger det i typComboBox
+        /// </summary>
+        private void HämtaTypComboBox()
         {
-            // Hämta statusar och lägg till i statusComboBox
-            statusComboBox.DataSource = kontext.fordonKontroller.HämtaFordonStatus();
+            typComboBox.DataSource = menyKontext.fordonKontroller.HämtaFordonTyp();
         }
-        private void FyllIStationComboBox()
+
+        /// <summary>
+        /// Hämta fordonsstatusar från fordonKontroller och lägger det i statusComboBox
+        /// </summary>
+        private void HämtaStatusComboBox()
         {
-            // Hämta stationer och sätt DataSource för stationComboBox
+            statusComboBox.DataSource = menyKontext.fordonKontroller.HämtaFordonStatus();
+        }
+
+        /// <summary>
+        /// Hämtar en lista över stationer och ställer in den som datakälla för stationComboBox.
+        /// Denna metod sätter också vilket fält som ska visas och vilket som ska användas som värde.
+        /// </summary>
+        private void HämtaStationComboBox()
+        {
             stationComboBox.DataSource = HämtaStationer();
-            stationComboBox.DisplayMember = "stationNamn"; // Anta att Station har en egenskap som heter stationNamn
-            stationComboBox.ValueMember = "stationNamn"; // Om du har en ID-egenskap, ställ in ValueMember
+            stationComboBox.DisplayMember = "stationNamn";
+            stationComboBox.ValueMember = "stationNamn";
         }
+
+        /// <summary>
+        /// Klickhändelsen för att lägga till ett nytt fordon.
+        /// Samlar in information från användarens inmatning och validerar batterinivån innan ett nytt fordon läggs till.
+        /// </summary>
         private void läggTillFordonButton_Click(object sender, EventArgs e)
         {
             string typ = typComboBox.SelectedItem.ToString();
             string status = statusComboBox.SelectedItem.ToString();
-            string stationNamn = stationComboBox.SelectedItem.ToString();
+            Station tillhörStation = stationComboBox.SelectedItem as Station;
             int batterinivå;
             bool ärBatterinivåGiltig = int.TryParse(batteriNivåTextBox.Text, out batterinivå);
 
             if (!ärBatterinivåGiltig || batterinivå < 0 || batterinivå > 100)
             {
-                // Om det inte är giltigt, visa ett meddelande
                 MessageBox.Show("Skriv in en batterinivå som är mellan 0 och 100.", "Försök igen");
                 return;
             }
-            
-            // Hämta station objektet
-            Station tillhörStation = kontext.stationKontroller.HämtaStation(stationNamn);
 
-            // Skapa nytt fordon
             Fordon nyttFordon = new Fordon(0, typ, batterinivå, status, tillhörStation);
 
-            // Lägg till fordonet via kontroller
             FordonKontroller fordonKontroller = new FordonKontroller();
             fordonKontroller.LäggTillFordon(nyttFordon);
 
-            // Bekräfta skapande av fordon
             MessageBox.Show($"Fordon har skapats: {nyttFordon.ToString()}");
-        }
-        private string KontrolleraInmatning(object inmatning, string fältNamn)
-        {
-            while (inmatning == null)
-            {
-                MessageBox.Show($"Vänligen välj en {fältNamn} för fordonet.", "Försök igen");
-                return null;
-            }
-            return inmatning.ToString();
         }
     }
 }

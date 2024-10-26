@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Remove="Kund.cs~RF8a3b15.TMP" />
+  </ItemGroup>
+
 </Project>

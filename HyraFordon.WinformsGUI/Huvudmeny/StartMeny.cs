@@ -1,23 +1,34 @@
 ﻿namespace HyraFordon.WinformsGUI
 {
-    public partial class startMenyForm : Form
+    public partial class StartMeny : Form
     {
-        private MenyKontext menyKontext { get; set; }
-        public startMenyForm()
+        // Egenskap
+        private MenyKontext menyKontext;
+      
+        // Konstruktor
+        public StartMeny()
         {
-            InitializeComponent();
             menyKontext = new MenyKontext();
+            InitializeComponent();
         }
 
+        /// <summary>
+        /// Klickhändelse för logga in-knappen.
+        /// Skapar en instans av logga in-menyn och visar den för användaren.
+        /// </summary>
         private void LoggaInButton_Click(object sender, EventArgs e)
         {
-            loggaInMenyForm loggaInSession = new loggaInMenyForm(menyKontext);
+            LoggaInMeny loggaInSession = new LoggaInMeny(menyKontext);
             loggaInSession.Show();
         }
 
+        /// <summary>
+        /// Klickhändelse för registrera-knappen.
+        /// Skapar en instans av skapa konto-menyn och visar den för användaren.
+        /// </summary>
         private void registreraKontoButton_Click(object sender, EventArgs e)
         {
-            skapaKontoMenyForm skapaKontoSession = new skapaKontoMenyForm(menyKontext);
+            SkapaKontoMeny skapaKontoSession = new SkapaKontoMeny(menyKontext);
             skapaKontoSession.Show();
         }
     }
