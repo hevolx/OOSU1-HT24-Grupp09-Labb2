@@ -4,10 +4,13 @@ namespace HyraFordon.WinformsGUI
 {
     public partial class HuvudMenyKund : Form
     {
+        //Egenskaper
         private MenyKontext menyKontext;
         private string historikText;
         private string personUppgifterText;
         public Användare inloggadAnvändare;
+
+        //Konstruktor
         public HuvudMenyKund(MenyKontext menyKontext)
         {
             this.menyKontext = menyKontext;
@@ -16,6 +19,10 @@ namespace HyraFordon.WinformsGUI
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Hanterar klickhändelsen för knappen visaPersonuppgifterButton. 
+        /// Visar användarens personuppgifter om de finns tillgängliga.
+        /// </summary>
         private void visaPersonuppgifterButton_Click(object sender, EventArgs e)
         {
 
@@ -30,12 +37,20 @@ namespace HyraFordon.WinformsGUI
             }
         }
 
+        /// <summary>
+        /// Hanterar klickhändelsen för knappen hyraFordonButton. 
+        /// Öppnar ett nytt fönster med som visar stationer.
+        /// </summary>
         private void hyraFordonButton_Click(object sender, EventArgs e)
         {
             StationMeny StationMeny = new StationMeny(menyKontext);
             StationMeny.Show();
         }
 
+        /// <summary>
+        /// Hanterar klickhändelsen för knappen visaHyreshistorikButton.
+        /// Visar hyreshistoriken för den inloggade användaren om splänge den inte är lika med 0.
+        /// </summary>
         private void visaHyreshistorikButton(object sender, EventArgs e)
         {
             if (inloggadAnvändare.HyresHistorik.Count == 0)
