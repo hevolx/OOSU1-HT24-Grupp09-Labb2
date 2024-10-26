@@ -16,7 +16,7 @@
             kostnad = 0; // Initieras till 0, uppdateras vid avslut
         }
 
-        #region "Property"
+        #region "Properties"
         public DateTime StartTid
         {
             get { return startTid; }
@@ -36,20 +36,34 @@
         #endregion
 
         #region "Metoder"
-        public void AvslutaHyra() // Ändrade parametern "Användare användare"
+        /// <summary>
+        /// Avslutar hyresperioden genom att sätta sluttid, beräkna kostnaden,
+        /// och uppdatera statusen för det hyrda fordonet.
+        /// </summary>
+        public void AvslutaHyra()
         {
             slutTid = DateTime.Now;
             BeräknaKostnad();
             UppdateraFordonStatus();
         }
+
+        /// <summary>
+        /// Beräknar kostnaden för hyran baserat på hyrestiden.
+        /// Kostnaden beräknas som antalet sekunder multiplicerat med 10.
+        /// </summary>
         private void BeräknaKostnad()
         {
-            double hyrestid = (slutTid - startTid).TotalSeconds; // Använd TotalSeconds istället för TotalMinutes
-            kostnad = (int)hyrestid * 10; // Exempel: 1 kr per sekund
+            double hyrestid = (slutTid - startTid).TotalSeconds;
+            kostnad = Convert.ToInt32(hyrestid);
+            kostnad *= 10;
         }
+
+        /// <summary>
+        /// Uppdaterar statusen för det hyrda fordonet till "Tillgänglig".
+        /// </summary>
         private void UppdateraFordonStatus()
         {
-            hyrtFordon.Status = "Tillgänglig"; // Uppdatera fordonets status efter avslutad hyra
+            hyrtFordon.Status = "Tillgänglig";
         }
         #endregion
     }

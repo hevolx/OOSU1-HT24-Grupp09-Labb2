@@ -4,13 +4,22 @@ namespace HyraFordon.WinformsGUI
 {
     public partial class SkapaKontoMeny : Form
     {
+        // Egenskaper
         private MenyKontext menyKontext;
         private string accessNivå;
+        
+        // Konstruktor
         public SkapaKontoMeny(MenyKontext menyKontext)
         {
             this.menyKontext = menyKontext;
             InitializeComponent();
         }
+
+        /// <summary>
+        /// Klickhändelse för registreringsknappen.
+        /// Validerar inmatning från användaren, kontrollerar om mejladressen redan finns,
+        /// och registrerar en ny användare (antingen som kund eller administratör) i systemet.
+        /// </summary>
         private void registreraButton_Click(object sender, EventArgs e)
         {
             #region "Valideringskontroll"
@@ -60,6 +69,14 @@ namespace HyraFordon.WinformsGUI
                     }
             }
         }
+
+        /// <summary>
+        /// Kontrollerar att inmatningen inte är tom eller innehåller mellanslag.
+        /// Visar ett felmeddelande om inmatningen är ogiltig och returnerar null.
+        /// </summary>
+        /// <param name="inmatning">Strängen som ska kontrolleras.</param>
+        /// <param name="fältNamn">Namnet på fältet som används i felmeddelandet.</param>
+        /// <returns>Den giltiga inmatningen om den inte är tom; annars null.</returns>
         private string KontrolleraInmatning(string inmatning, string fältNamn)
         {
             while (string.IsNullOrWhiteSpace(inmatning))

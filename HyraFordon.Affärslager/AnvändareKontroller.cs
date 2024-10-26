@@ -20,9 +20,7 @@ namespace HyraFordon.Affärslager
         /// </summary>
         /// <param name="mejlAdress">Mejladressen för den användare som ska loggas in.</param>
         /// <param name="lösenOrd">Lösenordet för att verifiera användaren.</param>
-        /// <returns>
-        /// En ny instans av Session om inloggningen lyckas; annars null
-        /// </returns>
+        /// <returns>En ny instans av Session om inloggningen lyckas; annars null</returns>
         public Session LoggaIn(string mejlAdress, string lösenOrd)
         {
             Användare användare = användareRepository.HämtaAnvändare(mejlAdress);
@@ -34,7 +32,7 @@ namespace HyraFordon.Affärslager
             return null;
         }
 
-        //// <summary>
+        /// <summary>
         /// Hämtar en användare baserat på mejladress, via användarerepository.
         /// </summary>
         public Användare HämtaAnvändare(string mejlAdress)

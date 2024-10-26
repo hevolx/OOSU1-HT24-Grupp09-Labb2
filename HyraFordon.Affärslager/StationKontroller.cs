@@ -17,9 +17,9 @@ namespace HyraFordon.Affärslager
             stationRepository = new StationRepository();
         }
         /// <summary>
-        /// Hämtar en lista över alla stationer från stationens repository.
+        /// Hämtar en lista över alla stationer genom stationenrepository.
         /// </summary>
-        /// <returns>En lista med stationer som finns i repositoryt.</returns>
+        /// <returns>En lista med stationer, hämtad från databasen.</returns>
         public List<Station> HämtaStationer()
         {
             return stationRepository.HämtaStationer();
@@ -34,6 +34,5 @@ namespace HyraFordon.Affärslager
         {
             return stationRepository.HämtaFordonPlaceradStation(stationNamn);
         }
-
     }
 }

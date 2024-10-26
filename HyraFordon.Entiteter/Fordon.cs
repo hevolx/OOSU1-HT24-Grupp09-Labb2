@@ -47,6 +47,10 @@
         }
         #endregion
 
+        /// <summary>
+        /// Inkluderar fordonets typ, ID, batterinivå, status och tillhörande station.
+        /// </summary>
+        /// <returns>En formaterad sträng med information om fordonet.</returns>
         public override string ToString()
         {
             return $"{typ} (ID: {fordonID}, Batterinivå: {batteriNivå}, Status: {status}, Station: {tillhörStation.StationNamn})";
