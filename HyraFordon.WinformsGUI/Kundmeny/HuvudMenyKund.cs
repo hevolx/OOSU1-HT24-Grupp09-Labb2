@@ -4,13 +4,13 @@ namespace HyraFordon.WinformsGUI
 {
     public partial class HuvudMenyKund : Form
     {
-        //Egenskaper
+        // Egenskaper
         private MenyKontext menyKontext;
         private string historikText;
         private string personUppgifterText;
         public Användare inloggadAnvändare;
 
-        //Konstruktor
+        // Konstruktor
         public HuvudMenyKund(MenyKontext menyKontext)
         {
             this.menyKontext = menyKontext;

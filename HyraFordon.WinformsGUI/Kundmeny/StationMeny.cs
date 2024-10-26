@@ -4,15 +4,17 @@ namespace HyraFordon.WinformsGUI
 {
     public partial class StationMeny : Form
     {
-        //Egenskap
+        // Egenskap
         private MenyKontext menyKontext;
-        //Konstruktor
+        
+        // Konstruktor
         public StationMeny(MenyKontext menyKontext)
         {
             this.menyKontext = menyKontext;
             InitializeComponent();
             VisaStationLista();
         }
+
         /// <summary>
         /// Visar listan över stationer i listBoxStation-kontrollen.
         /// </summary>
@@ -26,6 +28,7 @@ namespace HyraFordon.WinformsGUI
                 listBoxStation.Items.Add(station); 
             }
         }
+
         /// <summary>
         /// Hanterar klickhändelsen för knappen btnVisaFordon. 
         /// Visar en meny med fordon för den valda stationen.

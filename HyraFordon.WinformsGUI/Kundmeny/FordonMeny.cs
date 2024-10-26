@@ -4,12 +4,12 @@ namespace HyraFordon.WinformsGUI
 {
     public partial class FordonMeny : Form
     {
-        //Egenskaper
+        // Egenskaper
         private MenyKontext menyKontext;
         private Station station;
         private Hyrning aktuellHyrning;
 
-        //Konstruktor
+        // Konstruktor
         public FordonMeny(Station station, MenyKontext menyKontext)
         {
             this.station = station;
@@ -74,8 +74,12 @@ namespace HyraFordon.WinformsGUI
             }
             
             aktuellHyrning.AvslutaHyra();
+            MessageBox.Show($"Hyra avslutad! Kostnad: {aktuellHyrning.Kostnad} kr");
+
+            menyKontext.session.Användare.LäggTillHyresHistorik(aktuellHyrning);
+
             MessageBox.Show($"Hyra avslutad! Kostnad: {aktuellHyrning.Kostnad} kr");           
-            menyKontext.session.användare.LäggTillHyresHistorik(aktuellHyrning);           
+            menyKontext.session.Användare.LäggTillHyresHistorik(aktuellHyrning);           
             aktuellHyrning = null;
         }
         #endregion
