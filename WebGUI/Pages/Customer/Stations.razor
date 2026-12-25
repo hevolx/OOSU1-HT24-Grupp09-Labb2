@@ -1,0 +1,39 @@
+@page "/customer/stations"
+
+@* WinformsGUI/Customer/StationMenu *@
+@if (Ctx.IsLoggedInAs("Kund"))
+{
+    <Window Title="StationMeny" CloseHref="customer">
+        <ListBox Items="stations" @bind-SelectedItem="selectedStation" Style="@At(50, 60, 520, 214)" />
+        <span class="label heading" style="@At(593, 60)">- Välj station -</span>
+        <span class="label subheading" style="@At(617, 92)">att hyra ifrån</span>
+        <button class="btn" style="@At(593, 170, 180, 40)" @onclick="ShowVehicles">Välj station</button>
+    </Window>
+}
+
+@code {
+    private List<Station> stations = new();
+    private Station? selectedStation;
+
+    protected override void OnInitialized()
+    {
+        if (!Ctx.IsLoggedInAs("Kund"))
+        {
+            Nav.NavigateTo("login");
+            return;
+        }
+
+        Ctx.vehicleController.UpdateVehicleCountAtStations();
+        stations = Ctx.stationController.GetStations();
+    }
+
+    private void ShowVehicles()
+    {
+        if (selectedStation == null)
+        {
+            MessageBox.Show("Vänligen välj en station.");
+            return;
+        }
+        Nav.NavigateTo($"customer/station/{Uri.EscapeDataString(selectedStation.StationName)}");
+    }
+}

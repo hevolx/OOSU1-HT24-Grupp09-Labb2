@@ -1,0 +1,128 @@
+@page "/admin/vehicle/new"
+@page "/admin/vehicle/{Id:int}"
+
+@* WinformsGUI/Admin/CreateVehicle och UpdateVehicle *@
+@if (Ctx.IsLoggedInAs("Administratör"))
+{
+    <Window Title="@(IsNew ? "SkapaFordon" : "UppdateraFordon")" CloseHref="admin">
+        @if (!IsNew && vehicle == null)
+        {
+            <span class="label" style="@At(300, 200)">Fordonet finns inte.</span>
+        }
+        else
+        {
+            @* UpdateVehicle ligger 3 px till vänster och 14 px längre ned än CreateVehicle *@
+            int dx = IsNew ? 0 : -3;
+            int dy = IsNew ? 0 : 14;
+
+            <span class="label" style="@At(160 + dx, 150 + dy)">Välj typ: </span>
+            <select class="combobox" style="@At(232 + dx, 146 + dy, 224, 29)" @bind="type">
+                @foreach (string t in Ctx.vehicleController.GetVehicleType())
+                {
+                    <option value="@t">@t</option>
+                }
+            </select>
+
+            <span class="label" style="@At(137 + dx, 187 + dy)">Batterinivå: </span>
+            <input class="textbox" placeholder="Ange batterinivå (0-100)"
+                   style="@At(232 + dx, 183 + dy, 224, 29)" @bind="batteryLevelText" @bind:event="oninput" />
+
+            <span class="label" style="@At(141 + dx, 225 + dy)">Välj status: </span>
+            <select class="combobox" style="@At(232 + dx, 221 + dy, 224, 29)" @bind="status">
+                @foreach (string s in Ctx.vehicleController.GetVehicleStatus())
+                {
+                    <option value="@s">@s</option>
+                }
+            </select>
+
+            <span class="label" style="@At(135 + dx, 260 + dy)">Välj station: </span>
+            <select class="combobox" style="@At(232 + dx, 257 + dy, 224, 29)" @bind="stationName">
+                @foreach (Station s in stations)
+                {
+                    <option value="@s.StationName">@s.StationName</option>
+                }
+            </select>
+
+            @if (IsNew)
+            {
+                <button class="btn" style="@At(476, 197, 180, 40)" @onclick="Save">Lägg till fordon</button>
+            }
+            else
+            {
+                <button class="btn" style="@At(473, 211, 180, 40)" @onclick="Save">Uppdatera fordon</button>
+            }
+        }
+    </Window>
+}
+
+@code {
+    [Parameter] public int? Id { get; set; }
+
+    private bool IsNew => Id == null;
+
+    private List<Station> stations = new();
+    private Vehicle? vehicle;
+    private string type = "";
+    private string batteryLevelText = "";
+    private string status = "";
+    private string stationName = "";
+
+    protected override void OnParametersSet()
+    {
+        if (!Ctx.IsLoggedInAs("Administratör"))
+        {
+            Nav.NavigateTo("login");
+            return;
+        }
+
+        stations = Ctx.stationController.GetStations();
+
+        if (IsNew)
+        {
+            type = Ctx.vehicleController.GetVehicleType()[0];
+            status = Ctx.vehicleController.GetVehicleStatus()[0];
+            stationName = stations[0].StationName;
+            batteryLevelText = "";
+        }
+        else
+        {
+            vehicle = Ctx.vehicleController.GetVehicles().Find(v => v.VehicleId == Id);
+            if (vehicle != null)
+            {
+                type = vehicle.Type;
+                batteryLevelText = vehicle.BatteryLevel.ToString();
+                status = vehicle.Status;
+                stationName = vehicle.AssignedStation.StationName;
+            }
+        }
+    }
+
+    private void Save()
+    {
+        if (!int.TryParse(batteryLevelText, out int batteryLevel) || batteryLevel < 0 || batteryLevel > 100)
+        {
+            MessageBox.Show("Skriv in en batterinivå som är mellan 0 och 100.", "Försök igen");
+            return;
+        }
+
+        Station assignedStation = stations.First(s => s.StationName == stationName);
+
+        if (IsNew)
+        {
+            Vehicle newVehicle = new Vehicle(0, type, batteryLevel, status, assignedStation);
+            Ctx.vehicleController.AddVehicle(newVehicle);
+            MessageBox.Show($"Fordon har skapats: {newVehicle}");
+        }
+        else
+        {
+            vehicle!.Type = type;
+            vehicle.BatteryLevel = batteryLevel;
+            vehicle.Status = status;
+            vehicle.AssignedStation = assignedStation;
+            MessageBox.Show($"Fordon har uppdaterats: {vehicle}");
+        }
+
+        // Som ShowDialog i WinForms: tillbaka till huvudmenyn när formuläret är klart
+        Nav.NavigateTo("admin");
+    }
+}

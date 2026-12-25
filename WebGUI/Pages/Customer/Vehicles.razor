@@ -1,0 +1,67 @@
+@page "/customer/station/{StationName}"
+
+@* WinformsGUI/Customer/VehicleMenu *@
+@if (Ctx.IsLoggedInAs("Kund"))
+{
+    <Window Title="FordonMeny" CloseHref="customer/stations">
+        <span class="label heading" style="@At(320, 6)">- Välj fordon -</span>
+        <span class="label subheading" style="@At(364, 38)">att hyra</span>
+        <ListBox Items="vehicles" @bind-SelectedItem="selectedVehicle" Style="@At(50, 65, 680, 214)" />
+        <button class="btn" style="@At(198, 394, 179, 40)" @onclick="Rent">Hyr</button>
+        <button class="btn" style="@At(418, 394, 180, 40)" @onclick="EndRental">Avsluta hyrning</button>
+    </Window>
+}
+
+@code {
+    [Parameter] public string StationName { get; set; } = "";
+
+    private List<Vehicle> vehicles = new();
+    private Vehicle? selectedVehicle;
+
+    protected override void OnParametersSet()
+    {
+        if (!Ctx.IsLoggedInAs("Kund"))
+        {
+            Nav.NavigateTo("login");
+            return;
+        }
+        vehicles = Ctx.stationController.GetVehiclesAtStation(StationName);
+    }
+
+    private void Rent()
+    {
+        if (selectedVehicle == null)
+        {
+            MessageBox.Show("Vänligen välj ett fordon.", "Försök igen");
+            return;
+        }
+        if (Ctx.currentRental != null)
+        {
+            MessageBox.Show("Du har redan en aktiv hyra. Avsluta den först.", "Fel");
+            return;
+        }
+        if (selectedVehicle.Status != "Tillgänglig")
+        {
+            MessageBox.Show("Fordonet är inte tillgängligt.", "Fel");
+            return;
+        }
+
+        Ctx.currentRental = new Rental(selectedVehicle);
+        selectedVehicle.Status = "Upptagen";
+        MessageBox.Show("Hyran har börjat!");
+    }
+
+    private void EndRental()
+    {
+        if (Ctx.currentRental == null)
+        {
+            MessageBox.Show("Ingen aktiv hyra att avsluta.", "Fel");
+            return;
+        }
+
+        Ctx.currentRental.EndRental();
+        MessageBox.Show($"Hyra avslutad! Kostnad: {Ctx.currentRental.Cost} kr");
+        Ctx.session!.User.AddRentalHistory(Ctx.currentRental);
+        Ctx.currentRental = null;
+    }
+}

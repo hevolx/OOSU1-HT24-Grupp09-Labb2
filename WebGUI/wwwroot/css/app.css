@@ -1,0 +1,214 @@
+/* Efterliknar standardkontrollerna i Windows Forms (WinformsGUI) */
+
+html, body {
+    margin: 0;
+    background: #c8c8c8;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 16px; /* 12pt */
+    color: #000;
+}
+
+.desktop {
+    padding: 30px 10px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Fönster */
+.window {
+    border: 1px solid #707070;
+    background: #fff;
+    width: 784px;
+    flex-shrink: 0;
+}
+
+.titlebar {
+    height: 30px;
+    display: flex;
+    align-items: center;
+    background: #fff;
+    font-size: 12px;
+}
+
+.titlebar .title {
+    flex: 1;
+    padding-left: 8px;
+}
+
+.titlebar .close {
+    width: 46px;
+    height: 30px;
+    border: 0;
+    background: transparent;
+    font-size: 14px;
+    cursor: default;
+}
+
+.titlebar .close:hover {
+    background: #e81123;
+    color: #fff;
+}
+
+.client {
+    position: relative;
+    width: 784px;
+    height: 461px;
+    background: #f0f0f0;
+    overflow: hidden;
+}
+
+.client > *,
+.client > form > * {
+    position: absolute;
+    box-sizing: border-box;
+}
+
+/* Formulär påverkar inte layouten, så att fälten placeras som i designern */
+.client > form {
+    display: contents;
+}
+
+/* Kontroller */
+.label {
+    white-space: nowrap;
+}
+
+.label.heading {
+    font-size: 24px; /* 18pt fet */
+    font-weight: bold;
+}
+
+.label.subheading {
+    font-size: 19px; /* 14.25pt fet kursiv */
+    font-weight: bold;
+    font-style: italic;
+}
+
+button.btn {
+    font: inherit;
+    background: #e1e1e1;
+    border: 1px solid #adadad;
+    border-radius: 0;
+    padding: 0;
+    color: #000;
+}
+
+button.btn:hover {
+    background: #e5f1fb;
+    border-color: #0078d7;
+}
+
+button.btn:active {
+    background: #cce4f7;
+    border-color: #005499;
+}
+
+button.btn:focus-visible {
+    outline: 1px dotted #000;
+    outline-offset: -4px;
+}
+
+input.textbox, select.combobox {
+    font: inherit;
+    background: #fff;
+    border: 1px solid #7a7a7a;
+    border-radius: 0;
+    padding: 0 3px;
+    margin: 0;
+}
+
+input.textbox.large {
+    font-size: 21px; /* 16pt */
+}
+
+input.textbox:focus, select.combobox:focus {
+    outline: none;
+    border-color: #0078d7;
+}
+
+.listbox {
+    background: #fff;
+    border: 1px solid #828790;
+    overflow-y: auto;
+    user-select: none;
+}
+
+.listbox .item {
+    padding: 0 2px;
+    line-height: 21px;
+    white-space: nowrap;
+}
+
+.listbox .item.selected {
+    background: #0078d7;
+    color: #fff;
+}
+
+.statusstrip {
+    left: 0;
+    bottom: 0;
+    width: 784px;
+    height: 22px;
+    padding: 2px 8px;
+    font-size: 12px; /* 9pt */
+    white-space: nowrap;
+}
+
+/* MessageBox */
+.modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.messagebox {
+    border: 1px solid #707070;
+    background: #fff;
+    min-width: 260px;
+    max-width: 600px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, .35);
+}
+
+.messagebox .text {
+    padding: 22px 24px 26px;
+    font-size: 12px;
+    white-space: pre-line;
+}
+
+.messagebox .buttons {
+    background: #f0f0f0;
+    padding: 10px 12px;
+    text-align: right;
+}
+
+.messagebox .buttons .btn {
+    width: 88px;
+    height: 26px;
+    font-size: 12px;
+}
+
+/* Blazor */
+.loading {
+    padding: 30px;
+    text-align: center;
+}
+
+#blazor-error-ui {
+    background: lightyellow;
+    bottom: 0;
+    display: none;
+    left: 0;
+    padding: 6px 12px;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    position: absolute;
+    right: 12px;
+    top: 6px;
+}

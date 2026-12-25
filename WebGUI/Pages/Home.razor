@@ -1,0 +1,18 @@
+@page "/"
+
+@* WinformsGUI/Main/StartMenu *@
+<Window Title="Startmeny">
+    <span class="label heading" style="@At(306, 137)">- GreenWheels -</span>
+    <button class="btn" style="@At(310, 187, 180, 40)" @onclick='() => Nav.NavigateTo("login")'>Logga in</button>
+    <button class="btn" style="@At(310, 233, 180, 40)" @onclick='() => Nav.NavigateTo("create-account")'>Registrera konto</button>
+    <div class="statusstrip">
+        Testkonton – Admin: erik@gmail.com / admin &nbsp;|&nbsp; Kund: johan@gmail.com / banan123 &nbsp;|&nbsp; Data nollställs vid omladdning
+    </div>
+</Window>
+
+@code {
+    protected override void OnInitialized()
+    {
+        Ctx.Logout();
+    }
+}

@@ -1,0 +1,21 @@
+@typeparam TItem
+
+<div class="listbox" style="@Style">
+    @foreach (TItem item in Items)
+    {
+        <div class="item @(Equals(item, SelectedItem) ? "selected" : "")" @onclick="() => Select(item)">@item?.ToString()</div>
+    }
+</div>
+
+@code {
+    [Parameter] public IEnumerable<TItem> Items { get; set; } = Array.Empty<TItem>();
+    [Parameter] public TItem? SelectedItem { get; set; }
+    [Parameter] public EventCallback<TItem?> SelectedItemChanged { get; set; }
+    [Parameter] public string Style { get; set; } = "";
+
+    private Task Select(TItem item)
+    {
+        SelectedItem = item;
+        return SelectedItemChanged.InvokeAsync(item);
+    }
+}

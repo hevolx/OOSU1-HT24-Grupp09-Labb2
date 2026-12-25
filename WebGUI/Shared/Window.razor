@@ -1,0 +1,31 @@
+<PageTitle>@Title</PageTitle>
+
+<div class="window">
+    <div class="titlebar">
+        <span class="title">@Title</span>
+        <button class="close" title="Stäng" @onclick="Close">✕</button>
+    </div>
+    <div class="client">
+        @ChildContent
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Title { get; set; } = "";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Vart stängknappen leder. Utelämnas den gör knappen ingenting.</summary>
+    [Parameter] public string? CloseHref { get; set; }
+
+    /// <summary>Körs när fönstret stängs, före navigeringen.</summary>
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private async Task Close()
+    {
+        await OnClose.InvokeAsync();
+        if (CloseHref != null)
+        {
+            Nav.NavigateTo(CloseHref);
+        }
+    }
+}
