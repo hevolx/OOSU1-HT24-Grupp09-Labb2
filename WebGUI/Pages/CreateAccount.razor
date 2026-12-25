@@ -1,0 +1,59 @@
+@page "/create-account"
+
+@* WinformsGUI/Main/CreateAccountMenu *@
+<Window Title="Skapa konto" CloseHref="">
+    <form @onsubmit="Register">
+        <input class="textbox large" placeholder="Förnamn" autocomplete="given-name"
+               style="@At(310, 80, 180, 35)" @bind="firstName" @bind:event="oninput" />
+        <input class="textbox large" placeholder="Efternamn" autocomplete="family-name"
+               style="@At(310, 127, 180, 35)" @bind="lastName" @bind:event="oninput" />
+        <input class="textbox large" type="email" placeholder="Mejladress" autocomplete="email"
+               style="@At(310, 170, 180, 35)" @bind="emailAddress" @bind:event="oninput" />
+        <input class="textbox large" type="password" placeholder="Lösenord" autocomplete="new-password"
+               style="@At(310, 215, 180, 35)" @bind="password" @bind:event="oninput" />
+        <button class="btn" type="submit" style="@At(310, 260, 180, 40)">Registrera</button>
+    </form>
+</Window>
+
+@code {
+    private string firstName = "";
+    private string lastName = "";
+    private string emailAddress = "";
+    private string password = "";
+
+    private void Register()
+    {
+        // Samma valideringsordning som i WinformsGUI/Main/CreateAccountMenu
+        string? missingField =
+            string.IsNullOrWhiteSpace(firstName) ? "Förnamn" :
+            string.IsNullOrWhiteSpace(lastName) ? "Efternamn" :
+            string.IsNullOrWhiteSpace(emailAddress) ? "Mejladress" :
+            string.IsNullOrWhiteSpace(password) ? "Lösenord" : null;
+
+        if (missingField != null)
+        {
+            MessageBox.Show($"{missingField} får inte vara tomt. Försök igen.", "Fel");
+            return;
+        }
+
+        string accessLevel = password == "admin" ? "Administratör" : "Kund";
+
+        if (Ctx.userController.GetUser(emailAddress) != null)
+        {
+            MessageBox.Show($"Mejladress: {emailAddress} finns redan. Vänligen ange en annan mejladress.", "Försök igen");
+            return;
+        }
+
+        if (accessLevel == "Kund")
+        {
+            Ctx.userController.CreateCustomer(emailAddress, password, firstName, lastName, accessLevel);
+        }
+        else
+        {
+            Ctx.userController.CreateAdministrator(emailAddress, password, firstName, lastName, accessLevel);
+        }
+
+        MessageBox.Show($"Du kan nu logga in med: {emailAddress}", "Skapat konto");
+        Nav.NavigateTo("login");
+    }
+}

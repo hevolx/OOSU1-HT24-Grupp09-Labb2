@@ -1,0 +1,45 @@
+@page "/customer"
+
+@* WinformsGUI/Customer/CustomerMainMenu *@
+@if (Ctx.IsLoggedInAs("Kund"))
+{
+    <Window Title="Huvudmeny (Kund)" CloseHref="">
+        <span class="label heading" style="@At(307, 127)">- Huvudmeny -</span>
+        <button class="btn" style="@At(310, 170, 180, 40)" @onclick='() => Nav.NavigateTo("customer/stations")'>Hyra fordon</button>
+        <button class="btn" style="@At(310, 215, 180, 40)" @onclick="ShowPersonalInfo">Dina personuppgifter</button>
+        <button class="btn" style="@At(310, 260, 180, 40)" @onclick="ShowRentalHistory">Visa åkhistorik</button>
+    </Window>
+}
+
+@code {
+    protected override void OnInitialized()
+    {
+        if (!Ctx.IsLoggedInAs("Kund"))
+        {
+            Nav.NavigateTo("login");
+        }
+    }
+
+    private void ShowPersonalInfo()
+    {
+        User user = Ctx.session!.User;
+        MessageBox.Show($"Mejladress: {user.EmailAddress}\nNamn: {user.FirstName} {user.LastName}\nAccess: {user.AccessLevel}", "Personuppgifter");
+    }
+
+    private void ShowRentalHistory()
+    {
+        User user = Ctx.session!.User;
+        if (user.RentalHistory.Count == 0)
+        {
+            MessageBox.Show("Ingen hyreshistorik tillgänglig.", "Hyreshistorik");
+            return;
+        }
+
+        string historyText = "";
+        foreach (Rental rental in user.RentalHistory)
+        {
+            historyText += $"ID: {rental.RentedVehicle.VehicleId} Kostnad: {rental.Cost}kr, Tidsperiod: {rental.StartTime} till {rental.EndTime}\n";
+        }
+        MessageBox.Show(historyText, "Hyreshistorik");
+    }
+}

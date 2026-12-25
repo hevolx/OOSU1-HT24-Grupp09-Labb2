@@ -1,0 +1,34 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+
+<div class="desktop">
+    @Body
+</div>
+
+@if (MessageBox.Text != null)
+{
+    <div class="modal">
+        <div class="messagebox">
+            <div class="titlebar">
+                <span class="title">@MessageBox.Caption</span>
+                <button class="close" title="Stäng" @onclick="MessageBox.Close">✕</button>
+            </div>
+            <div class="text">@MessageBox.Text</div>
+            <div class="buttons">
+                <button class="btn" @onclick="MessageBox.Close">OK</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    protected override void OnInitialized()
+    {
+        MessageBox.Changed += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        MessageBox.Changed -= StateHasChanged;
+    }
+}

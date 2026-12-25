@@ -1,0 +1,48 @@
+@page "/login"
+
+@* WinformsGUI/Main/LoginMenu *@
+<Window Title="Logga in" CloseHref="">
+    <form @onsubmit="HandleLogin">
+        <input class="textbox large" type="email" placeholder="Mejladress" autocomplete="username"
+               style="@At(310, 170, 180, 36)" @bind="emailAddress" @bind:event="oninput" />
+        <input class="textbox large" type="password" placeholder="Lösenord" autocomplete="current-password"
+               style="@At(310, 215, 180, 36)" @bind="password" @bind:event="oninput" />
+        <button class="btn" type="submit" style="@At(310, 260, 180, 40)">Logga in</button>
+    </form>
+</Window>
+
+@code {
+    private string emailAddress = "";
+    private string password = "";
+
+    private void HandleLogin()
+    {
+        if (string.IsNullOrWhiteSpace(emailAddress))
+        {
+            MessageBox.Show("Mejladress får inte vara tomt. Försök igen.", "Fel");
+            return;
+        }
+        if (string.IsNullOrWhiteSpace(password))
+        {
+            MessageBox.Show("Lösenord får inte vara tomt. Försök igen.", "Fel");
+            return;
+        }
+
+        Ctx.session = Ctx.userController.Login(emailAddress, password);
+        if (Ctx.session == null)
+        {
+            MessageBox.Show("Ogiltig e-postadress eller lösenord.");
+            return;
+        }
+
+        Ctx.currentRental = null;
+        if (Ctx.session.User.AccessLevel == "Administratör")
+        {
+            Nav.NavigateTo("admin");
+        }
+        else if (Ctx.session.User.AccessLevel == "Kund")
+        {
+            Nav.NavigateTo("customer");
+        }
+    }
+}

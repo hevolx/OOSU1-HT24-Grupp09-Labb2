@@ -1,0 +1,51 @@
+@page "/admin"
+
+@* WinformsGUI/Admin/AdminMainMenu *@
+@if (Ctx.IsLoggedInAs("Administratör"))
+{
+    <Window Title="Huvudmeny (Admin)" CloseHref="">
+        <span class="label heading" style="@At(320, 6)">- Huvudmeny -</span>
+        <span class="label subheading" style="@At(364, 38)">admin</span>
+        <ListBox Items="vehicles" @bind-SelectedItem="selectedVehicle" Style="@At(50, 65, 680, 214)" />
+        <button class="btn" style="@At(148, 397, 180, 40)" @onclick='() => Nav.NavigateTo("admin/vehicle/new")'>Lägga till fordon</button>
+        <button class="btn" style="@At(332, 397, 180, 40)" @onclick="Remove">Ta bort fordon</button>
+        <button class="btn" style="@At(516, 397, 180, 40)" @onclick="Update">Uppdatera fordon</button>
+        <div class="statusstrip">Vald: @selectedVehicle</div>
+    </Window>
+}
+
+@code {
+    private List<Vehicle> vehicles = new();
+    private Vehicle? selectedVehicle;
+
+    protected override void OnInitialized()
+    {
+        if (!Ctx.IsLoggedInAs("Administratör"))
+        {
+            Nav.NavigateTo("login");
+            return;
+        }
+        vehicles = Ctx.vehicleController.GetVehicles();
+    }
+
+    private void Update()
+    {
+        if (selectedVehicle == null)
+        {
+            MessageBox.Show("Välj ett fordon att uppdatera.");
+            return;
+        }
+        Nav.NavigateTo($"admin/vehicle/{selectedVehicle.VehicleId}");
+    }
+
+    private void Remove()
+    {
+        if (selectedVehicle == null)
+        {
+            return;
+        }
+        Ctx.vehicleController.RemoveVehicle(selectedVehicle.VehicleId);
+        selectedVehicle = null;
+        vehicles = Ctx.vehicleController.GetVehicles();
+    }
+}
